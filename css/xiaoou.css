@@ -94,6 +94,7 @@
 /* 說明書頁的位置與石墨黑主題 */
 .ou-corner { position: fixed; right: 22px; bottom: 18px; z-index: 18; }
 .ou-corner img { width: 92px; height: auto; }
+.ou-corner .ou-bubble { border-color: var(--suner-mint); } /* 森斯用薄荷綠，首頁的小歐是黃色 */
 @media (max-width: 1000px) { .ou-corner { right: 12px; bottom: 12px; } .ou-corner img { width: 68px; } }
 [data-theme="dark"] .ou-panel { --jelly-ink: #f3f2f7; --jelly-border: rgba(255, 255, 255, .14); --suner-blue: #35536a; --accent-dark: #9cc8ea; background: linear-gradient(176deg, #2b2c33, #1f2026); box-shadow: 0 20px 54px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .16); }
 [data-theme="dark"] .ou-bubble { color: #f3f2f7; background: linear-gradient(176deg, #34363f, #25262c); box-shadow: 0 6px 18px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .16); }
