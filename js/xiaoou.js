@@ -1,10 +1,12 @@
-/* 小歐的對話視窗，用在首頁與 KiyoVocal 使用說明書。個性取自 Discord 的小歐。
+/* 吉祥物的對話視窗：首頁是小歐（個性取自 Discord 的小歐），KiyoVocal 使用說明書是森斯。兩位共用同一個後端。
    文字用中文寫在這裡，英日韓譯文在 js/lang/，改了中文要同步更新。 */
 (() => {
   const opener = document.querySelector('.mascot-open');
   if (!opener) return;
-  // 不在網站根目錄的頁面用 data-root 指出根目錄；說明書頁（data-mode="manual"）的小歐只負責解惑與引導。
+  // 不在網站根目錄的頁面用 data-root 指出根目錄；說明書頁（data-mode="manual"）由森斯負責，只解惑與引導。
   const root = opener.dataset.root || '', manual = opener.dataset.mode === 'manual';
+
+  const NAME = manual ? '森斯' : '小歐';
 
   // 章節標題先記下中文，連結文字才對得到譯文。
   const chapters = new Map([...document.querySelectorAll('.toc a')].map(a => [a.getAttribute('href'), a.textContent]));
@@ -27,17 +29,24 @@
   const singersIn = text => SINGERS.filter(([name, file]) => text.includes(name.replace('星', '')) || text.toLowerCase().includes(file.toLowerCase()));
   // 說明書頁的按鈕：問題、GPT 沒回應時的回答、章節。譯文在 kiyovocal/js/lang/。
   const MANUAL = [
-    ['不知道從哪裡開始', '先匯入聲庫，再選歌手 → 按 B 畫音符 → 框選音符按 ⌘E 填歌詞 → 等「合成完成」後按空白鍵播放。一步一步來，小歐陪你 <span>(・∀・)</span>', '#first'],
+    ['不知道從哪裡開始', '先匯入聲庫，再選歌手 → 按 B 畫音符 → 框選音符按 ⌘E 填歌詞 → 等「合成完成」後按空白鍵播放。一步一步來，森斯會帶你完成。', '#first'],
     ['怎麼匯入聲庫？', '把聲庫的 ZIP 直接拖進視窗，KiyoVocal 會自動辨識引擎。匯入後，從音軌標題列的歌手選單選歌手就可以了。', '#voice'],
     ['怎麼填歌詞？', '框選音符，按 ⌘E 輸入整句再按 Enter，歌詞會逐字填入。想延長前一個音，就在後面的音符填 - 或 +。', '#notes'],
     ['音高和顫音怎麼調？', '按 1 可以直接在音符上畫音高，按 4 在音符內拖曳出顫音的範圍，再拉控制點調整振幅與頻率。', '#pitch'],
-    ['聲態和唱法怎麼用？', '點鋼琴捲簾下方的「聲態」或「唱法」，選一個項目後在面板畫曲線。聲態調聲音的質感，唱法決定用什麼心情唱 <span>(・∀・)</span>', '#express'],
+    ['聲態和唱法怎麼用？', '點鋼琴捲簾下方的「聲態」或「唱法」，選一個項目後在面板畫曲線。聲態調聲音的質感，唱法決定用什麼心情唱。', '#express'],
     ['沒有歌聲怎麼辦？', '先確認音軌有選歌手、沒有按到靜音（M），再看合成狀態。顯示「合成失敗」時點一下看原因，也可以選「歌手 → 重新合成」。', '#help'],
     ['怎麼匯出歌曲？', '選「檔案 → 匯出音訊…」，可以匯出整個工程或只有人聲，格式有 WAV 和 MP3。', '#io'],
     ['在 DAW 裡怎麼用？', '在 DAW 的樂器軌載入 MINI KiyoVocal。播放位置和速度會跟著 DAW 走；找不到時，請先重新掃描 VST3 外掛。', '#mini']
   ];
-  const MANUAL_OTHER = '這裡的小歐只負責 KiyoVocal 的使用問題 <span>(；ω；)</span> 森爾和歌手的事，請到<a href="index.html">首頁</a>問小歐！';
-  const REPLIES = {
+  const MANUAL_OTHER = '逼逼！森斯只負責 KiyoVocal 的使用問題。森爾和歌手的事，請到<a href="index.html">首頁</a>問小歐！';
+  const REPLIES = manual ? {
+    private: '逼逼！先停一下。為了保護你，請不要把電話、Email 這類個人資料告訴森斯。',
+    care: '謝謝你告訴森斯，但這件事森斯幫不上忙。請馬上找你信任的大人或朋友說。在台灣可以撥 1925 安心專線，24 小時都有人接聽。有立即危險時，請撥打當地的緊急電話。',
+    day: '逼逼！今天的回答次數用完了。明天再來找森斯，或點下面的按鈕！',
+    you: '逼逼！你今天的提問次數用完了。晚點再來，或點下面的按鈕！',
+    busy: '逼逼！現在太多人同時提問，請過一分鐘再問一次！',
+    error: '逼逼…森斯連不上線。請稍後再試，或點下面的按鈕。'
+  } : {
     other: [
       '咕嚕？這個小歐不會耶 <span>(；ω；)</span> 小歐的腦袋只裝得下森爾和 KiyoVocal！',
       '咕嚕咕嚕…八隻手一起翻資料，還是找不到 <span>(；ω；)</span> 問我森爾或 KiyoVocal 的事吧！',
@@ -87,7 +96,7 @@
   // 說明書頁連到章節，標題取自目錄；其他頁連到說明書的那一章。
   function pageLink(page, section) {
     const hash = page[0] === '#' ? page : page === 'manual' && /^(?!none$)[a-z]+$/.test(section || '') ? '#' + section : '';
-    if (!manual) return page === 'manual' ? LINKS.manual.replace('.html', '.html' + hash) : LINKS[page];
+    if (!manual) return hash ? `<a href="kiyovocal/KVmanual.html${hash}">去說明書找森斯</a>` : LINKS[page];
     const title = chapters.get(hash);
     return title ? `<a href="${hash}">帶我去「${title}」</a>` : page === 'contact' || page === 'kiyovocal' ? LINKS[page] : '';
   }
@@ -97,7 +106,7 @@
     sayText(q, 'me');
     const making = !backup && !manual && asksMaking(q);
     busy = true; panel.classList.add('ou-busy');
-    const wait = say('<span class="ou-dots" role="img" aria-label="小歐正在想…"><i></i><i></i><i></i></span>'), stop = new AbortController(), timer = setTimeout(() => stop.abort(), backup ? 20000 : 40000);
+    const wait = say(`<span class="ou-dots" role="img" aria-label="${NAME}正在想…"><i></i><i></i><i></i></span>`), stop = new AbortController(), timer = setTimeout(() => stop.abort(), backup ? 20000 : 40000);
     let out = { code: 'error' };
     try {
       // 用純文字送出，Apps Script 才不會被瀏覽器的預檢擋下。
@@ -125,7 +134,7 @@
 
   function build() {
     panel = make('section', 'ou-panel', `
-      <div class="ou-head"><img src="${root}kiyovocal/img/xiaoou.webp" alt="" width="46" height="46"><div><h2 id="ouName">小歐</h2><p>${manual ? 'KiyoVocal 說明書小幫手' : '森爾的外星章魚助理'}</p></div></div>
+      <div class="ou-head"><img src="${root}kiyovocal/img/${manual ? 'sensi' : 'xiaoou'}.webp" alt="" width="46" height="46"><div><h2 id="ouName">${NAME}</h2><p>${manual ? 'KiyoVocal 說明書小幫手' : '森爾的外星章魚助理'}</p></div></div>
       <div class="ou-log" role="log" tabindex="0" aria-labelledby="ouName"></div>
       <div class="ou-chips"></div>
       <form class="ou-ask"${AI_URL ? '' : ' hidden'}><input name="q" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="輸入問題" aria-describedby="ouNote"><button type="submit" aria-label="送出"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button><p id="ouNote">由 GPT 回答，可能會說錯。請不要輸入個人資料。</p></form>`);
@@ -133,7 +142,7 @@
     log = panel.querySelector('.ou-log'); chips = panel.querySelector('.ou-chips');
     form = panel.querySelector('.ou-ask'); form.addEventListener('submit', e => { e.preventDefault(); const q = form.q.value.trim(); if (q && !busy) { form.q.value = ''; ask(q); } });
     const close = button('ou-close', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', shut);
-    close.setAttribute('aria-label', '關閉小歐'); panel.querySelector('.ou-head').append(close);
+    close.setAttribute('aria-label', '關閉' + NAME); panel.querySelector('.ou-head').append(close);
     for (const [q, a, ...pages] of manual ? MANUAL : ANSWERS) chips.append(button('ou-chip', q, e => ask(e.currentTarget.textContent, a, pages)));
     panel.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
     // 手機上視窗會蓋住內容，跳到章節時先關閉。
@@ -141,10 +150,10 @@
     document.body.append(panel);
     // 訊息只彈一次，重新打開視窗時不再重播；第一則等視窗打開後才出現。
     log.addEventListener('animationend', e => { if (e.animationName === 'ou-pop') e.target.style.animation = 'none'; });
-    const hello = say(manual ? '嗨嗨！我是小歐 🐙 KiyoVocal 哪裡卡住了？問我，我會幫你解答，再帶你去說明書的那一章 <span>(・∀・)</span>' : AI_URL ? '嗨嗨！我是小歐 🐙 森爾和 KiyoVocal 的事都可以問我 <span>(・∀・)</span> 點按鈕或自己打字都可以！' : '嗨嗨！我是小歐 🐙 想問什麼？點下面的按鈕，我來回答你 <span>(・∀・)</span>');
+    const hello = say(manual ? '逼逼！我是森斯，負責 KiyoVocal 的使用問題。哪裡卡住了？問我，我會幫你解答，再帶你去說明書的那一章。' : AI_URL ? '嗨嗨！我是小歐 🐙 森爾的事都可以問我 <span>(・∀・)</span> 點按鈕或自己打字都可以！KiyoVocal 的操作問題，請找說明書裡的森斯！' : '嗨嗨！我是小歐 🐙 想問什麼？點下面的按鈕，我來回答你 <span>(・∀・)</span>');
     hello.firstChild.style.animationDelay = '.24s';
   }
-  // 視窗從小歐身上彈出，關閉時縮回小歐。動畫中途改變主意，會從當下的形狀接著走。
+  // 視窗從吉祥物身上彈出，關閉時縮回去。動畫中途改變主意，會從當下的形狀接著走。
   let motion, hop;
   function move(showing, done) {
     const midway = motion?.playState === 'running', now = getComputedStyle(panel), from = { transform: now.transform, opacity: now.opacity };

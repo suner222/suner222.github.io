@@ -1,4 +1,4 @@
-/* 小歐的對話視窗，用在首頁與 KiyoVocal 使用說明書。顏色取自 css/jelly.css；沒有載入 jelly.css 的頁面使用這裡的預設值。 */
+/* 小歐（首頁）與森斯（KiyoVocal 使用說明書）的對話視窗。顏色取自 css/jelly.css；沒有載入 jelly.css 的頁面使用這裡的預設值。 */
 :where(:root) {
   --suner-yellow: #F9E49A; --suner-cream: #FFF3D1; --suner-blue: #C5E4F8; --suner-mint: #BAEBD8;
   --jelly-ink: #2b2f58; --jelly-border: rgba(255, 255, 255, .86); --accent-dark: #3b82f6;
