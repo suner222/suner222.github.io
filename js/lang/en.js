@@ -15,7 +15,7 @@ SUNER_LANG.en = { pattern: [
   "加入我們": "Join us",
   "森爾正在尋找充滿熱情的夥伴！<br>無論您是對虛擬歌手企劃感興趣的或是音樂製作人，都歡迎與我們聯繫，一起創造更多美好的聲音與故事(目前正在尋找大學生年紀的)。": "SUNER is looking for passionate partners!<br>Whether you are interested in virtual singer projects or you produce music, get in touch and let’s create more beautiful voices and stories together. (We are currently looking for people of university age.)",
   "✉️ 聯絡森爾": "✉️ Contact SUNER",
-  "© 2024-2026 森爾 (SUNER)": "© 2024-2026 SUNER",
+  "© 2024-2027 森爾 (SUNER)": "© 2024-2027 SUNER",
   "森爾 | SUNER": "SUNER",
   "森爾 SUNER 官方網站。探索旗下虛擬歌手與最新企劃。": "The official website of SUNER. Discover our virtual singers and latest projects.",
   "VSinger / 歌手陣容": "VSinger / Our Singers",
