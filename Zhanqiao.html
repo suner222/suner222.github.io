@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant" data-jelly-bar="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#165E80">
+  <meta name="description" content="湛嶠 Zhanqiao｜森爾・森嶼之聲虛擬歌手官方角色介紹頁面。">
+  <title>湛嶠 Zhanqiao | 森爾</title>
+  <link rel="icon" href="img/森嶼之聲Logo.png" type="image/png">
+  <link rel="stylesheet" href="css/jelly.css">
+  <link rel="stylesheet" href="css/singer.css">
+  <script src="js/jelly.js" defer></script>
+
+  <style>
+    :root {
+      /* SUNER Jelly 色票，材質在 css/jelly.css */
+      --jelly-tint: #b7e3ef;
+      --jelly-deep: #1f6f90;
+      --jelly-ink: #135c78;
+      --jelly-bar-tint: #0f5676;
+      --ink: #14374b;
+      --ink-muted: #4a6d78;
+      --accent: #087ea3;
+      --accent-light: #b5f3ff;
+      /* 歌手頁排版的顏色，用途見 css/singer.css */
+      --nav: #f8fdf5;
+      --nav-hover: #b7f3ff;
+      --label: #0980a7;
+      --value: #193b50;
+      --line: rgba(61,140,161,.19);
+      --swatch: linear-gradient(135deg,#b9f7ff,#1bbad7);
+      --swatch-line: rgba(12,126,166,.26);
+      --title: #137a9c;
+      --subtitle: rgba(26,98,130,.70);
+      --foot: rgba(22,75,98,.77);
+      --jelly-candy-1: color-mix(in srgb, #b7e3ef 45%, #fff);
+      --jelly-candy-2: color-mix(in srgb, #087ea3 22%, #b7e3ef);
+      --jelly-candy-3: color-mix(in srgb, #087ea3 38%, #b7e3ef);
+    }
+
+    html { min-height: 100%; background: #b7e4ed; }
+    body { color: var(--ink); background: linear-gradient(170deg,#c3ecf6 0%,#8fd2e7 38%,#58b5d0 65%,#f2dfb7 100%); }
+
+    /* 屏東墾丁意象：純 CSS 漸層描繪晴空、湛藍海域、近岸淺灘和金色沙地。
+       不使用圖片、SVG、多邊形或硬線條，讓畫面保持柔和自然。 */
+    .coastal-scenery {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: #a8dfec;
+      background-image:
+        /* 沙灘在畫面下緣柔和漫開，沒有硬切的海岸線 */
+        linear-gradient(180deg, transparent 68%, rgba(249,228,182,.08) 79%, rgba(251,229,177,.25) 89%, rgba(249,220,164,.63) 100%),
+        /* 日光與天空的淺藍晨霧 */
+        radial-gradient(ellipse 77% 52% at 49% -12%, rgba(248,255,255,.91) 0%, rgba(218,247,255,.58) 43%, transparent 95%),
+        radial-gradient(ellipse 44% 42% at 11% 10%, rgba(237,255,255,.50) 0%, transparent 91%),
+        radial-gradient(ellipse 45% 36% at 106% 10%, rgba(233,251,255,.36) 0%, transparent 87%),
+        /* 中層湛藍海水：深淺漸變，沒有水平幾何海平線 */
+        radial-gradient(ellipse 88% 50% at 52% 66%, rgba(0,114,170,.71) 0%, rgba(18,155,193,.57) 40%, rgba(92,200,210,.24) 79%, transparent 100%),
+        radial-gradient(ellipse 45% 42% at 104% 48%, rgba(4,105,167,.39) 0%, transparent 92%),
+        radial-gradient(ellipse 44% 42% at -7% 62%, rgba(35,156,188,.24) 0%, transparent 90%),
+        /* 近岸清透的藍綠色浪潮 */
+        radial-gradient(ellipse 70% 29% at 47% 90%, rgba(72,195,194,.48) 0%, rgba(112,219,210,.25) 54%, transparent 96%),
+        radial-gradient(ellipse 44% 17% at 41% 92%, rgba(234,255,248,.46) 0%, rgba(236,255,245,.13) 44%, transparent 100%),
+        /* 溫暖的墾丁沙灘：從畫面底部自然融入海水 */
+        radial-gradient(ellipse 108% 46% at 51% 119%, rgba(248,220,163,.97) 0%, rgba(244,219,172,.64) 48%, rgba(249,235,203,.23) 75%, transparent 100%),
+        radial-gradient(ellipse 40% 32% at 104% 112%, rgba(254,239,199,.52) 0%, transparent 93%),
+        linear-gradient(180deg,#caedf8 0%,#92d6ed 30%,#42a4cd 57%,#62c1ca 78%,#eedbb6 100%);
+    }
+    /* 玻璃之後的光暈：模糊處理，而非拼接沙丘輪廓 */
+    .coastal-scenery::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 27% at 52% 23%, rgba(250,255,255,.35) 0%,transparent 100%),
+        radial-gradient(ellipse 85% 20% at 52% 90%, rgba(236,255,248,.22) 0%,transparent 95%),
+        linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.00) 65%,rgba(255,244,211,.10));
+      filter: blur(18px);
+    }
+  </style>
+</head>
+<body>
+  <div class="coastal-scenery" aria-hidden="true"></div>
+
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="nav-container">
+      <div class="header-left">
+        <a href="https://acestudio.ai/" target="_blank" rel="noopener noreferrer">ACE官網</a>
+        <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank" rel="noopener noreferrer">ACE社群</a>
+      </div>
+      <div class="header-center">
+        <a href="index.html" class="logo"><img src="img/森爾Logo(橫).png" alt="森爾 Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="site-logo-fallback" hidden>✦ 森爾<small>SUNER</small></span></a>
+      </div>
+      <div class="header-right">
+        <div class="dropdown">
+          <button class="dropdown-btn" type="button" aria-expanded="false" aria-controls="otherSingers">其他歌手 ▾</button>
+          <div class="dropdown-content" id="otherSingers">
+            <a href="Yuelan.html">岳嵐 (Yuelan)</a>
+            <a href="Suirong.html">穗蓉 (Suirong)</a>
+            <a href="Zhiyu.html">雉瑜 (Zhiyu)</a>
+            <a href="vsinger.html">查看全陣容</a>
+          </div>
+        </div>
+        <a href="index.html">返回首頁</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="profile-section" aria-label="湛嶠角色資料">
+      <div class="left-column">
+        <div class="glass-panel name-card">
+          <img class="profile-logo-top" src="img/湛嶠Logo.png" alt="湛嶠 Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <div class="name-fallback" hidden><h1>湛嶠</h1><p>ZHANQIAO · 森嶼之聲</p></div>
+        </div>
+        <div class="glass-panel portrait-card">
+          <img src="img/湛嶠立繪.png" alt="湛嶠全身立繪" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <div class="portrait-fallback" hidden><span class="wheat-icon" aria-hidden="true">🌊</span><p>湛嶠立繪預留</p></div>
+        </div>
+      </div>
+      <section class="glass-panel profile-card">
+        <table class="char-table">
+          <tr><td>性別</td><td>男性</td></tr>
+          <tr><td>年齡</td><td>13歲</td></tr>
+          <tr><td>身高</td><td>168cm</td></tr>
+          <tr><td>體重</td><td>55kg</td></tr>
+          <tr><td>生日</td><td>4月5日</td></tr>
+          <tr><td>星座</td><td>牡羊座 ♈</td></tr>
+          <tr><td>血型</td><td>A型</td></tr>
+          <tr><td>代表色</td><td><span class="color-indicator"><span class="color-dot"></span>馬卡龍藍</span></td></tr>
+          <tr><td>所屬團體</td><td>森嶼之聲</td></tr>
+          <tr><td>命名來源</td><td>屏東墾丁的海洋與沙灘</td></tr>
+          <tr><td>立繪插畫</td><td>斯貝</td></tr>
+        </table>
+      </section>
+    </section>
+  </main>
+
+  <footer>© 森爾 (SUNER)</footer>
+
+  <!-- 回到頂部按鈕 -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="回到頂部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+  <script>
+    (() => {
+      const btn = document.getElementById('backToTopBtn');
+      window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300), { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+
+
+  <script>
+    // 導覽列：開關、點擊外側及 Escape，桌面與手機共用。
+    (() => {
+      const dropdown = document.querySelector('.dropdown');
+      const button = dropdown.querySelector('.dropdown-btn');
+      const menu = dropdown.querySelector('.dropdown-content');
+      function setOpen(open) {
+        menu.classList.toggle('show',open);
+        button.setAttribute('aria-expanded',String(open));
+      }
+      button.addEventListener('click',event=>{
+        event.stopPropagation();
+        setOpen(!menu.classList.contains('show'));
+      });
+      document.addEventListener('click',event=>{
+        if(!dropdown.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape') { setOpen(false); button.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    // 森嶼之聲・湛嶠：湛藍／海水青／泡沫白的五角星粒子拖尾。
+    (() => {
+      const canvas=document.getElementById('cursor-canvas');
+      if(!canvas) return;
+      const ctx=canvas.getContext('2d',{alpha:true});
+      if(!ctx) return;
+      const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+      const colors=['#F4FDFF','#D8F7FF','#9EEBFA','#67D5ED','#38B5E1','#258EC9','#A4F2DC'];
+      const particles=[];
+      let width=0,height=0,frame=0,lastSpawn=0;
+      const maxParticles=200;
+      function resize(){
+        width=window.innerWidth;
+        height=window.innerHeight;
+        const dpr=Math.min(window.devicePixelRatio||1,2);
+        canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+      }
+      window.addEventListener('resize',resize,{passive:true});resize();
+      function drawStar(x,y,r,rotation){
+        ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();
+        for(let i=0;i<10;i++){
+          const angle=-Math.PI/2+i*Math.PI/5;
+          const radius=i%2===0?r:r*.49;
+          const px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;
+          if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+        }
+        ctx.closePath();ctx.fill();ctx.restore();
+      }
+      function addStar(x,y){
+        const angle=Math.random()*Math.PI*2,speed=Math.random()*1.25+.18;
+        particles.push({
+          x:x+(Math.random()-.5)*13,y:y+(Math.random()-.5)*13,
+          vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-.38,
+          size:Math.random()*5.8+4.6,color:colors[Math.floor(Math.random()*colors.length)],
+          life:0,maxLife:Math.random()*30+36,rotation:Math.random()*Math.PI*2,
+          rs:(Math.random()-.5)*.09
+        });
+        if(particles.length>maxParticles)particles.splice(0,particles.length-maxParticles);
+        if(!frame)frame=requestAnimationFrame(animate);
+      }
+      function leaveTrail(x,y){
+        if(document.hidden||reduceMotion.matches)return;
+        const now=performance.now();if(now-lastSpawn<12)return;lastSpawn=now;
+        addStar(x,y);addStar(x,y);
+      }
+      window.addEventListener('mousemove',e=>leaveTrail(e.clientX,e.clientY),{passive:true});
+      window.addEventListener('touchmove',e=>{if(e.touches.length)leaveTrail(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+      function animate(){
+        frame=0;ctx.clearRect(0,0,width,height);
+        if(document.hidden||reduceMotion.matches){particles.length=0;return;}
+        for(let i=particles.length-1;i>=0;i--){
+          const p=particles[i];p.life++;
+          if(p.life>=p.maxLife){particles.splice(i,1);continue;}
+          p.x+=p.vx;p.y+=p.vy;p.vy+=.042;p.rotation+=p.rs;
+          const alpha=1-p.life/p.maxLife;
+          ctx.globalAlpha=Math.min(.94,alpha);
+          ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=9;
+          drawStar(p.x,p.y,p.size,p.rotation);
+        }
+        ctx.globalAlpha=1;ctx.shadowBlur=0;
+        if(particles.length)frame=requestAnimationFrame(animate);
+      }
+      function reset(){
+        if(frame)cancelAnimationFrame(frame);frame=0;
+        particles.length=0;ctx.clearRect(0,0,width,height);
+      }
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
+      reduceMotion.addEventListener?.('change',()=>{if(reduceMotion.matches)reset();});
+    })();
+  </script>
+</body>
+</html>

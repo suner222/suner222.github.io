@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>森爾 | SUNER</title>
+  <meta name="description" content="森爾 SUNER 官方網站。探索旗下虛擬歌手與最新企劃。">
+
+  <link rel="icon" href="img/森爾Logo-192.png" type="image/png">
+
+  <link rel="stylesheet" href="css/jelly.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/xiaoou.css">
+  <script src="js/lang.js"></script>
+  <script src="js/jelly.js" defer></script>
+
+  <style>
+    /* ================= 全域設定與重置 ================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* 變數 (SUNER Jelly 風格配色) */
+    :root {
+      /* SUNER Jelly 色票，材質在 css/jelly.css */
+      --jelly-tint: #d9edf8;
+      --jelly-deep: #4a7699;
+      --jelly-ink: #2b2f58;
+      --bg-color: #fff9e8; /* 極淺奶油底色 */
+      --macaron-yellow: #F9E49A;
+      --cream-yellow: #FFF3D1;
+      --macaron-blue: #C5E4F8;
+      --mint-green: #BAEBD8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-dark: #3b82f6;
+
+    }
+
+    body {
+      margin: 0;
+      padding-top: 80px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      background-image: linear-gradient(rgba(255,255,255,0.40), rgba(255,255,255,0.40)),
+        linear-gradient(125deg, var(--macaron-yellow) 0%, var(--cream-yellow) 32%, var(--macaron-blue) 66%, var(--mint-green) 100%);
+      background-attachment: fixed;
+      isolation: isolate; /* 讓負 z-index 色塊留在背景與內容之間 */
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ================= 流動背景色塊 ================= */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+      opacity: 0.6;
+      animation: float 15s infinite ease-in-out alternate;
+    }
+    .blob-1 {
+      width: 400px; height: 400px;
+      background: var(--macaron-yellow); /* 馬卡龍黃 */
+      top: -100px; left: -100px;
+    }
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: var(--mint-green); /* 薄荷綠 */
+      bottom: -150px; right: -100px;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 350px; height: 350px;
+      background: var(--cream-yellow); /* 奶油黃 */
+      top: 40%; left: 30%;
+      animation-delay: -10s;
+      animation-duration: 20s;
+    }
+    .blob-4 {
+      width: 450px; height: 450px;
+      background: var(--macaron-blue); /* 馬卡龍淺藍 */
+      top: 5%; right: -60px;
+      animation-delay: -7s;
+      animation-duration: 18s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* 滑鼠星星粒子畫布樣式 */
+    #cursor-canvas {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none !important; z-index: 90;
+    }
+
+    /* ================= 頂部導覽列 (SUNER Jelly) ================= */
+    header {
+      padding: 10px 0;
+      display: flex;
+      justify-content: center;
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+
+    .header-left, .header-center, .header-right {
+      display: flex; align-items: center; flex: 1;
+    }
+    .header-left { justify-content: flex-start; gap: 20px; }
+    .header-center { justify-content: center; }
+    .header-right { justify-content: flex-end; gap: 20px; }
+
+    .logo { text-decoration: none; display: flex; align-items: center; z-index: 1001; position: relative;}
+    .logo-image { max-height: 45px; width: auto; display: block; border-radius: 4px; }
+
+    .nav-links a, .dropdown-btn {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    .nav-links a:hover, .dropdown:hover .dropdown-btn { color: var(--accent-dark); }
+
+    /* 下拉選單樣式 */
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-btn { padding: 10px 0; user-select: none; }
+    .dropdown::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 15px; }
+    .dropdown-content {
+      display: none; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+      min-width: 160px;
+      z-index: 101; padding: 8px 0;
+    }
+    .dropdown-content.show { display: block; animation: fadeIn 0.2s ease-in-out; }
+    .dropdown-content a { color: var(--text-main); padding: 12px 20px; text-decoration: none; display: block; margin-left: 0; font-size: 14px; text-align: center; transition: background 0.3s, color 0.3s; font-weight: normal;}
+    .dropdown-content a:hover {color: var(--accent-dark); }
+
+    /* 漢堡選單按鈕 (電腦版隱藏) */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001;
+      position: relative;
+    }
+    .menu-btn svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--text-main);
+      transition: stroke 0.3s;
+    }
+    .menu-btn:hover svg { stroke: var(--accent-dark); }
+
+    /* ================= 手機版全螢幕選單 (Mobile Overlay) ================= */
+    .mobile-menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .mobile-nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+    .mobile-nav-links a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* ================= 通用區塊設定 ================= */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    section {
+      width: 100%;
+      margin-bottom: 60px;
+      position: relative;
+      z-index: 1; /* 確保在 Blob 之上 */
+    }
+
+    .section-title {
+      border-left: 5px solid var(--accent-dark);
+      padding-left: 15px;
+      font-size: 26px;
+      margin-bottom: 30px;
+      color: var(--text-main);
+      font-weight: bold;
+      width: 100%;
+      text-align: left;
+    }
+
+    /* ================= SUNER Jelly 卡片 ================= */
+    .glass-panel {
+      border-radius: 24px;
+      padding: 35px;
+      width: 100%;
+      position: relative;
+      overflow: hidden; /* 防止內部元素超出圓角 */
+    }
+
+    /* 首頁頂部歡迎區塊 */
+    .hero-section {
+      text-align: center;
+      margin-top: 40px;
+      margin-bottom: 60px;
+      width: 100%;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    } /* 移除 Hero 的反光 */
+    .hero-logo {
+      max-width: 380px;
+      width: 80%;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 4px 15px rgba(255,255,255,0.9));
+    }
+
+    /* ================= 1. 最新資訊區塊 ================= */
+    .news-panel {
+      margin-bottom: 60px;
+    }
+
+    /* ================= 三大主選單卡片 ================= */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      width: 100%;
+      margin-bottom: 80px;
+    }
+
+    .portal-card {
+      border-radius: 24px;
+      padding: 40px 20px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .portal-icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+      color: var(--accent-dark);
+      text-shadow: 0 2px 10px rgba(255,255,255,1);
+    }
+
+    .portal-icon img { display: block; }
+
+    .portal-card h2 {
+      margin: 0 0 10px 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      border: none;
+      padding: 0;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    .portal-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* ================= 2. 加入我們區塊 ================= */
+    .join-us-panel {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .join-us-panel h3 {
+      color: var(--accent-dark);
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+    .join-us-panel p {
+      color: var(--text-main);
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+    .contact-btn {
+      display: inline-block;
+      padding: 14px 36px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* ================= 回到頂部按鈕 ================= */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 999;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ================= 吉祥物小歐樣式 ================= */
+    .mascot-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      z-index: 998;
+      pointer-events: none;
+    }
+
+    .mascot-container {
+        right: 90px;
+    }
+
+    .mascot-img {
+      width: 120px;
+      height: auto;
+      pointer-events: auto;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+      animation: float-mascot 3s ease-in-out infinite;
+    }
+
+    @keyframes float-mascot {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* ================= 8. 頁尾 ================= */
+    footer {
+      text-align: center; padding: 30px; color: var(--text-muted); font-size: 14px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ================= RWD 響應式 ================= */
+    @media (max-width: 768px) {
+      header { padding: 10px 0;}
+      .nav-container {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 10px 25px;
+      }
+      .header-left, .header-right { display: none; }
+      .header-center { flex: unset; justify-content: flex-start; }
+      .menu-btn { display: block; }
+
+      .portal-grid { grid-template-columns: 1fr; gap: 20px; margin-bottom: 60px;}
+      .portal-card { padding: 40px 20px; }
+      .hero-logo { max-width: 280px; }
+
+      .back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+      .back-to-top svg { width: 20px; height: 20px; }
+
+      .mascot-container { bottom: 10px; right: 70px; }
+      .mascot-img { width: 90px; }
+
+      .blob-1 { width: 300px; height: 300px; }
+      .blob-2 { width: 350px; height: 350px; }
+      .blob-3 { width: 250px; height: 250px; }
+      .blob-4 { width: 320px; height: 320px; }
+    }
+
+    /* ================= 261124E 首頁同步情報 ================= */
+    .home-news-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px;
+    }
+    .home-news-heading .section-title { width: auto; margin: 0; }
+    .home-news-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .home-news-link:hover { text-decoration: underline; }
+    #news-status { color: var(--text-muted); font-size: 14px; margin: 0 0 18px; }
+    .home-news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .home-news-grid:empty { display: none; }
+    /* 共用新聞渲染器已先依置頂、日期排序；首頁僅顯示前三則。 */
+    .home-news-grid > :nth-child(n+4) { display: none; }
+    #news #x-timeline { display: none !important; }
+    #news .news-card {
+      min-width: 0; display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 18px;
+      text-decoration: none; color: var(--text-main); transition: transform .25s, background .25s;
+    }
+    #news a.news-card:hover { transform: translateY(-4px);}
+    #news .news-img-box { aspect-ratio: 16 / 9; overflow: hidden; background: rgba(255,255,255,.3); }
+    #news .news-img-box img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #news .news-info { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    #news .news-date { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; }
+    #news .news-title { font-size: 17px; line-height: 1.5; margin: 0 0 8px; overflow-wrap: anywhere; }
+    #news .news-desc { font-size: 14px; line-height: 1.65; color: var(--text-muted); margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+    #news .news-source { color: var(--accent-dark); font-size: 13px; font-weight: 700; margin-top: auto; padding-top: 12px; }
+    .home-news-footer { text-align: center; margin-top: 24px; }
+    @media (max-width: 768px) {
+      #news.glass-panel { padding: 22px 18px; }
+      .home-news-grid { grid-template-columns: 1fr; gap: 14px; }
+      .home-news-heading .section-title { font-size: 22px; }
+      .home-news-link { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 背景色塊 -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <!-- 滑鼠星星粒子畫布 -->
+  <canvas id="cursor-canvas"></canvas>
+
+  <header>
+    <div class="nav-container">
+      <!-- 電腦版：左側連結 -->
+      <div class="header-left">
+        <nav class="nav-pill">
+          <a href="about.html">關於</a>
+          <a href="history.html">歷史</a>
+          <a href="vsinger.html">歌手</a>
+          <a href="kiyovocal/suner-kiyovocal.html">KiyoVocal</a>
+        </nav>
+      </div>
+
+      <!-- Logo -->
+      <div class="header-center">
+        <a href="index.html" class="logo">
+          <img src="img/森爾Logo(橫).png" alt="森爾 Logo" class="logo-image">
+        </a>
+      </div>
+
+      <!-- 右側：語言切換，由 js/lang.js 放入 -->
+      <div class="header-right lang-slot"></div>
+
+      <!-- 手機版：漢堡選單按鈕 -->
+      <button class="menu-btn" id="mobileMenuBtn" aria-label="打開選單">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12" class="line-mid"></line>
+          <line x1="3" y1="6" x2="21" y2="6" class="line-top"></line>
+          <line x1="3" y1="18" x2="21" y2="18" class="line-bot"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 手機版：全螢幕展開選單 -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-nav-links">
+      <a href="about.html">關於</a>
+      <a href="history.html">歷史</a>
+      <a href="vsinger.html">歌手</a>
+      <a href="kiyovocal/suner-kiyovocal.html">KiyoVocal</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 首頁歡迎區塊 -->
+    <section class="hero-section">
+      <img src="img/森爾Logo.png" alt="森爾 Logo" class="hero-logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'150\'><rect fill=\'transparent\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%233b82f6\' font-family=\'sans-serif\' font-size=\'40\' font-weight=\'bold\' text-anchor=\'middle\' alignment-baseline=\'middle\'>森爾</text></svg>'">
+      <p style="color: var(--text-muted); font-size: 18px; font-weight: bold; letter-spacing: 2px; text-shadow: 0 1px 2px rgba(255,255,255,0.8);">我們是一個以「虛擬歌手 × 音樂創作」為核心的大學生創作團隊</p>
+    </section>
+
+    <!-- 最新資訊區塊：與 News 共用 Google Apps Script API -->
+    <section id="news" class="glass-panel">
+      <div class="home-news-heading">
+        <h2 class="section-title">最新資訊</h2>
+        <a class="home-news-link" href="news.html">查看全部 →</a>
+      </div>
+      <p id="news-status" role="status">正在載入最新資訊…</p>
+      <div id="news-grid" class="home-news-grid"></div>
+      <!-- 相容既有 js/news.js 的時間軸選擇器；首頁不載入 X 小工具。 -->
+      <div id="x-timeline" hidden aria-hidden="true"></div>
+      <noscript><p>請啟用 JavaScript，或前往<a href="news.html">情報與消息</a>查看最新公告。</p></noscript>
+    </section>
+    <script src="js/news.js" defer></script>
+
+    <!-- 三大主選單 (入口卡片) -->
+    <div class="portal-grid">
+      <!-- 關於我們 -->
+      <a href="about.html" class="portal-card">
+        <div class="portal-icon">📖</div>
+        <h2>關於我們</h2>
+        <p>了解森爾的<br>成立宗旨與團隊理念</p>
+      </a>
+
+      <!-- 團隊歷史 -->
+      <a href="history.html" class="portal-card">
+        <div class="portal-icon">📜</div>
+        <h2>團隊歷史</h2>
+        <p>回顧森爾的<br>發展歷程與重要里程碑</p>
+      </a>
+
+      <!-- 歌手介紹 -->
+      <a href="vsinger.html" class="portal-card">
+        <div class="portal-icon">🎤</div>
+        <h2>歌手介紹</h2>
+        <p>探索<br>虛擬歌手的詳細設定與聲庫資訊</p>
+      </a>
+
+      <!-- KiyoVocal -->
+      <a href="kiyovocal/suner-kiyovocal.html" class="portal-card">
+        <div class="portal-icon"><img src="kiyovocal/img/kiyovocal-mark.png" width="54" height="54" alt=""></div>
+        <h2>KiyoVocal</h2>
+        <p>SUNER 開發的<br>歌聲合成軟體與使用說明書</p>
+      </a>
+    </div>
+
+    <!-- 加入我們區塊 -->
+    <section class="join-us-panel glass-panel">
+      <h3>加入我們</h3>
+      <p>森爾正在尋找充滿熱情的夥伴！<br>無論您是對虛擬歌手企劃感興趣的或是音樂製作人，都歡迎與我們聯繫，一起創造更多美好的聲音與故事(目前正在尋找大學生年紀的)。</p>
+      <a href="mailto:starmusicdreamstudio@gmail.com" class="contact-btn">✉️ 聯絡森爾</a>
+    </section>
+
+  </main>
+
+  <!-- 回到頂部按鈕 -->
+  <div class="back-to-top" id="backToTopBtn" aria-label="回到頂部">
+    <svg viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </div>
+
+  <footer>
+    <p>© 2024-2026 森爾 (SUNER)</p>
+  </footer>
+
+  <!-- 吉祥物小歐 -->
+  <div class="mascot-container">
+    <button type="button" class="mascot-open" aria-expanded="false">
+      <span class="ou-bubble">點我問我問題</span>
+      <img src="img/吉祥物小歐.png" alt="" class="mascot-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\'><rect fill=\'transparent\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23ff66b2\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' alignment-baseline=\'middle\'>小歐預留</text></svg>'">
+    </button>
+  </div>
+
+  <!-- 腳本區域 -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    let isMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if(isMenuOpen) {
+        mobileMenuOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+      } else {
+        mobileMenuOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if(isMenuOpen) {
+          mobileMenuBtn.click();
+        }
+      });
+    });
+
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add('show');
+        } else {
+          backToTopBtn.classList.remove('show');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+
+  </script>
+  <script src="js/stars.js"></script>
+  <script src="js/xiaoou.js"></script>
+</body>
+</html>

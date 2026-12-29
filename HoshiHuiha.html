@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星彗羽 HoshiHuiha | 官方網站</title>
+  <meta name="description" content="星彗羽（HoshiHuiha）是台灣小學生虛擬女歌手，由森爾開發與營運。基於 ACE Studio 引擎製作。這是唯一的官方資訊來源。">
+  <meta name="keywords" content="星彗羽, HoshiHuiha, VOCALOID, 森爾, Vtuber, 虛擬歌手, ACE Studio, 台灣虛擬歌手">
+  <meta name="author" content="森爾">
+
+  <link rel="canonical" href="https://sunerofficial222-glitch.github.io/suner222/HoshiHuiha.html" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="星彗羽 HoshiHuiha - 官方網站" />
+  <meta property="og:description" content="台灣小學女童聲虛擬歌手，由森爾營運。點擊查看官方詳細設定與試聽。" />
+  <meta property="og:url" content="https://sunerofficial222-glitch.github.io/suner222/HoshiHuiha.html" />
+  <meta property="og:site_name" content="森爾" />
+  <meta property="og:image" content="https://sunerofficial222-glitch.github.io/suner222/img/星彗羽2.0.png" />
+
+  <link rel="icon" href="img/StarLeo_Logo.png" type="image/png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://sunerofficial222-glitch.github.io/suner222/#organization",
+        "name": "森爾",
+        "alternateName": ["SUNER", "星樂之夢", "Star Music Dream", "SMD"],
+        "url": "https://sunerofficial222-glitch.github.io/suner222/",
+        "email": "starmusicdreamstudio@gmail.com",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://sunerofficial222-glitch.github.io/suner222/img/森爾Logo.png"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://sunerofficial222-glitch.github.io/suner222/#website",
+        "url": "https://sunerofficial222-glitch.github.io/suner222/",
+        "name": "森爾 SUNER"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sunerofficial222-glitch.github.io/suner222/HoshiHuiha.html#person",
+        "name": "星彗羽",
+        "alternateName": ["HoshiHuiha", "Huiha"],
+        "description": "星彗羽（HoshiHuiha）是台灣首位小學生虛擬女歌手，由森爾開發並營運。基於 ACE Studio 歌聲合成引擎製作。",
+        "image": "https://sunerofficial222-glitch.github.io/suner222/img/星彗羽2.0.png",
+        "jobTitle": ["Virtual Singer", "Vtuber", "Artist"],
+        "gender": "Female",
+        "height": "135 cm",
+        "nationality": "Taiwan",
+        "birthDate": "--08-14"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/jelly.css">
+  <script src="js/jelly.js" defer></script>
+
+  <style>
+    /* ================= 全域設定與重置 ================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* 變數 (SUNER Jelly 風格 + 星彗羽專屬馬卡龍粉) */
+    :root {
+      /* SUNER Jelly 色票，材質在 css/jelly.css */
+      --jelly-tint: #fbd3d6;
+      --jelly-deep: #a4505c;
+      --jelly-ink: #8a3d48;
+      --jelly-candy-1: #ffd3d2;
+      --jelly-candy-2: #fb9d9e;
+      --jelly-candy-3: #f08fae;
+      --bg-color: #fff0f5; /* 極淺粉色底色 (LavenderBlush) */
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-dark: #d66a6a; /* 星彗羽主色 (較深的馬卡龍粉以便在亮底閱讀) */
+      --accent: #FB9D9E; /* 原始馬卡龍粉 */
+
+    }
+
+    body {
+      margin: 0;
+      padding-top: 80px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      /* 粉色到淺粉藍的夢幻漸層 */
+      background: linear-gradient(135deg, #fff0f5 0%, #fce7f3 50%, #e0f2fe 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ================= 流動背景色塊 ================= */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+      opacity: 0.6;
+      animation: float 15s infinite ease-in-out alternate;
+    }
+    .blob-1 {
+      width: 400px; height: 400px;
+      background: #fbcfe8; /* 偏星彗羽的粉色 */
+      top: -100px; left: -100px;
+    }
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: #fecaca; /* 淺紅/粉 */
+      bottom: -150px; right: -100px;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 350px; height: 350px;
+      background: #fed7aa; /* 淺橙色，搭配粉色增加層次 */
+      top: 40%; left: 30%;
+      animation-delay: -10s;
+      animation-duration: 20s;
+    }
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* 滑鼠星星粒子畫布樣式 */
+    #cursor-canvas {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none !important; z-index: 90;
+    }
+
+    /* ================= 頂部導覽列 (SUNER Jelly) ================= */
+    header {
+      padding: 10px 0;
+      display: flex;
+      justify-content: center;
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+
+    .header-left, .header-center, .header-right {
+      display: flex; align-items: center; flex: 1;
+    }
+    .header-left { justify-content: flex-start; gap: 25px; }
+    .header-center { justify-content: center; } /* 讓 Logo 完美置中 */
+    .header-right { justify-content: flex-end; gap: 25px; }
+
+    .logo { text-decoration: none; display: flex; align-items: center; }
+    .logo-image { max-height: 45px; width: auto; display: block; border-radius: 4px; }
+
+    header a, .dropdown-btn {
+      color: var(--text-main); text-decoration: none; font-size: 15px; font-weight: bold; transition: color 0.3s; cursor: pointer;
+    }
+    header a:hover, .dropdown:hover .dropdown-btn { color: var(--accent-dark); }
+
+    /* 下拉選單樣式 */
+    .dropdown { position: relative; display: inline-block; }
+    .dropdown-btn { padding: 10px 0; user-select: none; }
+    .dropdown::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 15px; }
+    .dropdown-content {
+      display: none; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+      min-width: 160px;
+      z-index: 101; padding: 8px 0;
+    }
+    .dropdown-content.show { display: block; animation: fadeIn 0.2s ease-in-out; }
+    .dropdown-content a { color: var(--text-main); padding: 12px 20px; text-decoration: none; display: block; margin-left: 0; font-size: 14px; text-align: center; transition: background 0.3s, color 0.3s; font-weight: normal;}
+    .dropdown-content a:hover {color: var(--accent-dark); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, -5px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* 漢堡選單按鈕 (電腦版隱藏) */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001;
+      position: relative;
+    }
+    .menu-btn svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--text-main);
+      transition: stroke 0.3s;
+    }
+    .menu-btn:hover svg { stroke: var(--accent-dark); }
+
+    /* ================= 手機版全螢幕選單 (Mobile Overlay) ================= */
+    .mobile-menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .mobile-nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+    .mobile-nav-links a:hover, .mobile-nav-links a.active { color: var(--accent-dark); }
+
+    /* ================= 通用區塊設定 ================= */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+    section { width: 100%; margin-bottom: 60px; }
+
+    /* 段落標題 */
+    h2 {
+        border-left: 5px solid var(--accent-dark);
+        padding-left: 15px;
+        font-size: 26px;
+        margin-bottom: 30px;
+        color: var(--text-main);
+        font-weight: bold;
+        text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    /* ================= SUNER Jelly 卡片共用樣式 ================= */
+    .glass-panel {
+      border-radius: 24px;
+    }
+
+    /* ================= 1. 頂部人物檔案區 ================= */
+    .profile-section {
+      display: flex;
+      gap: 30px;
+      align-items: stretch;
+      margin-top: 40px;
+      margin-bottom: 60px;
+      width: 100%;
+    }
+
+    .left-column { flex: 0 0 350px; display: flex; flex-direction: column; gap: 30px; }
+
+    .logo-card { padding: 30px; display: flex; justify-content: center; align-items: center; }
+    .profile-logo-top { max-width: 200px; height: auto; filter: drop-shadow(0 2px 5px rgba(255,255,255,0.8)); }
+
+    /* 立繪卡片 - 水平垂直完美置中 */
+    .portrait-card {
+      padding: 30px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #profile-portrait {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 右側個人資料卡片 */
+    .profile-card { flex: 1; padding: 40px; display: flex; flex-direction: column;}
+
+    .char-table { width: 100%; border-collapse: collapse; margin-bottom: auto;}
+    .char-table td {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-size: 16px;
+      vertical-align: middle;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+    .char-table tr:last-child td { border-bottom: none; }
+
+    .char-table td:first-child {
+      color: var(--accent-dark);
+      font-weight: 900;
+      width: 100px;
+      white-space: nowrap;
+      vertical-align: top;
+    }
+
+    .color-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .voice-provider {
+        line-height: 1.6;
+    }
+
+    /* 詳細人設／故事背景按鈕：同列等寬排列 */
+    .info-btn-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin: 30px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .info-btn-small {
+      padding: 10px 5px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .beta-btn-small {
+      display: inline-block; padding: 6px 16px; background-color: var(--accent-dark); color: #ffffff;
+      font-size: 13px; font-weight: bold; border: 1px solid var(--accent-dark); border-radius: 20px; text-decoration: none;
+      transition: all 0.3s ease; text-align: center; box-shadow: 0 4px 10px rgba(214, 106, 106, 0.3);
+    }
+    .beta-btn-small:hover { background-color: #fca5a5; border-color: #fca5a5; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(214, 106, 106, 0.5); }
+
+    /* ================= 2. 聲庫資訊區塊 ================= */
+    .voicebank-panel {
+      padding: 40px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .vb-header {
+      display: flex; gap: 25px; align-items: center; margin-bottom: 25px;
+      border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 25px;
+    }
+    .vb-avatar {
+      width: 90px; height: 90px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #ffffff; flex-shrink: 0; background: rgba(255,255,255,0.5);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .vb-info { flex: 1; }
+    .vb-info h3 { margin: 0 0 10px 0; color: var(--accent-dark); font-size: 20px; line-height: 1.3;}
+    .vb-info p { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; font-weight: 500;}
+
+    .audio-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .audio-player {
+padding: 15px; border-radius: 14px;
+      max-width: 500px;
+    }
+    .audio-player p { margin: 0 0 10px 0; font-size: 14px; font-weight: bold; color: var(--accent-dark); }
+    .audio-player audio { width: 100%; height: 40px; outline: none; }
+
+    /* YouTube 聲庫示範預留版位 */
+    .platform-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px;font-size: 14px; font-weight: bold; margin-bottom: 15px;
+    }
+    .platform-label svg { width: 18px; height: 18px; fill: var(--accent-dark); }
+
+    .vb-video-container {
+      position: relative; border-radius: 16px; overflow: hidden;
+      background: #e5e5e5; aspect-ratio: 16/9; cursor: default;
+      max-width: 600px;
+    }
+    .vb-video-container img, .vb-video-container svg.placeholder {
+        width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: transform 0.5s ease; display: block;
+    }
+    .play-btn {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 40px;border-radius: 10px; display: flex; justify-content: center; align-items: center; transition: all 0.3s ease;pointer-events: none;
+    }
+    .play-btn::before { content: ''; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+
+    /* 安可 (Anco) 樣式，定位於聲庫區塊右下角 */
+    .yoyo-star {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      max-height: 100px;
+      opacity: 0.9;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    /* ================= 新增：中之人與設計理念區塊 ================= */
+    .vp-panel {
+      padding: 40px;
+      margin-top: 30px; /* 與上方聲庫區塊隔開 */
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .vp-content-flex {
+      display: flex;
+      gap: 30px;
+      align-items: center; /* 垂直置中 */
+    }
+    .vp-text {
+      flex: 1;
+    }
+    .vp-text h3 {
+      color: var(--accent-dark);
+      font-size: 20px;
+      margin-top: 0;
+      margin-bottom: 20px;
+      border-bottom: 1px dashed rgba(214, 106, 106, 0.3);
+      padding-bottom: 10px;
+    }
+    .vp-desc {
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-size: 15px;
+      margin-bottom: 20px;
+      font-weight: 500;
+      padding: 20px 25px;
+      border-left: 4px solid var(--accent-dark);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* 中之人 YouTube 連結按鈕 */
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .yt-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+    }
+
+    /* 修正頭像外框與圖片變形 */
+    .vp-image-wrapper {
+        flex: 0 0 200px;
+        width: 200px;
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+    }
+    .vp-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        object-fit: cover;
+    }
+
+    /* ================= 3. 形象3視圖展示 ================= */
+    .reference-sheet-wrapper { position: relative; width: 100%; overflow: hidden; border-radius: 24px;padding: 0;}
+    .reference-sheet { width: 100%; display: block; background: rgba(255, 255, 255, 0.2); }
+    .tinka-star { position: absolute; bottom: 20px; left: 20px; max-height: 100px; opacity: 0.9; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+
+    /* ================= 4. 圖繪專區 (Masonry Grid) ================= */
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      cursor: pointer;
+      aspect-ratio: 3 / 4;
+      transition: all 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-5px);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      box-sizing: border-box;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+      padding: 20px 15px 15px;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+    .gallery-item-overlay h4 {
+      margin: 0 0 5px 0; font-size: 15px; font-weight: bold; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+    .gallery-item-overlay p {
+      margin: 0; font-size: 12px; color: #ddd; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Lightbox (圖片放大檢視) */
+    #lightbox {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 3000; align-items: center; justify-content: center;
+    }
+    #lightbox img {
+      max-width: 90%; max-height: 90vh; object-fit: contain; border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    #lightbox.active { display: flex; }
+
+    /* ================= 5. 主題曲展示區 ================= */
+    .theme-song-panel {
+      padding: 40px;
+      position: relative;
+    }
+    .theme-song-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      height: 100%;
+    }
+    .theme-col {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      height: 100%; /* 保證能延展 */
+    }
+
+    /* ====== 修正 YouTube MV 卡片讓它與右側等高 ====== */
+    .mv-card-link {
+      width: 100%;
+      padding: 15px;
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      cursor: pointer;
+      justify-content: flex-start;
+      border-radius: 16px;
+    }
+    .mv-card-link:hover { transform: translateY(-5px);}
+    .mv-card-link:hover .play-btn {transform: translate(-50%, -50%) scale(1.1); }
+
+    .mv-title { color: var(--text-main); font-size: 16px; font-weight: bold; margin: 5px 0 12px 5px; display: flex; align-items: center; gap: 10px; }
+    .mv-title span {padding: 3px 10px; border-radius: 6px; font-size: 12px; letter-spacing: 0.5px; font-weight: bold; }
+    .mv-thumbnail { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; position: relative; background: #000; }
+    .mv-thumbnail img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; opacity: 0.9; }
+    .mv-card-link:hover .mv-thumbnail img { transform: scale(1.05); opacity: 1; }
+
+    /* ====== Spotify 區塊 ====== */
+    .spotify-embed {
+      width: 100%;
+      padding: 15px;
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1; /* 關鍵：讓它撐滿，與左側 MV 卡片對齊 */
+      border-radius: 16px;
+    }
+    .spotify-embed:hover { transform: translateY(-5px);}
+    .spotify-embed iframe { display: block; border: none; width: 100%; flex-grow: 1;}
+
+    /* 歌詞按鈕 */
+    .lyrics-btn {
+      align-self: center;
+      margin-top: 10px; /* 將按鈕靠上 */
+      padding: 10px 28px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* 歌詞 Modal 特別樣式 */
+    .lyrics-container {
+      text-align: center;
+      line-height: 2;
+      font-size: 16px;
+      color: var(--text-main);
+      padding: 30px 20px;
+      border-radius: 16px;
+      white-space: pre-line; /* 保持歌詞換行 */
+      font-weight: 500;
+    }
+    .lyrics-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--accent-dark);
+      margin-bottom: 15px;
+      border-bottom: 2px dashed rgba(214, 106, 106, 0.3);
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+
+    /* ================= 回到頂部按鈕 ================= */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 999;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    .back-to-top svg { width: 24px; height: 24px;fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;}
+
+    /* ================= 彈出視窗 (Modal) 樣式 ================= */
+    .modal-overlay {
+      position: fixed; inset: 0;
+display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 700px; max-height: 90vh; border-radius: 24px; overflow-y: auto; position: relative;
+padding: 40px; box-sizing: border-box;
+    }
+    .close-modal {
+      position: absolute; right: 20px; top: 20px; width: 36px; height: 36px;
+display: flex; align-items: center; justify-content: center; cursor: pointer;font-size: 20px;
+    }
+    .modal-card h2 { color: var(--accent-dark); font-size: 24px; margin-top: 0; border-left: 5px solid var(--accent-dark); padding-left: 15px; margin-bottom: 25px; text-shadow: 0 1px 2px rgba(255,255,255,0.8); }
+
+    .modal-content-text { line-height: 1.8; font-size: 15px; color: var(--text-main); font-weight: 500;}
+    .lore-list { list-style: none; padding: 0; margin: 0; color: var(--text-main); line-height: 2; font-size: 15px; font-weight: 500;}
+    .lore-list li { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed rgba(214, 106, 106, 0.2); }
+    .lore-list li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .lore-list strong { color: var(--accent-dark); display: inline-block; min-width: 100px; }
+
+    /* ================= 8. 頁尾 ================= */
+    footer {
+      text-align: center; padding: 40px; color: var(--text-muted); font-size: 14px;
+margin-top: 60px;
+      width: 100%;
+      position: relative; z-index: 1;
+    }
+    .social-links { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; padding: 20px 10px; margin-bottom: 10px; }
+    .social-links a {
+      display: flex; align-items: center; justify-content: center; width: 50px; height: 50px;
+      border-radius: 14px;transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; flex-shrink: 0;
+    }
+    .social-links a:hover { transform: translateY(-5px) scale(1.05);}
+
+    /* RWD 響應式 */
+    @media (max-width: 900px) {
+      .profile-section { flex-direction: column; gap: 30px;}
+      .left-column { flex: unset; width: 100%; max-width: 100%; gap: 20px; flex-direction: row;}
+      .logo-card { flex: 1; height: 250px;}
+      .portrait-card { flex: 2; height: 250px; padding: 20px;}
+      .audio-grid { grid-template-columns: 1fr; }
+
+      /* 中之人區塊平板調整 */
+      .vp-content-flex { flex-direction: column; text-align: center;}
+      .vp-desc { border-left: none; border-top: 4px solid var(--accent-dark); border-radius: 0 0 12px 12px; }
+
+      .gallery-masonry { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { grid-column: span 2; height: 250px; }
+
+      .theme-song-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      /* 手機版導覽列：隱藏左側連結，置中排列 */
+      header { padding: 10px 0;}
+      .nav-container {
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+        padding: 10px 20px;
+      }
+      .header-left { display: none; }
+      .header-center { width: 100%; display: flex; justify-content: center; }
+      .header-right { width: 100%; display: flex; justify-content: center; gap: 15px; }
+      .menu-btn { display: none; }
+
+      body { padding-top: 130px; }
+
+      .left-column { flex-direction: column; height: auto; }
+      .logo-card { height: auto; padding: 20px;}
+      .portrait-card { height: 350px; }
+      .profile-card { padding: 25px 20px; }
+
+      /* 中之人區塊手機版調整：頭像在上，文字在下 */
+      .vp-content-flex { flex-direction: column-reverse; text-align: center;}
+      .vp-desc { border-left: none; border-top: 4px solid var(--accent-dark); border-radius: 0 0 12px 12px; }
+      .vp-image-wrapper { flex: 0 0 180px; width: 180px; height: 180px; }
+
+      .vb-header { flex-direction: column; text-align: center; }
+      .info-btn-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+      .theme-song-panel { padding: 25px 20px; }
+      .theme-song-grid { gap: 20px; }
+
+      .back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+      .back-to-top svg { width: 20px; height: 20px; }
+
+      .blob-1 { width: 300px; height: 300px; }
+      .blob-2 { width: 350px; height: 350px; }
+      .blob-3 { width: 250px; height: 250px; }
+    }
+    @media (max-width: 350px) {
+      .info-btn-group { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- 背景色塊 -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- 滑鼠星星粒子畫布 -->
+  <canvas id="cursor-canvas"></canvas>
+
+  <header>
+    <div class="nav-container">
+      <div class="header-left nav-links">
+        <a href="https://acestudio.ai/" target="_blank">ACE官網</a>
+        <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank">ACE社群</a>
+      </div>
+      <div class="header-center">
+        <a href="index.html" class="logo">
+          <img src="img/森爾Logo(橫).png" alt="森爾 Logo" class="logo-image">
+        </a>
+      </div>
+      <div class="header-right nav-links">
+        <div class="dropdown" onclick="toggleDropdown(event, this)">
+          <span class="dropdown-btn">其他歌手 ▾</span>
+          <div class="dropdown-content">
+            <a href="HoshiKiha.html">星希羽 (HoshiKiha)</a>
+            <a href="HoshiJoken.html">星丞軒 (HoshiJoken)</a>
+            <a href="HoshiHuishin.html">星卉芯 (HoshiHuishin)</a>
+            <a href="vsinger.html">查看全陣容</a>
+          </div>
+        </div>
+        <a href="index.html">返回首頁</a>
+      </div>
+      <!-- 手機版：漢堡選單按鈕 -->
+      <button class="menu-btn" id="mobileMenuBtn" aria-label="打開選單">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 手機版：全螢幕展開選單 -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-nav-links">
+      <a href="https://acestudio.ai/" target="_blank">ACE官網</a>
+      <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank">ACE社群</a>
+      <a href="index.html">返回首頁</a>
+      <div class="dropdown" onclick="toggleDropdown(event, this)">
+        <span class="dropdown-btn" style="color: var(--text-main);">其他歌手 ▾</span>
+        <div class="dropdown-content">
+          <a href="HoshiKiha.html">星希羽 (HoshiKiha)</a>
+          <a href="HoshiJoken.html">星丞軒 (HoshiJoken)</a>
+          <a href="HoshiHuishin.html">星卉芯 (HoshiHuishin)</a>
+          <a href="vsinger.html">查看全陣容</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="profile-section">
+      <div class="left-column">
+        <div class="img-card glass-panel logo-card">
+          <img class="profile-logo-top" src="img/星彗羽2.0Logo.png" alt="星彗羽 Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'60\'><rect fill=\'transparent\' width=\'100%\' height=\'100%\'/><text x=\'0\' y=\'50%\' fill=\'%23d66a6a\' font-family=\'sans-serif\' font-size=\'32\' font-weight=\'bold\' alignment-baseline=\'middle\'>星彗羽Logo</text></svg>'">
+        </div>
+        <div class="img-card glass-panel portrait-card">
+          <img id="profile-portrait" src="img/星彗羽立繪.png" alt="星彗羽全身立繪" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'400\'><rect fill=\'transparent\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23555\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' alignment-baseline=\'middle\'>星彗羽立繪預留位置</text></svg>'">
+        </div>
+      </div>
+
+      <div class="profile-card glass-panel">
+        <table class="char-table">
+          <tr><td>性別</td><td>女生</td></tr>
+          <tr><td>年齡</td><td>9歲</td></tr>
+          <tr><td>身高</td><td>135cm</td></tr>
+          <tr><td>體重</td><td>35kg</td></tr>
+          <tr><td>生日</td><td>8月14日</td></tr>
+          <tr><td>星座</td><td>獅子座</td></tr>
+          <tr><td>血型</td><td>O型</td></tr>
+          <tr><td>MBTI</td><td>ESFJ</td></tr>
+          <tr><td>代表色</td>
+            <td>
+              <div class="color-indicator">
+                <div style="width: 16px; height: 16px; background-color: var(--accent); border-radius: 50%;"></div> 馬卡龍粉
+              </div>
+            </td>
+          </tr>
+          <tr><td>所屬團體</td><td>星幻之城 × StarLeo</td></tr>
+          <tr><td>相關親屬</td><td>星希羽(弟弟)</td></tr>
+          <tr><td>立繪插畫</td><td>非當事炸蝦</td></tr>
+          <tr>
+            <td>中之人/<br>聲源提供者</td>
+            <td class="voice-provider">
+              天音スカイ
+            </td>
+          </tr>
+        </table>
+
+        <!-- 詳細人設與武田祐奈故事背景按鈕 -->
+        <div class="info-btn-group">
+          <button type="button" class="info-btn-small" onclick="openLoreModal('infoModal')">📖 詳細人設</button>
+          <button type="button" class="info-btn-small" onclick="openLoreModal('storyModal')">📜 故事背景</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 聲庫資訊區塊 ================= -->
+    <section>
+      <div class="glass-panel voicebank-panel">
+        <div class="vb-header">
+          <!-- 暫時使用立繪作為頭像 -->
+          <img class="vb-avatar" src="img/星彗羽頭像.png" alt="星彗羽頭像" style="object-position: top;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect fill=\'%23ffffff\' width=\'100%\' height=\'100%\'/></svg>'">
+          <div class="vb-info">
+            <h3>星彗羽V2即將到來，敬請期待</h3>
+            <p>是由森爾開發並營運的女性兒童聲虛擬歌手，基於使用 ACE Studio 歌聲合成引擎製作，由台灣女性小學生錄製。</p>
+          </div>
+        </div>
+
+        <div class="audio-grid" style="grid-template-columns: 1fr;">
+          <div class="audio-player">
+            <p>🎵 VOICE DEMO 試聽</p>
+            <audio controls>
+              <source src="wav/夢想前行Huiha.wav" type="audio/wav">
+            </audio>
+          </div>
+        </div>
+
+        <!-- YouTube 聲庫示範預留版位 (純展示，不帶連結跳轉) -->
+        <div style="margin-top: 30px;">
+          <div class="platform-label" style="margin-bottom: 15px;">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            聲庫示範影片 (準備中)
+          </div>
+          <div class="vb-video-container" style="cursor: default;">
+            <img src="img/聲庫示範預留.jpg" alt="聲庫示範影片預留" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'300\'><rect fill=\'%23ffffff\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23d66a6a\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' alignment-baseline=\'middle\'>聲庫示範影片預留位置</text></svg>'">
+            <div class="play-btn"></div>
+          </div>
+        </div>
+
+        <!-- 將安可移到此處的右下角 -->
+        <img class="yoyo-star" src="img/安可提示.png" alt="安可提示" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect fill=\'transparent\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23555\' font-family=\'sans-serif\' font-size=\'12\' text-anchor=\'middle\' alignment-baseline=\'middle\'>安可</text></svg>'">
+      </div>
+
+      <!-- 新增：中之人區域 -->
+      <div class="glass-panel vp-panel">
+        <div class="vp-content-flex">
+          <div class="vp-text">
+            <h3>中之人 / 聲源提供者</h3>
+            <p class="vp-desc">
+              星彗羽的聲音由 <strong>Sorane Sky 天音スカイ (阿天)</strong> 提供。<br>
+              他賦予了星彗羽充滿活力與純真的聲線，讓角色更加鮮活。
+            </p>
+            <a href="https://www.youtube.com/@SoraneSky%E5%A4%A9%E9%9F%B3%E3%82%B9%E3%82%AB%E3%82%A4%E9%98%BF%E5%A4%A9/videos" target="_blank" class="yt-btn">
+              <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              前往 天音スカイ YouTube 頻道
+            </a>
+          </div>
+          <div class="vp-image-wrapper">
+             <!-- 這裡可以放中之人的頻道頭像或相關示意圖 -->
+             <img src="img/中之人頭像_阿天.png" alt="天音スカイ" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect fill=\'%23fce7f3\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23d66a6a\' font-family=\'sans-serif\' font-size=\'18\' font-weight=\'bold\' text-anchor=\'middle\' alignment-baseline=\'middle\'>天音スカイ</text></svg>'">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>形象3視圖展示</h2>
+      <div class="reference-sheet-wrapper glass-panel" style="padding:0; overflow:hidden;">
+          <img class="reference-sheet" src="img/星彗羽三視圖.png" alt="星彗羽三視圖" style="width:100%; display:block;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'300\'><rect fill=\'%23ffffff\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23d66a6a\' font-family=\'sans-serif\' font-size=\'16\' text-anchor=\'middle\' alignment-baseline=\'middle\'>三視圖預留位置</text></svg>'">
+          <img class="tinka-star" src="img/奇可提示.png" alt="奇可提示" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'><rect fill=\'transparent\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23555\' font-family=\'sans-serif\' font-size=\'12\' text-anchor=\'middle\' alignment-baseline=\'middle\'>奇可</text></svg>'">
+      </div>
+    </section>
+
+    <!-- ================= 圖繪專區 ================= -->
+    <section>
+      <h2>歷代圖繪</h2>
+      <div class="gallery-masonry">
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="img/星彗羽Beta.png" alt="星彗羽 Beta 形象" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect fill=\'%23ffffff\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23555\' text-anchor=\'middle\'>Beta</text></svg>'">
+          <div class="gallery-item-overlay">
+            <h4>星彗羽Beta形象</h4>
+            <p>2023年設計，Zikai繪製</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="img/星彗羽2.0.png" alt="星彗羽V1形象" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect fill=\'%23ffffff\' width=\'100%\' height=\'100%\'/><text x=\'50%\' y=\'50%\' fill=\'%23555\' text-anchor=\'middle\'>V1.1</text></svg>'">
+          <div class="gallery-item-overlay">
+            <h4>V1.1 形象</h4>
+            <p>2025年設計，非當事炸蝦繪製</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 主題曲展示區 ================= -->
+    <section>
+      <h2>主題曲展示區</h2>
+
+      <div class="glass-panel theme-song-panel">
+        <div class="theme-song-grid">
+          <!-- 左側：YouTube MV -->
+          <div class="theme-col">
+            <div class="platform-label" style="align-self: flex-start;">
+              <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              YouTube MV
+            </div>
+
+            <!-- 修正YouTube MV 讓它不延展 -->
+            <a href="https://youtu.be/tUKJC-72Syw" target="_blank" class="mv-card-link">
+              <div class="mv-title"><span>代表作</span> 《花途》</div>
+              <div class="mv-thumbnail">
+                <img src="https://img.youtube.com/vi/tUKJC-72Syw/maxresdefault.jpg" alt="花途 MV" onerror="this.src='https://img.youtube.com/vi/tUKJC-72Syw/hqdefault.jpg'">
+                <div class="play-btn"></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- 右側：Spotify EP 與 歌詞按鈕 -->
+          <div class="theme-col">
+            <div class="platform-label" style="align-self: flex-start;">
+              <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.781s.18-1.2.78-1.381c4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.56.3z"/></svg>
+              Spotify
+            </div>
+
+            <div class="spotify-embed">
+              <!-- 星彗羽 Spotify 專輯 -->
+              <iframe
+                style="border-radius:12px"
+                src="預留"
+                width="100%" height="352" frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <!-- 歌詞按鈕移至此處 -->
+            <button class="lyrics-btn" onclick="openLoreModal('lyricsModal')">📖 觀看歌詞</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 彈出視窗：人設資訊 ================= -->
+  <div class="modal-overlay" id="infoModal">
+    <div class="modal-card">
+      <div class="close-modal" onclick="closeLoreModal('infoModal')">✕</div>
+      <h2>🌟 星彗羽｜人設設定</h2>
+      <ul class="lore-list">
+        <li><strong>本名：</strong>金祐奈(武田祐奈)</li>
+        <li><strong>MBTI：</strong>ESFJ-A</li>
+        <li><strong>星座：</strong>獅子座 ♌️</li>
+        <li><strong>血型：</strong>O型</li>
+        <li><strong>個性：</strong>溫柔，細膩</li>
+        <li><strong>喜歡：</strong>繪圖，烹飪</li>
+        <li><strong>喜歡的食物：</strong>都喜歡</li>
+        <li><strong>討厭的食物：</strong>沒有任何討厭的食物</li>
+        <li><strong>出生日期：</strong>2015年8月14日 AM11:18</li>
+        <li><strong>出生地：</strong>臺灣・高雄市</li>
+      </ul>
+      <div class="jelly-inset" style="margin-top: 25px; padding: 20px; border-radius: 12px;">
+        <h3 style="color: var(--accent-dark); margin-top: 0; margin-bottom: 15px; font-size: 18px;">🌱 頭髮呆毛設定</h3>
+        <ul style="list-style: none; padding-left: 0; margin: 0; color: var(--text-main); line-height: 1.8; font-size: 15px;">
+          <li style="margin-bottom: 8px; border-bottom: 1px dashed rgba(0,0,0,0.05); padding-bottom: 8px;"><strong>😊 開心：</strong>晃動</li>
+          <li style="margin-bottom: 8px; border-bottom: 1px dashed rgba(0,0,0,0.05); padding-bottom: 8px;"><strong>😠 生氣：</strong>捲起來</li>
+          <li style="margin-bottom: 8px; border-bottom: 1px dashed rgba(0,0,0,0.05); padding-bottom: 8px;"><strong>😢 難過：</strong>垂下</li>
+          <li style="margin-bottom: 8px; border-bottom: 1px dashed rgba(0,0,0,0.05); padding-bottom: 8px;"><strong>😲 驚訝：</strong>束直</li>
+          <li style="margin-bottom: 8px; border-bottom: 1px dashed rgba(0,0,0,0.05); padding-bottom: 8px;"><strong>😶 發呆：</strong>呆毛會節奏擺動</li>
+          <li><strong>💤 睡覺：</strong>呆毛完全關機垂下</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 彈出視窗：武田祐奈故事公開預告 ================= -->
+  <div class="modal-overlay" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="huiha-story-title">
+    <div class="modal-card">
+      <button type="button" class="close-modal" onclick="closeLoreModal('storyModal')" aria-label="關閉故事背景">✕</button>
+      <h2 id="huiha-story-title">📜 武田祐奈｜故事背景</h2>
+      <div class="modal-content-text" style="text-align:center; padding: 14px 0 8px;">
+        <p style="font-size: 14px; font-weight: 800; color:var(--accent-dark); letter-spacing: 1px; margin: 0 0 12px;">STORY COMING SOON</p>
+        <p style="font-size: 23px; font-weight: 900; color:var(--text-main); margin: 0 0 12px;">2027 年 3 月 2 日</p>
+        <p style="font-weight: 700; margin: 0 0 18px;">武田祐奈的故事，預定正式公開。</p>
+        <p style="color:var(--text-muted); margin: 0;">故事內容尚未公開，敬請期待。</p>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- ================= 彈出視窗：歌詞 ================= -->
+  <div class="modal-overlay" id="lyricsModal">
+    <div class="modal-card">
+      <div class="close-modal" onclick="closeLoreModal('lyricsModal')">✕</div>
+      <h2>《花途》 歌詞</h2>
+      <div class="lyrics-container">
+        <div class="lyrics-title">花途</div>
+        <p>當熟悉的鐘聲，劃破了冬日的微寒</p>
+        <p>翻開下一頁，是尚未命名的期盼</p>
+        <p>溫柔地告別，那些跌跌撞撞的從前</p>
+        <p>所有的迷惘，都化作土壤裡的沉澱</p>
+        <p>不盲從誰的航線，我有我扎根的起點</p>
+        <p>準備好綻放，迎向這嶄新的明天</p>
+        <br>
+        <p>當第一陣春風，輕撫過懵懂的側臉</p>
+        <p>我知道，是時候向未知的遠方許願</p>
+        <br>
+        <p>聽見了嗎？這是花開的宣告</p>
+        <p>熬過寒冬，換來這一刻的驕傲</p>
+        <p>微笑著轉身，走過那些熟悉的街道</p>
+        <p>未知的旅程，我會帶著溫柔的步調</p>
+        <p>不再害怕，狂風陣陣地呼嘯</p>
+        <p>每一次飄落，都是成長蛻變的記號</p>
+        <p>就讓這漫天粉雪，成為青春的座標</p>
+        <p>在自己的時區裡，畫出最美的微笑</p>
+        <br>
+        <p>告別了溫室，踏上未知的風景</p>
+        <p>偶爾有逆風，天空卻無比透明</p>
+        <p>將那些回憶，摺疊成沿途的幸運</p>
+        <p>陪伴著我，度過每一次的瓶頸</p>
+        <p>不再需要，誰來為我點亮繁星</p>
+        <p>內心的微光，早已足夠澄明</p>
+        <br>
+        <p>當突來的狂風，捲起了沉睡的落葉</p>
+        <p>我知道，這一次將毫無保留地跨界</p>
+        <br>
+        <p>綻放吧！染上一抹無畏的紅妝</p>
+        <p>在屬於我的季節，迎著風歌唱</p>
+        <p>揮手告別昨天，眼淚化作閃耀的光芒</p>
+        <p>不再猶豫，向著未來勇敢地闖蕩</p>
+        <p>每一片花瓣，都是歲月凝結的信仰</p>
+        <p>就算曾經受傷，也要長出堅韌的翅膀</p>
+        <p>這就是我，絕不退縮的倔強</p>
+        <p>化作漫天櫻花，為自己驕傲地盛放</p>
+        <br>
+        <p>乘著你振翅高飛的那陣微風</p>
+        <p>就是我們約定好，一起盛開的春天</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox 燈箱元件 (用於放大顯示圖片) -->
+  <div id="lightbox" onclick="this.classList.remove('active')">
+    <img id="lightbox-img" src="" alt="放大圖片">
+  </div>
+
+  <!-- 回到頂部按鈕 -->
+  <div class="back-to-top" id="backToTopBtn" aria-label="回到頂部">
+    <svg viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </div>
+
+  <footer>
+    <div class="social-links" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 20px;">
+      <a href="https://music.youtube.com/@SMD_Kiha" target="_blank" aria-label="YouTube Music" style="background: none; box-shadow: none; width: auto; height: auto;">
+        <svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="11.5" fill="#FF0000"/><circle cx="12" cy="12" r="6" fill="#FFFFFF"/><polygon points="10,9 15.5,12 10,15" fill="#FF0000"/></svg>
+      </a>
+      <a href="https://open.spotify.com/artist/79GjJBcPcD7dFuWA3GWo50" target="_blank" aria-label="Spotify" style="background: none; box-shadow: none; width: auto; height: auto;">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="#1ED760"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.781s.18-1.2.78-1.381c4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.56.3z"/></svg>
+      </a>
+    </div>
+    <p>© 2025-2026 森爾 (SUNER)</p>
+  </footer>
+
+  <script>
+    // 回到頂部按鈕邏輯
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add('show');
+        } else {
+          backToTopBtn.classList.remove('show');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    // 處理下拉選單點擊
+    function toggleDropdown(event, element) {
+      event.stopPropagation();
+      document.querySelectorAll('.dropdown-content').forEach(d => {
+        if (d !== element.querySelector('.dropdown-content')) {
+          d.classList.remove('show');
+        }
+      });
+      element.querySelector('.dropdown-content').classList.toggle('show');
+    }
+
+    // 彈出視窗開關
+    function openLoreModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLoreModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Lightbox 功能
+    function openLightbox(element) {
+        const imgSrc = element.querySelector('img').src;
+        document.getElementById('lightbox-img').src = imgSrc;
+        document.getElementById('lightbox').classList.add('active');
+    }
+
+    window.onclick = function(event) {
+      if (!event.target.matches('.dropdown-btn')) {
+        document.querySelectorAll('.dropdown-content').forEach(d => {
+          d.classList.remove('show');
+        });
+      }
+      if (event.target.classList.contains('modal-overlay') || event.target.id === 'lightbox') {
+        event.target.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+  </script>
+
+  <!-- 滑鼠星星粒子特效 -->
+  <script>
+    (function(){
+      const canvas = document.getElementById('cursor-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      const DPR = window.devicePixelRatio || 1;
+
+      function resize(){
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * DPR;
+        canvas.height = height * DPR;
+        ctx.scale(DPR, DPR);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // 改為馬卡龍藍與冰藍色系
+      const palette = ['#FFB6C1', '#FFC0CB', '#FF69B4', '#ffb9f6', '#FFF0F5'];
+      const particles = [];
+
+      function drawStar(ctx, x, y, radius, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.beginPath();
+        const spikes = 5;
+        const outerRadius = radius;
+        const innerRadius = radius * 0.5;
+        let angle = -Math.PI / 2;
+        let step = Math.PI / spikes;
+
+        ctx.moveTo(0, -outerRadius);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(Math.cos(angle) * outerRadius, Math.sin(angle) * outerRadius);
+          angle += step;
+          ctx.lineTo(Math.cos(angle) * innerRadius, Math.sin(angle) * innerRadius);
+          angle += step;
+        }
+        ctx.lineTo(0, -outerRadius);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function addParticle(x, y) {
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(Math.random() * Math.PI * 2) * (Math.random() * 1.5),
+          vy: Math.sin(Math.random() * Math.PI * 2) * (Math.random() * 1.5) - 0.5,
+          size: Math.random() * 8 + 6,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 0.8,
+          life: 0,
+          maxLife: Math.random() * 40 + 40,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.1
+        });
+      }
+
+      // 電腦滑鼠移動
+      window.addEventListener('mousemove', (e) => {
+        for(let i=0; i<2; i++) {
+            addParticle(e.clientX + (Math.random()-0.5)*10, e.clientY + (Math.random()-0.5)*10);
+        }
+      }, {passive: true});
+
+      // 手機觸控移動
+      window.addEventListener('touchmove', (e) => {
+        if(e.touches.length > 0) {
+            for(let i=0; i<2; i++) {
+                addParticle(e.touches[0].clientX + (Math.random()-0.5)*10, e.touches[0].clientY + (Math.random()-0.5)*10);
+            }
+        }
+      }, {passive: true});
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life++;
+
+          if (p.life >= p.maxLife) {
+              particles.splice(i, 1);
+              continue;
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+          p.rot += p.rotSpeed;
+          p.alpha = 0.8 * (1 - p.life / p.maxLife);
+
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = p.color;
+
+          drawStar(ctx, p.x, p.y, p.size, p.rot);
+        }
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+  </script>
+</body>
+</html>

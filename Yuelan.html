@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant" data-jelly-bar="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4c846d">
+  <meta name="description" content="岳嵐 YueLan｜森爾・森嶼之聲虛擬歌手官方角色介紹頁面。">
+  <title>岳嵐 YueLan | 森爾</title>
+  <link rel="icon" href="img/森嶼之聲Logo.png" type="image/png">
+  <link rel="stylesheet" href="css/jelly.css">
+  <link rel="stylesheet" href="css/singer.css">
+  <script src="js/jelly.js" defer></script>
+
+  <style>
+    :root {
+      /* SUNER Jelly 色票，材質在 css/jelly.css */
+      --jelly-tint: #c3e7d1;
+      --jelly-deep: #2f7257;
+      --jelly-ink: #23553f;
+      --jelly-bar-tint: #285a43;
+      --ink: #263e36;
+      --ink-muted: #537469;
+      --accent: #36885e;
+      --accent-light: #E5FBA1;
+      /* 歌手頁排版的顏色，用途見 css/singer.css */
+      --nav: #f8fdf5;
+      --nav-hover: #E5FBA1;
+      --label: #369866;
+      --value: #283e35;
+      --line: rgba(82,137,106,.19);
+      --swatch: #E5FBA1;
+      --swatch-line: rgba(93,146,76,.26);
+      --title: #8aaf52;
+      --subtitle: rgba(65,119,86,.75);
+      --foot: rgba(34,81,58,.77);
+      --jelly-candy-1: color-mix(in srgb, #c3e7d1 45%, #fff);
+      --jelly-candy-2: color-mix(in srgb, #36885e 22%, #c3e7d1);
+      --jelly-candy-3: color-mix(in srgb, #36885e 38%, #c3e7d1);
+    }
+
+    html { min-height: 100%; background: #accbc1; }
+    body { color: var(--ink); background: linear-gradient(180deg,#bdd4dd 0%,#dcece8 33%,#bedad1 68%,#86b4a9 100%); }
+
+    /* 太魯閣的灰藍峽谷、植被與碧綠溪流：純 CSS 柔和色彩漸層。 */
+    .valley-scenery {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      isolation: isolate;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        /* 兩側岩壁間的青藍溪水 */
+        radial-gradient(ellipse 26% 72% at 52% 112%, rgba(31,107,132,.70) 0%, rgba(62,151,164,.59) 29%, rgba(131,201,192,.25) 64%, transparent 96%),
+        radial-gradient(ellipse 13% 32% at 48% 84%, rgba(219,251,242,.35) 0%, transparent 100%),
+        /* 左側山壁的常綠植被 */
+        radial-gradient(ellipse 22% 46% at 7% 77%, rgba(34,105,75,.64) 0%, rgba(59,133,84,.39) 47%, transparent 98%),
+        radial-gradient(ellipse 18% 30% at 16% 31%, rgba(62,124,87,.35) 0%, transparent 100%),
+        /* 右側森林與岩壁邊緣 */
+        radial-gradient(ellipse 26% 45% at 98% 71%, rgba(29,91,68,.64) 0%, rgba(63,130,88,.38) 52%, transparent 98%),
+        radial-gradient(ellipse 18% 27% at 84% 19%, rgba(73,135,82,.37) 0%, transparent 100%),
+        /* 灰藍色大理石山壁 — 色彩自然淡出，不再有斜直切面 */
+        radial-gradient(ellipse 39% 104% at -12% 47%, rgba(62,81,89,.88) 0%, rgba(102,126,133,.81) 38%, rgba(163,188,191,.45) 70%, transparent 99%),
+        radial-gradient(ellipse 42% 108% at 112% 43%, rgba(56,69,67,.88) 0%, rgba(92,108,102,.80) 40%, rgba(152,172,157,.42) 72%, transparent 99%),
+        /* 峽谷上方透入的晨光 */
+        radial-gradient(ellipse 46% 58% at 52% -3%, rgba(255,255,247,.91) 0%, rgba(235,248,244,.59) 38%, transparent 95%),
+        linear-gradient(180deg, #bdd4dd 0%, #dcece8 33%, #bedad1 68%, #86b4a9 100%);
+    }
+    /* 右側溪谷的溫柔光感，像水面反射而不是切割出的色塊。 */
+    .valley-scenery::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 18% 48% at 53% 108%, rgba(232,252,245,.38) 0%, rgba(170,224,213,.20) 41%, transparent 96%),
+        radial-gradient(ellipse 12% 22% at 50% 67%, rgba(236,253,248,.24) 0%, transparent 100%),
+        radial-gradient(ellipse 28% 27% at 50% 42%, rgba(247,253,250,.46) 0%, rgba(245,253,250,.16) 56%, transparent 100%);
+      filter: blur(13px);
+    }
+    /* 山間霧光，降低卡片後方的對比，保留 SUNER Jelly 的透景感。 */
+    .valley-scenery::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 40% 44% at 53% 34%, rgba(250,255,252,.45) 0%, rgba(250,255,252,.16) 52%, transparent 100%),
+        linear-gradient(180deg, rgba(255,255,255,.03) 0%, rgba(227,240,233,.02) 65%, rgba(212,233,224,.19) 100%);
+      filter: blur(18px);
+    }
+    @media (max-width: 900px) {
+
+      /* 手機版直接沿用同一張多層漸層景色，不再切出低多邊形岩壁。 */
+      .valley-scenery {
+        background:
+          radial-gradient(ellipse 38% 70% at 52% 110%, rgba(27,109,132,.57) 0%, rgba(70,158,163,.41) 38%, transparent 95%),
+          radial-gradient(ellipse 30% 47% at 4% 77%, rgba(39,113,75,.52) 0%, rgba(80,148,95,.28) 54%, transparent 100%),
+          radial-gradient(ellipse 34% 43% at 98% 74%, rgba(38,105,76,.48) 0%, rgba(89,151,106,.24) 56%, transparent 100%),
+          radial-gradient(ellipse 57% 104% at -27% 50%, rgba(65,85,95,.83) 0%, rgba(110,140,143,.61) 42%, transparent 100%),
+          radial-gradient(ellipse 57% 110% at 126% 48%, rgba(63,81,75,.82) 0%, rgba(112,143,128,.58) 43%, transparent 100%),
+          radial-gradient(ellipse 50% 50% at 53% 0%, rgba(255,255,248,.77) 0%, transparent 98%),
+          linear-gradient(180deg, #cadfe1 0%, #dcece8 44%, #abcec2 100%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="valley-scenery" aria-hidden="true"></div>
+
+  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="nav-container">
+      <div class="header-left">
+        <a href="https://acestudio.ai/" target="_blank" rel="noopener noreferrer">ACE官網</a>
+        <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank" rel="noopener noreferrer">ACE社群</a>
+      </div>
+      <div class="header-center">
+        <a href="index.html" class="logo"><img src="img/森爾Logo(橫).png" alt="森爾 Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="site-logo-fallback" hidden>✦ 森爾<small>SUNER</small></span></a>
+      </div>
+      <div class="header-right">
+        <div class="dropdown">
+          <button class="dropdown-btn" type="button" aria-expanded="false" aria-controls="otherSingers">其他歌手 ▾</button>
+          <div class="dropdown-content" id="otherSingers">
+            <a href="Suirong.html">穗蓉 (Suirong)</a>
+            <a href="Zhanqiao.html">湛嶠 (Zhanqiao)</a>
+            <a href="Zhiyu.html">雉瑜 (Zhiyu)</a>
+            <a href="vsinger.html">查看全陣容</a>
+          </div>
+        </div>
+        <a href="index.html">返回首頁</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="profile-section" aria-label="岳嵐角色資料">
+      <div class="left-column">
+        <div class="glass-panel name-card">
+          <img class="profile-logo-top" src="img/岳嵐Logo.png" alt="岳嵐 Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <div class="name-fallback" hidden><h1>岳嵐</h1><p>YUELAN · 森嶼之聲</p></div>
+        </div>
+        <div class="glass-panel portrait-card">
+          <img src="img/岳嵐立繪.png" alt="岳嵐全身立繪" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <div class="portrait-fallback" hidden><span class="wheat-icon" aria-hidden="true">🌿</span><p>岳嵐立繪預留</p></div>
+        </div>
+      </div>
+      <div class="glass-panel profile-card">
+        <table class="char-table">
+          <tbody>
+            <tr><td>性別</td><td>男性</td></tr>
+            <tr><td>年齡</td><td>14歲</td></tr>
+            <tr><td>身高</td><td>172cm</td></tr>
+            <tr><td>體重</td><td>62kg</td></tr>
+            <tr><td>生日</td><td>11月28日</td></tr>
+            <tr><td>星座</td><td>射手座 ♐️</td></tr>
+            <tr><td>血型</td><td>O型</td></tr>
+            <tr><td>代表色</td><td><span class="color-indicator"><span class="color-dot"></span>馬卡龍綠</span></td></tr>
+            <tr><td>所屬團體</td><td>森嶼之聲</td></tr>
+            <tr><td>命名來源</td><td>花蓮太魯閣的山嵐</td></tr>
+            <tr><td>立繪插畫</td><td>斯貝</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>© 森爾 (SUNER)</footer>
+
+  <!-- 回到頂部按鈕 -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="回到頂部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+  <script>
+    (() => {
+      const btn = document.getElementById('backToTopBtn');
+      window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 300), { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+
+
+  <script>
+    // 導覽列：開關、點擊外側及 Escape，桌面與手機共用。
+    (() => {
+      const dropdown = document.querySelector('.dropdown');
+      const button = dropdown.querySelector('.dropdown-btn');
+      const menu = dropdown.querySelector('.dropdown-content');
+      function setOpen(open) {
+        menu.classList.toggle('show',open);
+        button.setAttribute('aria-expanded',String(open));
+      }
+      button.addEventListener('click',event=>{
+        event.stopPropagation();
+        setOpen(!menu.classList.contains('show'));
+      });
+      document.addEventListener('click',event=>{
+        if(!dropdown.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape') { setOpen(false); button.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    // 森嶼之聲・岳嵐：馬卡龍綠／嫩葉綠／柔白的五角星粒子拖尾。
+    (() => {
+      const canvas=document.getElementById('cursor-canvas');
+      if(!canvas) return;
+      const ctx=canvas.getContext('2d',{alpha:true});
+      if(!ctx) return;
+      const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+      const colors=['#F7FFE8','#E5FBA1','#D8F58F','#BDE888','#9DDEA6','#7BC59D'];
+      const particles=[];
+      let width=0,height=0,frame=0,lastSpawn=0;
+      const maxParticles=200;
+      function resize(){
+        width=window.innerWidth;
+        height=window.innerHeight;
+        const dpr=Math.min(window.devicePixelRatio||1,2);
+        canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+      }
+      window.addEventListener('resize',resize,{passive:true});resize();
+      function drawStar(x,y,r,rotation){
+        ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();
+        for(let i=0;i<10;i++){
+          const angle=-Math.PI/2+i*Math.PI/5;
+          const radius=i%2===0?r:r*.49;
+          const px=Math.cos(angle)*radius,py=Math.sin(angle)*radius;
+          if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+        }
+        ctx.closePath();ctx.fill();ctx.restore();
+      }
+      function addStar(x,y){
+        const angle=Math.random()*Math.PI*2,speed=Math.random()*1.25+.18;
+        particles.push({
+          x:x+(Math.random()-.5)*13,y:y+(Math.random()-.5)*13,
+          vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed-.38,
+          size:Math.random()*5.8+4.6,color:colors[Math.floor(Math.random()*colors.length)],
+          life:0,maxLife:Math.random()*30+36,rotation:Math.random()*Math.PI*2,
+          rs:(Math.random()-.5)*.09
+        });
+        if(particles.length>maxParticles)particles.splice(0,particles.length-maxParticles);
+        if(!frame)frame=requestAnimationFrame(animate);
+      }
+      function leaveTrail(x,y){
+        if(document.hidden||reduceMotion.matches)return;
+        const now=performance.now();if(now-lastSpawn<12)return;lastSpawn=now;
+        addStar(x,y);addStar(x,y);
+      }
+      window.addEventListener('mousemove',e=>leaveTrail(e.clientX,e.clientY),{passive:true});
+      window.addEventListener('touchmove',e=>{if(e.touches.length)leaveTrail(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+      function animate(){
+        frame=0;ctx.clearRect(0,0,width,height);
+        if(document.hidden||reduceMotion.matches){particles.length=0;return;}
+        for(let i=particles.length-1;i>=0;i--){
+          const p=particles[i];p.life++;
+          if(p.life>=p.maxLife){particles.splice(i,1);continue;}
+          p.x+=p.vx;p.y+=p.vy;p.vy+=.042;p.rotation+=p.rs;
+          const alpha=1-p.life/p.maxLife;
+          ctx.globalAlpha=Math.min(.94,alpha);
+          ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=9;
+          drawStar(p.x,p.y,p.size,p.rotation);
+        }
+        ctx.globalAlpha=1;ctx.shadowBlur=0;
+        if(particles.length)frame=requestAnimationFrame(animate);
+      }
+      function reset(){
+        if(frame)cancelAnimationFrame(frame);frame=0;
+        particles.length=0;ctx.clearRect(0,0,width,height);
+      }
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
+      reduceMotion.addEventListener?.('change',()=>{if(reduceMotion.matches)reset();});
+    })();
+  </script>
+</body>
+</html>

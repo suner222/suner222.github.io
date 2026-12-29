@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiyoVocal 使用說明書 | 森爾</title>
+<meta name="description" content="KiyoVocal 0.5.2 Alpha 使用說明書：安裝、匯入聲庫、歌詞、音高、調聲、KiyoFX、匯出與快速鍵。">
+<meta property="og:title" content="KiyoVocal 使用說明書 | 森爾">
+<meta property="og:description" content="KiyoVocal 0.5.2 Alpha 使用說明書：安裝、匯入聲庫、歌詞、音高、調聲、KiyoFX、匯出與快速鍵。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sunerofficial222-glitch.github.io/suner222/kiyovocal/img/kiyovocal-mark.png">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<script>
+// 先決定主題再畫面，避免閃爍。
+{ let t; try { t = localStorage.getItem('kv-theme'); } catch {}
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/kiyovocal.css">
+<link rel="stylesheet" href="../css/xiaoou.css">
+<script src="../js/lang.js" data-dict="js/lang/"></script>
+<script src="js/kiyovocal.js" defer></script>
+<script src="../js/xiaoou.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#install">跳到內容</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="suner-kiyovocal.html"><img src="img/kiyovocal-mark.png" width="360" height="360" alt="">KiyoVocal</a>
+    <nav aria-label="主選單">
+      <a class="back" href="../index.html">返回森爾首頁</a>
+      <a href="KVmanual.html" aria-current="page">使用說明書</a>
+    </nav>
+    <div class="lang-slot"></div>
+    <button class="jelly theme" type="button" aria-label="切換顯示主題"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.50v2.2M12 19.30v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></g></svg></button>
+  </div>
+</header>
+<div class="lang-slot lang-row"></div>
+<div class="wrap manual">
+  <details class="toc" open><summary>目錄</summary><nav aria-label="目錄"><ol><li><a href="#install">安裝</a></li><li><a href="#first">唱出第一句</a></li><li><a href="#screen">認識介面</a></li><li><a href="#voice">歌手與聲庫</a></li><li><a href="#notes">音符與歌詞</a></li><li><a href="#pitch">音高與顫音</a></li><li><a href="#express">聲態、唱法、呼吸</a></li><li><a href="#kvai">KV AI</a></li><li><a href="#tracks">音軌與伴奏</a></li><li><a href="#fx">KiyoFX 效果器</a></li><li><a href="#record">錄音與虛擬鍵盤</a></li><li><a href="#io">匯入與匯出</a></li><li><a href="#mini">MINI KiyoVocal</a></li><li><a href="#settings">設定</a></li><li><a href="#keys">快速鍵</a></li><li><a href="#help">疑難排解</a></li></ol></nav></details>
+  <main class="doc">
+    <header>
+      <h1>KiyoVocal 使用說明書</h1>
+      <p>適用版本 0.5.2 Alpha，macOS。Alpha 版的功能與畫面可能再調整。</p>
+    </header>
+<section id="install"><h2>安裝</h2><p>需要 Apple 晶片的 Mac 與 macOS 26 以上。Windows 安裝程式尚未完成測試，暫不提供。</p>
+<ol>
+<li>打開 KiyoVocal 的 <code>.pkg</code> 安裝檔。</li>
+<li>選擇要安裝的項目：桌面版、VST3 外掛，或兩者都裝。</li>
+<li>完成後，從「應用程式」開啟 KiyoVocal。</li>
+<li>有安裝 VST3 的話，在 DAW 裡重新掃描外掛，再載入 <strong>MINI KiyoVocal</strong>。</li>
+</ol>
+<p class="note">Alpha 版安裝檔尚未經過 Apple 公證。如果 macOS 不讓你打開，請確認檔案來自 SUNER，再到「系統設定 → 隱私權與安全性」選擇「仍要打開」。</p>
+<h3>第一次啟動</h3>
+<p>KiyoVocal 會先檢測電腦效能，用結果決定介面動畫的品質，以及能不能使用 KV AI。之後可在「設定」重新檢測。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="安裝位置"><table><thead><tr><th scope="col">項目</th><th scope="col">安裝位置</th></tr></thead><tbody><tr><th scope="row">桌面版</th><td>/Applications/KiyoVocal.app</td></tr><tr><th scope="row">VST3</th><td>/Library/Audio/Plug-Ins/VST3/KiyoVocal.vst3</td></tr></tbody></table></div></section>
+<section id="first"><h2>唱出第一句</h2><p>先準備一個 DiffSinger、UTAU 或 DeepVocal 聲庫的 ZIP 檔。KiyoVocal 不附歌手。</p>
+<ol>
+<li><strong>匯入聲庫。</strong>把 ZIP 拖進視窗，等候匯入完成。</li>
+<li><strong>選歌手。</strong>點音軌標題列的歌手選單，選剛才匯入的歌手。</li>
+<li><strong>畫音符。</strong>按 <kbd>B</kbd> 切換到音符筆刷，在鋼琴捲簾上拖曳。第一個音符會自動建立 8 小節的 MIDI 片段。</li>
+<li><strong>填歌詞。</strong>框選全部音符，按 <kbd>⌘</kbd> <span class="keep"><kbd>E</kbd>，</span>輸入整句歌詞後按 <span class="keep"><kbd>Enter</kbd>。</span></li>
+<li><strong>聽聽看。</strong>等合成狀態顯示「合成完成」，按 <kbd>空白鍵</kbd> 播放。</li>
+<li><strong>存檔。</strong>按 <kbd>⌘</kbd> <span class="keep"><kbd>S</kbd>，</span>存成 <code>.kvp</code> 工程。KiyoVocal 不會自動存檔，請記得隨時儲存。</li>
+</ol>
+<figure class="clip"><img src="gif/play.gif" data-still="gif/play.webp" width="1000" height="418" loading="lazy" alt="播放時，指針經過的音符變成紅色"><figcaption><span>播放到的音符會變紅。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
+<h3>從示範工程開始</h3>
+<p>在 macOS 左上角的「KiyoVocal」選單選「導入示範工程…」。成人類有中、日、英、韓各 2 首原創歌曲，兒童類是各地童謠。成人類的示範工程沒有預設歌手，開啟後請自己選一位。</p>
+<figure class="shot"><img src="img/demo-adult.webp" width="1440" height="1160" loading="lazy" alt="示範工程選擇視窗的成人分類"></figure></section>
+<section id="screen"><h2>認識介面</h2><figure><div class="mapped"><img class="on-dark" src="img/main-dark.webp" width="2880" height="1720" alt="KiyoVocal 主視窗，標出九個區域"><img class="on-light" src="img/main-light.webp" width="2880" height="1720" loading="lazy" alt="KiyoVocal 主視窗，標出九個區域"><span style="--x:10%;--y:2.7%">1</span><span style="--x:48%;--y:8.1%">2</span><span style="--x:84.8%;--y:8.1%">3</span><span style="--x:17.2%;--y:19.6%">4</span><span style="--x:48%;--y:16.5%">5</span><span style="--x:35%;--y:44.9%">6</span><span style="--x:2.1%;--y:58%">7</span><span style="--x:60%;--y:73%">8</span><span style="--x:34%;--y:95.5%">9</span></div></figure><ol><li><strong>選單列</strong>：工程、編輯、檢視、歌手與設定。</li><li><strong>播放列</strong>：回到開頭、播放、錄音、循環、節拍器，以及時間、BPM 與拍號。</li><li><strong>合成狀態</strong>：顯示目前進度，點一下可看詳細訊息。</li><li><strong>音軌</strong>：歌手頭像、靜音（M）、獨奏（S）、效果器（FX）、音量與左右聲像。</li><li><strong>編曲區</strong>：所有 MIDI 片段與伴奏音訊。</li><li><strong>音軌標題列</strong>：歌手、歌唱語言、格線、音階輔助，以及獨立視窗按鈕。</li><li><strong>MIDI 工具</strong>：畫音符、分割、擦除、畫音高、顫音等工具。</li><li><strong>鋼琴捲簾</strong>：目前音軌的音符、歌詞與音高曲線。</li><li><strong>參數面板</strong>：聲態、唱法、呼吸與音素。再點一次分頁可收合。</li></ol>
+<h3>移動與縮放</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="移動與縮放"><table><thead><tr><th scope="col">動作</th><th scope="col">操作</th></tr></thead><tbody><tr><th scope="row">上下左右移動</th><td>觸控板雙指滑動，或滑鼠滾輪；按住 <kbd>⇧</kbd> 滾動為左右移動</td></tr><tr><th scope="row">水平縮放</th><td><kbd>⌘</kbd> ＋滾輪，或在時間尺上滾動</td></tr><tr><th scope="row">垂直縮放</th><td><kbd>⌘</kbd> <kbd>⇧</kbd> ＋滾輪，或按住 <kbd>⌘</kbd> 在琴鍵上滾動</td></tr><tr><th scope="row">觸控板</th><td>雙指捏合縮放</td></tr><tr><th scope="row">看到全部音符</th><td>「檢視 → 適應全部音符」</td></tr><tr><th scope="row">調整區域高度</th><td>拖曳各區域之間的橫條</td></tr><tr><th scope="row">回到預設版面</th><td>「檢視 → 重設版面」</td></tr></tbody></table></div>
+<p>鋼琴捲簾右上角的按鈕可以把 MIDI 編輯器移到獨立視窗，再按一次就移回來。</p></section>
+<section id="voice"><h2>歌手與聲庫</h2><h3>匯入聲庫</h3>
+<p>把 ZIP 拖進視窗，KiyoVocal 會自動辨識引擎；也可以從「歌手」選單選擇引擎後匯入。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="可匯入的聲庫"><table><thead><tr><th scope="col">引擎</th><th scope="col">可匯入的檔案</th></tr></thead><tbody><tr><th scope="row">DiffSinger</th><td>DiffSinger 聲庫 ZIP。聲庫需要另外的 Vocoder 時，從同一個選單匯入 Vocoder 的 ZIP、OUDEP 或資料夾。</td></tr><tr><th scope="row">UTAU</th><td>含 WAV 與 oto.ini 的聲庫 ZIP</td></tr><tr><th scope="row">DeepVocal</th><td>含 SKC 與 SKI，或 voice.sksd 的聲庫 ZIP</td></tr></tbody></table></div>
+<p>請遵守聲庫的使用條款，特別是商用、標示與改作的規定。</p>
+<h3>自己整理聲庫檔案</h3>
+<p>「歌手 → 開啟歌手資料夾」會打開存放位置。增刪檔案後，選「重新掃描聲庫」更新清單。</p>
+<h3>歌唱語言</h3>
+<p>音軌語言在歌手選單旁邊設定。只想改幾個音符時，選取音符後按右鍵，從「歌唱語言」選擇。可用的語言依聲庫而定。</p>
+<h3>立繪</h3>
+<p>聲庫附有立繪時，可從「檢視 → 聲庫角色立繪」顯示在鋼琴捲簾後方，並調整透明度。</p></section>
+<section id="notes"><h2>音符與歌詞</h2><h3>編輯音符</h3>
+<figure class="clip"><img src="gif/notes.gif" data-still="gif/notes.webp" width="1000" height="418" loading="lazy" alt="按住拖曳畫出六個音符"><figcaption><span>用音符筆刷拖曳，畫出一段旋律。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="編輯音符"><table><thead><tr><th scope="col">動作</th><th scope="col">操作</th></tr></thead><tbody><tr><th scope="row">新增</th><td>用音符筆刷（<span class="keep"><kbd>B</kbd>）</span>拖曳，或用指標（<span class="keep"><kbd>V</kbd>）</span>在空白處按兩下</td></tr><tr><th scope="row">移動與改長度</th><td>拖曳音符，或拖曳音符左右邊緣</td></tr><tr><th scope="row">多選</th><td>用指標框選，或按住 <kbd>⌘</kbd> 點選</td></tr><tr><th scope="row">分割</th><td>剪刀工具（<span class="keep"><kbd>X</kbd>）</span>，在要切開的位置點一下</td></tr><tr><th scope="row">長度加倍、減半</th><td>工具列的 ×2、÷2</td></tr><tr><th scope="row">暫時關閉吸附</th><td>編輯時按住 <kbd>⌥</kbd></td></tr><tr><th scope="row">刪除</th><td>選取後按 <span class="keep"><kbd>⌫</kbd>，</span>或用橡皮擦擦過</td></tr></tbody></table></div>
+<p>音符要畫在 MIDI 片段內。提示「請在 MIDI 片段內新增音符」時，在上方編曲區的 MIDI 軌按兩下，就會新增一小節的片段。</p>
+<h3>填歌詞</h3>
+<figure class="clip"><img src="gif/lyrics.gif" data-still="gif/lyrics.webp" width="1000" height="418" loading="lazy" alt="框選音符後輸入整句歌詞"><figcaption><span>框選全部音符，輸入一整句，歌詞會逐字填入。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
+<ul>
+<li><strong>一個音符：</strong>按兩下音符輸入，<kbd>Tab</kbd> 跳到下一個音符。</li>
+<li><strong>一整句：</strong>選取多個音符，點下方出現的歌詞條，貼上整句歌詞。</li>
+<li><strong>整段：</strong>選取後按 <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd> 開啟批次填詞，可略過延音，也可讓歌詞順延到後面的音符。</li>
+</ul>
+<p>中文和日文假名會逐字分配。英文以空格分開單字；用雙引號包住的文字會留在同一個音符。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="歌詞寫法"><table><thead><tr><th scope="col">想做的事</th><th scope="col">寫法</th></tr></thead><tbody><tr><th scope="row">延長前一個音</th><td>在後面的音符填 <code>-</code> 或 <code>+</code>，日文可用 <code>ー</code></td></tr><tr><th scope="row">歌詞往前或往後移</th><td>在音符上按右鍵，選「由此前移歌詞」或「由此後移歌詞」</td></tr><tr><th scope="row">呼吸、休止</th><td><code>AP</code> 是呼吸，<code>SP</code> 是休止</td></tr></tbody></table></div>
+<h3>修正發音</h3>
+<p>按兩下音符上方的音素，就能直接改寫。白色是聲庫支援的音素，紅色不支援、無法儲存。清空後按 <kbd>Enter</kbd> 恢復自動。</p>
+<h3>格線與音階輔助</h3>
+<p>格線選單可選自動、1/4 到 1/64、三連音，或「自由調整」關閉吸附。「音階」按鈕會標出所選音階或和弦的音，不會更動已經寫好的音符。</p></section>
+<section id="pitch"><h2>音高與顫音</h2><figure class="clip"><img src="gif/pitch.gif" data-still="gif/pitch.webp" width="1000" height="418" loading="lazy" alt="在音符上畫出由低往上滑的音高"><figcaption><span>畫出句首由低往上滑的音高。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="音高工具"><table><thead><tr><th scope="col">工具</th><th scope="col">按鍵</th><th scope="col">用途</th></tr></thead><tbody><tr><th scope="row">音高手繪、控制點</th><td><kbd>1</kbd></td><td>在音符上畫出音高。再按一次切換成控制點，拖曳調整；<kbd>⌥</kbd> ＋右鍵刪除控制點。</td></tr><tr><th scope="row">固定音高</th><td><kbd>2</kbd></td><td>畫出一段完全固定的音高。</td></tr><tr><th scope="row">擦除音高</th><td><kbd>3</kbd></td><td>清除刷過範圍的手繪與固定音高。</td></tr><tr><th scope="row">顫音</th><td><kbd>4</kbd></td><td>在音符內拖曳，決定顫音的範圍。</td></tr><tr><th scope="row">音高平滑</th><td><kbd>5</kbd></td><td>把刷過的音高拉回音符音高。</td></tr></tbody></table></div>
+<h3>調整顫音</h3>
+<figure class="clip"><img src="gif/vibrato.gif" data-still="gif/vibrato.webp" width="1000" height="418" loading="lazy" alt="在音符後半加入顫音，再拖曳方塊調整"><figcaption><span>拖曳出顫音範圍，再調整振幅與頻率。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
+<p>選取有顫音的音符後，會出現控制點：</p>
+<ul>
+<li>方塊調整起點、終點、振幅、相位與頻率。</li>
+<li>圓點調整淡入與淡出。</li>
+<li>按住 <kbd>⇧</kbd> 拖曳可以細調。</li>
+</ul>
+<p>要重來時，選取音符，選「編輯 → 音符 → 重設所選音符 Pitch」。</p></section>
+<section id="express"><h2>聲態、唱法、呼吸</h2><p>點鋼琴捲簾下方的「聲態」或「唱法」，按鈕會展開成各個參數，同時打開參數面板。再點一次選取的項目就會收合。左側有四個工具：手繪、直線、橡皮擦、重設。按住右鍵拖曳也可以擦除。</p>
+<figure class="clip"><img src="gif/express.gif" data-still="gif/express.webp" width="1000" height="570" loading="lazy" alt="點聲態展開四個參數並畫張力曲線，再點唱法選 Power"><figcaption><span>點「聲態」或「唱法」會展開各個項目，選一項後在上方畫曲線。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
+<h3>聲態</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="聲態參數"><table><thead><tr><th scope="col">參數</th><th scope="col">引擎</th><th scope="col">作用</th></tr></thead><tbody><tr><th scope="row">氣聲</th><td>DiffSinger</td><td>歌聲中的氣息感</td></tr><tr><th scope="row">假音</th><td>DiffSinger</td><td>偏真聲或假聲</td></tr><tr><th scope="row">張力</th><td>DiffSinger</td><td>聲音的緊實與力度</td></tr><tr><th scope="row">響度</th><td>DiffSinger</td><td>強弱與動態</td></tr><tr><th scope="row">VEL、VOL</th><td>UTAU、DeepVocal</td><td>輔音速度、音符音量（0–200，預設 100）</td></tr><tr><th scope="row">g</th><td>UTAU、DeepVocal</td><td>共振峰（−100–100）</td></tr><tr><th scope="row">Mt、Mb</th><td>UTAU、DeepVocal</td><td>張力、氣聲（−100–100）</td></tr><tr><th scope="row">Mv</th><td>UTAU、DeepVocal</td><td>有聲成分的比例（0–100）</td></tr></tbody></table></div>
+<p>聲庫不支援的參數仍可編輯和儲存，但聽不出變化，面板會標示。</p>
+<h3>唱法</h3>
+<p>Soft 柔和、Power 有力、Crying 帶哭腔、Lively 活潑，用曲線控制強弱。歌手有原生唱法時，會列在同一個面板。標示「後級音色近似」表示聲庫沒有這種唱法，由 KiyoVocal 處理音色來模擬。</p>
+<h3>呼吸與音素</h3>
+<ul>
+<li>兩句之間有空隙時，點「+新增呼吸」加入換氣。拖曳呼吸的邊緣可調整長度。</li>
+<li>DiffSinger 合成後會顯示音素，拖曳左邊界可調整子音與母音的時間，按右鍵恢復預設。</li>
+<li>UTAU 與 DeepVocal 點擊音符，可輸入先行發聲（PRE）與重疊（OVL），單位是毫秒；留空使用聲庫預設。</li>
+</ul></section>
+<section id="kvai"><h2>KV AI</h2><p>KV AI 會分析整首歌，安排每一句的唱法、聲態與顫音。在「設定」的「KV AI」開啟或關閉。需要效能等級中階以上的電腦。</p>
+<ul>
+<li>手動設定的唱法、手繪音高與手動顫音優先，KV AI 不會覆寫。</li>
+<li>DiffSinger 聲庫能自己唱出音高時，KV AI 只做輕微修飾。</li>
+</ul>
+<h3>把建議變成可編輯的曲線</h3>
+<p>選「編輯 → 音符 → 檢視歌曲情境…」，會列出分析到的樂句與力度。按「套用」後，建議會寫進音軌，可以繼續修改，也可以復原。</p></section>
+<section id="tracks"><h2>音軌與伴奏</h2><p>最多可有 16 條 MIDI 軌與 8 條伴奏軌。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="音軌操作"><table><thead><tr><th scope="col">動作</th><th scope="col">操作</th></tr></thead><tbody><tr><th scope="row">新增音軌</th><td>在編曲區按右鍵，或「編輯 → 音軌 → 新增音軌」</td></tr><tr><th scope="row">新增 MIDI 片段</th><td>在 MIDI 軌的空白處按兩下或拖曳</td></tr><tr><th scope="row">加入伴奏</th><td>把 WAV、FLAC、AIFF 或 MP3 拖進編曲區</td></tr><tr><th scope="row">移動片段</th><td>拖曳片段；按住 <kbd>⌘</kbd> 可框選多個</td></tr><tr><th scope="row">切割、合併、換色</th><td>在片段上按右鍵</td></tr><tr><th scope="row">改名、刪除、合併音軌</th><td>在音軌上按右鍵</td></tr></tbody></table></div>
+<h3>速度、拍號與循環</h3>
+<ul>
+<li>點 BPM 可輸入 20–400 的速度；點拍號可改分子與分母。</li>
+<li>循環按鈕會重複播放整個工程。只想循環一段時，選取音符，按右鍵選「指定循環區間」。</li>
+</ul>
+<p>工程目前使用單一速度與拍號。匯入有速度變化的檔案時，只套用起始速度。</p></section>
+<section id="fx"><h2>KiyoFX 效果器</h2><p>點音軌上的 FX 打開效果器側欄，點 MASTER FX 處理母帶。歌聲音軌可用 11 款人聲效果器；伴奏與母帶使用 KiyoBus。</p>
+<p>新的 MIDI 軌會依序掛上 KiyoSift、KiyoClamp、KiyoVox、KiyoHaven，AUTO 都已開啟。</p>
+<ul>
+<li>側欄的小卡片可調主要參數。在卡片上按右鍵可打開完整視窗、停用、替換或移除。</li>
+<li>AUTO 會依音軌的實際聲音持續調整參數。關閉 AUTO 時保留目前的數值，再自己接手調整。</li>
+</ul>
+<div class="scroll" tabindex="0" role="region" aria-label="效果器一覽"><table><thead><tr><th scope="col">效果器</th><th scope="col">功能</th><th scope="col">什麼時候用</th></tr></thead><tbody><tr><th scope="row">KiyoSift</th><td>齒音抑制</td><td>S、SH 太刺耳</td></tr><tr><th scope="row">KiyoClamp</th><td>動態壓縮</td><td>音量忽大忽小</td></tr><tr><th scope="row">KiyoVox</th><td>EQ、增強、和聲</td><td>聲音不夠清楚或太單薄</td></tr><tr><th scope="row">KiyoHaven</th><td>殘響</td><td>需要空間感</td></tr><tr><th scope="row">KiyoSaturation</th><td>飽和與諧波</td><td>想要溫暖、厚實</td></tr><tr><th scope="row">KiyoMira</th><td>人聲加倍</td><td>副歌想更寬、更厚</td></tr><tr><th scope="row">KiyoWisp</th><td>空氣感</td><td>高頻不夠通透</td></tr><tr><th scope="row">KiyoDrift</th><td>延遲與回聲</td><td>句尾想有回聲</td></tr><tr><th scope="row">KiyoRelay</th><td>通訊音色</td><td>電話、廣播效果</td></tr><tr><th scope="row">KiyoAlloy</th><td>金屬音色</td><td>機器人聲</td></tr><tr><th scope="row">KiyoFlick</th><td>節奏切片</td><td>斷奏、Glitch</td></tr><tr><th scope="row">KiyoBus</th><td>總線處理</td><td>伴奏與母帶的最後整理</td></tr></tbody></table></div>
+<h3>在其他 DAW 使用</h3>
+<p>Kiyo FX Suite 是獨立安裝的外掛，提供 VST3 與 AU 格式的同 12 款效果器，不需要安裝 KiyoVocal。</p></section>
+<section id="record"><h2>錄音與虛擬鍵盤</h2><p>錄音會把你彈的音記錄成音符，不會錄下麥克風的聲音。</p>
+<ol>
+<li>選取要錄的 MIDI 軌，把播放指針移到起點。</li>
+<li>按錄音鈕。有接 MIDI 鍵盤時直接彈奏；沒有的話，會自動打開虛擬鍵盤。</li>
+<li>再按一次錄音鈕結束，音符會加入音軌。和現有音符重疊的部分會略過。</li>
+</ol>
+<p>按 <kbd>⌘</kbd> <kbd>K</kbd> 可隨時打開虛擬鍵盤。白鍵是 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <span class="keep"><kbd>K</kbd>，</span>黑鍵是 <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <span class="keep"><kbd>U</kbd>，</span><kbd>Z</kbd> 和 <kbd>X</kbd> 切換八度。錄音時節拍器會自動打開，沒有預備拍。</p></section>
+<section id="io"><h2>匯入與匯出</h2><h3>匯入其他軟體的工程</h3>
+<p>把檔案拖進視窗，或使用「檔案 → 匯入工程」。選擇要匯入的音軌，以及要新增音軌或覆蓋目前的音軌。支援 USTX、UST、DV、UFDATA 與 MIDI。</p>
+<h3>匯出音訊</h3>
+<p>選「檔案 → 匯出音訊…」。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="匯出選項"><table><thead><tr><th scope="col">項目</th><th scope="col">選項</th></tr></thead><tbody><tr><th scope="row">匯出內容</th><td>整個工程，或只有人聲（純人聲）</td></tr><tr><th scope="row">格式</th><td>WAV：16 或 24-bit，44.1、48 或 96 kHz<br>MP3：128–320 kbps，44.1 或 48 kHz</td></tr><tr><th scope="row">聲道</th><td>立體聲或單聲道</td></tr></tbody></table></div>
+<p>沒有歌手或合成失敗的音軌會留白，完成後會列出是哪幾軌。</p>
+<h3>匯出工程</h3>
+<p>可匯出 USTX、UST（目前音軌）、DV（實驗性）、UFDATA 與 MIDI。這些格式不包含完整的效果器、音訊軌和演唱參數，請保留原本的 KVP 工程。</p></section>
+<section id="mini"><h2>MINI KiyoVocal</h2><p>MINI KiyoVocal 是 VST3 樂器外掛，在 DAW 的樂器軌上載入。鋼琴捲簾、歌詞、音高、聲態與唱法的操作都和桌面版相同。</p>
+<figure class="shot"><img class="on-dark" src="img/mini-dark.webp" width="2880" height="1720" loading="lazy" alt="MINI KiyoVocal 介面"><img class="on-light" src="img/mini-light.webp" width="2880" height="1720" loading="lazy" alt="MINI KiyoVocal 介面"></figure>
+<h3>和桌面版不同的地方</h3>
+<ul>
+<li>播放位置、速度、拍號與循環都跟隨 DAW。</li>
+<li>內容隨 DAW 的工程一起儲存，<kbd>⌘</kbd> <kbd>S</kbd> 交給 DAW。</li>
+<li>沒有伴奏軌、內建效果器、錄音與匯出音訊，這些由 DAW 處理。效果器可搭配 Kiyo FX Suite。</li>
+<li>音符可以畫在任何位置，不需要先建立片段。</li>
+</ul>
+<h3>音量與 PAN 遙控器</h3>
+<figure class="clip small"><img src="gif/mini.gif" data-still="gif/mini.webp" width="420" height="708" loading="lazy" alt="沿外環畫圈調音量，再轉中央旋鈕調 PAN"><figcaption><span>沿外環畫圈調音量，轉中央旋鈕調 PAN。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
+<div class="scroll" tabindex="0" role="region" aria-label="遙控器操作"><table><thead><tr><th scope="col">調整</th><th scope="col">操作</th></tr></thead><tbody><tr><th scope="row">音量</th><td>沿外環畫圈，或按 ＋ −。按兩下外環回到 0 dB</td></tr><tr><th scope="row">PAN</th><td>轉中央旋鈕，或按 〈 〉。按兩下旋鈕回到中央</td></tr><tr><th scope="row">輸入數值</th><td>點一下 dB 或 PAN 的數字</td></tr></tbody></table></div>
+<h3>把 DAW 的旋律帶進來</h3>
+<p>在 DAW 的音軌上播放 MIDI，停止後音符會加入 MINI。再次播放時，位置相同的音符會保留歌詞與音高。</p></section>
+<section id="settings"><h2>設定</h2><p>按 <kbd>⌘</kbd> <kbd>,</kbd> 開啟設定。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="設定項目"><table><thead><tr><th scope="col">項目</th><th scope="col">說明</th></tr></thead><tbody><tr><th scope="row">介面語言</th><td>繁體中文、简体中文、English、日本語、한국어，或跟隨系統。重新開啟編輯器後套用。</td></tr><tr><th scope="row">顯示主題</th><td>石墨黑（暗色）、香草白（淺色）</td></tr><tr><th scope="row">輸出裝置、取樣率</th><td>桌面版的音訊輸出</td></tr><tr><th scope="row">播放時自動翻頁</th><td>畫面跟著播放指針前進</td></tr><tr><th scope="row">音符播放動畫</th><td>播放到的音符會變紅並彈跳</td></tr><tr><th scope="row">KV AI</th><td>開啟或關閉自動演唱安排</td></tr><tr><th scope="row">SUNER Jelly</th><td>果凍材質與動畫。電腦較慢時可以關閉</td></tr><tr><th scope="row">重新檢測電腦效能</th><td>更換硬體或系統後使用</td></tr></tbody></table></div></section>
+<section id="keys"><h2>快速鍵</h2><p>下表是 macOS 的按鍵。</p>
+<h3>工程與播放</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="工程與播放快速鍵"><table><thead><tr><th scope="col">按鍵</th><th scope="col">功能</th></tr></thead><tbody><tr><th scope="row"><kbd>空白鍵</kbd></th><td>播放、停止</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>N</kbd></th><td>新建專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>O</kbd></th><td>開啟專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>S</kbd></th><td>儲存專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>S</kbd></th><td>另存新檔</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>Z</kbd></th><td>復原</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Z</kbd> 或 <kbd>⌘</kbd> <kbd>Y</kbd></th><td>重做</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>K</kbd></th><td>虛擬鍵盤</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>,</kbd></th><td>設定</td></tr></tbody></table></div>
+<h3>音符</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="音符快速鍵"><table><thead><tr><th scope="col">按鍵</th><th scope="col">功能</th></tr></thead><tbody><tr><th scope="row"><kbd>⌘</kbd> <kbd>A</kbd></th><td>全選音符</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>C</kbd> <kbd>⌘</kbd> <kbd>X</kbd> <kbd>⌘</kbd> <kbd>V</kbd></th><td>複製、剪下、貼上</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>D</kbd></th><td>建立副本</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>E</kbd></th><td>編輯所選音符的歌詞；沒有選取時，在播放指針處分割音符</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd></th><td>批次填詞</td></tr><tr><th scope="row"><kbd>Enter</kbd></th><td>編輯所選音符的歌詞</td></tr><tr><th scope="row"><kbd>⌫</kbd></th><td>刪除</td></tr><tr><th scope="row"><kbd>Esc</kbd></th><td>取消選取</td></tr></tbody></table></div>
+<h3>工具</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="工具快速鍵"><table><thead><tr><th scope="col">按鍵</th><th scope="col">工具</th></tr></thead><tbody><tr><th scope="row"><kbd>V</kbd></th><td>指標</td></tr><tr><th scope="row"><kbd>B</kbd></th><td>音符筆刷</td></tr><tr><th scope="row"><kbd>X</kbd></th><td>分割音符</td></tr><tr><th scope="row"><kbd>1</kbd></th><td>音高手繪、控制點</td></tr><tr><th scope="row"><kbd>2</kbd></th><td>固定音高</td></tr><tr><th scope="row"><kbd>3</kbd></th><td>擦除音高</td></tr><tr><th scope="row"><kbd>4</kbd></th><td>顫音</td></tr><tr><th scope="row"><kbd>5</kbd></th><td>音高平滑</td></tr></tbody></table></div></section>
+<section id="help"><h2>疑難排解</h2><h3>按播放沒有歌聲</h3>
+<ol>
+<li>確認音軌有選歌手，而且沒有按下靜音（M）。</li>
+<li>看合成狀態。還在「合成中」時請稍候；顯示「合成失敗」時點一下看原因。</li>
+<li>選「歌手 → 重新合成」。</li>
+</ol>
+<h3>鋼琴捲簾上方出現紅線或橙線</h3>
+<p>紅線表示這段音符沒有聲音，橙線表示引擎回報問題但仍有聲音。把滑鼠停在線上，會顯示原因。</p>
+<h3>有些字沒有唱出來</h3>
+<p>聲庫可能沒有這個發音。點合成狀態可看到缺少的歌詞。確認歌唱語言正確，或改用聲庫支援的寫法。</p>
+<h3>聲庫匯入後找不到歌手</h3>
+<p>選「歌手 → 重新掃描聲庫」。仍然沒有時，確認 ZIP 裡有該引擎需要的檔案，見<a href="#voice">歌手與聲庫</a>。</p>
+<h3>DAW 裡找不到 MINI KiyoVocal</h3>
+<p>在 DAW 重新掃描 VST3 外掛。舊版在 DAW 裡的名稱是「KiyoVocal Plugin」；用舊名稱存檔的工程，可能需要重新掛上外掛。</p>
+<h3>KV AI 無法開啟</h3>
+<p>設定裡會寫明原因。尚未檢測效能時，按「重新檢測電腦效能」；等級低於中階的電腦無法使用 KV AI，其他功能不受影響。</p>
+<h3>介面不順</h3>
+<p>在設定關閉 SUNER Jelly 與音符播放動畫。</p></section>
+  </main>
+</div>
+<footer>
+  <div class="wrap">
+    <img src="img/suner.png" width="480" height="138" alt="SUNER 森爾">
+    <div>
+      <p>Copyright © SUNER</p>
+      <p><a href="../index.html">返回森爾首頁</a></p>
+      <p>KiyoVocal 使用 Qt、JUCE、OpenUtau、ONNX Runtime、LibYAML、LAME 等第三方元件。DiffSinger、UTAU、DeepVocal、Qt、JUCE、OpenUtau 等名稱屬於各自的權利人。</p>
+    </div>
+  </div>
+</footer>
+<div class="ou-corner"><button type="button" class="mascot-open" data-root="../" data-mode="manual" aria-expanded="false"><span class="ou-bubble">點我問我問題</span><img src="img/xiaoou.webp" width="300" height="300" alt=""></button></div>
+</body>
+</html>

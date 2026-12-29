@@ -1,0 +1,322 @@
+/* SUNER Jelly：森爾官網共用材質
+   材質定義、光源方向與按壓時間依 KiyoVocal 的 SUNER_JELLY.md。
+
+   使用方式
+   - 在頁面的 <style> 之前載入。這裡的元件規則都包在 :where() 內（權重為 0），頁面可直接覆寫。
+   - 各頁只在自己的 :root 設定色票：
+       --jelly-tint      果凍底色（淡）
+       --jelly-deep      同色系的深色，用於陰影與厚度
+       --jelly-ink       按鈕文字
+       --jelly-candy-1～3  果凍按鈕的三色
+       --jelly-bar-tint  深色導覽列的底色（<html data-jelly-bar="dark"> 時使用）
+   - StreetEchoes 的深色頁面使用 <html data-jelly="dark">。 */
+
+/* 按壓深度：1 為完全凹陷，負值為放開後略微隆起。 */
+@property --jelly-dent { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* Safari 在樣式載入完成的瞬間會對所有元素播放過場，使隱藏的手機選單閃現。
+   頁面就緒前不播放過場；js/jelly.js 會在就緒後加上 data-jelly-ready。 */
+:root:not([data-jelly-ready]) *,
+:root:not([data-jelly-ready]) *::before,
+:root:not([data-jelly-ready]) *::after { transition: none !important; }
+
+/* ================= 色票 ================= */
+:root {
+  /* 森爾四色：導覽列底色與滑鼠粒子 */
+  --suner-yellow: #F9E49A;
+  --suner-cream: #FFF3D1;
+  --suner-blue: #C5E4F8;
+  --suner-mint: #BAEBD8;
+
+  --jelly-tint: #c7e3f0;
+  --jelly-deep: #316c8e;
+  --jelly-ink: #27536a;
+  --jelly-bar-tint: #24303a;
+  --jelly-accent: var(--accent-dark, var(--accent, #0284c7));
+  --jelly-clear: 36%;   /* 卡片中段的不透明度，中央透光 */
+  --jelly-blur: blur(3px) saturate(110%);
+
+  --jelly-tint-1: color-mix(in srgb, var(--jelly-tint) 16%, #fff);
+  --jelly-tint-2: color-mix(in srgb, var(--jelly-tint) 46%, #fff);
+  --jelly-tint-3: color-mix(in srgb, var(--jelly-tint) 80%, #fff);
+
+  /* 透明果凍：卡片、浮動面板 */
+  --jelly-body: linear-gradient(177deg,
+    rgba(255,255,255,.78) 0%,
+    color-mix(in srgb, var(--jelly-tint-1) 58%, transparent) 18%,
+    color-mix(in srgb, var(--jelly-tint-2) var(--jelly-clear), transparent) 58%,
+    color-mix(in srgb, var(--jelly-tint-3) 54%, transparent) 91%,
+    color-mix(in srgb, var(--jelly-tint) 62%, transparent) 100%);
+  --jelly-border: rgba(255,255,255,.86);
+  --jelly-rim: inset 0 2px 3px rgba(255,255,255,.94), inset 0 -4px 9px color-mix(in srgb, var(--jelly-deep) 15%, transparent), inset 0 0 0 1px rgba(255,255,255,.42);
+  --jelly-shadow: 0 7px 19px color-mix(in srgb, var(--jelly-deep) 14%, transparent), 0 1px 3px color-mix(in srgb, var(--jelly-deep) 10%, transparent);
+  --jelly-shadow-lift: 0 10px 21px color-mix(in srgb, var(--jelly-deep) 19%, transparent);
+
+  /* 選單與對話框：較不透明，文字保持清楚 */
+  --jelly-popup: linear-gradient(176deg, rgba(255,255,255,.97), color-mix(in srgb, var(--jelly-tint-1) 93%, transparent) 55%, color-mix(in srgb, var(--jelly-tint-2) 94%, transparent));
+
+  /* 仙草凍：導覽列與頁尾 */
+  --jelly-bar: linear-gradient(180deg, rgba(255,255,255,.84), color-mix(in srgb, var(--jelly-tint-1) 70%, transparent) 50%, color-mix(in srgb, var(--jelly-tint-3) 70%, transparent));
+  --jelly-bar-shadow: 0 4px 12px color-mix(in srgb, var(--jelly-deep) 11%, transparent), inset 0 1px 0 rgba(255,255,255,.85);
+
+  /* 卡片內的凹槽 */
+  --jelly-inset: linear-gradient(180deg, rgba(255,255,255,.74), color-mix(in srgb, var(--jelly-tint-1) 50%, transparent) 48%, color-mix(in srgb, var(--jelly-tint-2) 60%, transparent));
+  --jelly-inset-shadow: inset 0 1px 2px rgba(255,255,255,.92), inset 0 -3px 6px color-mix(in srgb, var(--jelly-deep) 12%, transparent), 0 2px 5px color-mix(in srgb, var(--jelly-deep) 6%, transparent);
+
+  /* 果凍按鈕的三色：預設為 KiyoVocal 的星羽藍、星霧紫、粉；歌手頁改用各自的代表色 */
+  --jelly-candy-1: #c7eefb;
+  --jelly-candy-2: #babceb;
+  --jelly-candy-3: #f4b7cc;
+}
+
+/* 深色導覽列：森嶼之聲與 StreetEchoes */
+:root[data-jelly-bar="dark"] {
+  --jelly-bar: linear-gradient(180deg,
+    color-mix(in srgb, color-mix(in srgb, var(--jelly-bar-tint) 90%, #fff) 88%, transparent),
+    color-mix(in srgb, var(--jelly-bar-tint) 86%, transparent) 42%,
+    color-mix(in srgb, color-mix(in srgb, var(--jelly-bar-tint) 82%, #0e1219) 90%, transparent));
+  --jelly-bar-shadow: 0 4px 14px rgba(14,18,25,.18), inset 0 1px 1px rgba(255,255,255,.22), inset 0 -2px 4px rgba(14,18,25,.16);
+  --jelly-bar-border: rgba(255,255,255,.24);
+  --jelly-popup-dark: linear-gradient(176deg,
+    color-mix(in srgb, var(--jelly-bar-tint) 82%, #fff),
+    var(--jelly-bar-tint) 45%,
+    color-mix(in srgb, var(--jelly-bar-tint) 84%, #0e1219));
+}
+
+/* 森嶼之聲：卡片後方是場景，中段較不透明以保持文字清楚 */
+:root[data-jelly-bar="dark"]:not([data-jelly="dark"]) { --jelly-clear: 56%; }
+
+/* 石墨黑系：深色果凍 */
+:root[data-jelly="dark"] {
+  --jelly-border: color-mix(in srgb, var(--accent) 34%, rgba(255,255,255,.16));
+  --jelly-body: linear-gradient(177deg,
+    color-mix(in srgb, var(--accent) 30%, transparent) 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--accent) 34%, var(--jelly-tint)) 40%, transparent) 18%,
+    color-mix(in srgb, var(--jelly-tint) 52%, transparent) 58%,
+    color-mix(in srgb, var(--jelly-deep) 66%, transparent) 91%,
+    color-mix(in srgb, var(--jelly-deep) 74%, transparent) 100%);
+  --jelly-rim: inset 0 2px 3px rgba(255,255,255,.28), inset 0 -4px 9px color-mix(in srgb, var(--jelly-deep) 62%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  --jelly-shadow: 0 9px 24px rgba(4,8,16,.30), 0 1px 3px rgba(4,8,16,.24);
+}
+
+/* ================= 仙草凍：導覽列、頁尾 ================= */
+:where(header) {
+  background: var(--jelly-bar);
+  border-bottom: 1px solid var(--jelly-bar-border, var(--jelly-border));
+  box-shadow: var(--jelly-bar-shadow);
+  -webkit-backdrop-filter: var(--jelly-blur);
+  backdrop-filter: var(--jelly-blur);
+}
+/* 深色頁面的頁尾是疊在場景上的一行文字，不加底座。 */
+:where(:root:not([data-jelly-bar="dark"]) footer) {
+  background: var(--jelly-bar);
+  border-top: 1px solid var(--jelly-border);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.75);
+  -webkit-backdrop-filter: var(--jelly-blur);
+  backdrop-filter: var(--jelly-blur);
+}
+
+/* ================= 透明果凍：卡片 ================= */
+:where(.glass-panel, .page-hero, .portal-card, .roster-card, .timeline-content, .news-card, .social-panel,
+  .singer-card, .room-card, .archive, .gallery-item, .mv-card-link, .spotify-embed, .reference-sheet-wrapper, .empty-state-panel) {
+  background: var(--jelly-body);
+  border: 1px solid var(--jelly-border);
+  box-shadow: var(--jelly-shadow), var(--jelly-rim);
+  -webkit-backdrop-filter: var(--jelly-blur);
+  backdrop-filter: var(--jelly-blur);
+}
+:where(.empty-state-panel) { border: 2px dashed color-mix(in srgb, var(--jelly-deep) 26%, #fff); }
+/* 卡片裡的卡片：陰影收斂，不重複取樣背景 */
+:where(.glass-panel :is(.news-card, .mv-card-link, .spotify-embed)) {
+  box-shadow: var(--jelly-rim), 0 3px 8px color-mix(in srgb, var(--jelly-deep) 8%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:where(a.portal-card, .roster-card, .timeline-content, .news-card, .singer-card, .gallery-item, .mv-card-link, .spotify-embed):where(:hover) {
+  border-color: #fff;
+  box-shadow: var(--jelly-shadow-lift), var(--jelly-rim);
+}
+
+/* 選單、對話框、對話泡泡 */
+:where(.dropdown-content, .mobile-menu-overlay) {
+  background: var(--jelly-popup);
+  -webkit-backdrop-filter: var(--jelly-blur);
+  backdrop-filter: var(--jelly-blur);
+}
+:where(.dropdown-content) {
+  border: 1px solid var(--jelly-border);
+  box-shadow: 0 15px 41px color-mix(in srgb, var(--jelly-deep) 20%, transparent), var(--jelly-rim);
+}
+:where(.dropdown-content) { border-radius: 14px; }
+
+/* 彈出視窗：結構與 KiyoVocal「關於」視窗相同，底色用淺色版以保持內文清楚。
+   半透明本體（左上星羽藍、右下星霧紫透光）、上緣凝膠光澤、8px 內側亮邊、1px 亮外框。
+   全部畫在元素本身的背景與內陰影，視窗內文捲動時光澤與亮邊不會跟著移動。 */
+:where(.modal-overlay) {
+  background: color-mix(in srgb, var(--jelly-deep) 20%, rgba(255,255,255,.10));
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+:where(.modal-card h2) { padding-right: 46px; }  /* 長標題不壓到右上角的關閉鈕 */
+:where(.modal-card, .modal-content) {
+  border: 1px solid rgba(255,255,255,.88);
+  background:
+    radial-gradient(ellipse 47% 15px at 47% 17px, rgba(255,255,255,.95), rgba(255,255,255,0)),
+    radial-gradient(ellipse 60% 55% at 4% 20%, color-mix(in srgb, var(--jelly-candy-1) 62%, transparent), transparent),
+    radial-gradient(ellipse 62% 62% at 94% 97%, color-mix(in srgb, var(--jelly-candy-3) 46%, transparent), transparent),
+    linear-gradient(165deg,
+      color-mix(in srgb, color-mix(in srgb, var(--jelly-candy-1) 22%, #fff) 91%, transparent),
+      color-mix(in srgb, color-mix(in srgb, var(--jelly-candy-2) 14%, #fff) 88%, transparent) 46%,
+      color-mix(in srgb, color-mix(in srgb, var(--jelly-candy-3) 24%, #fff) 88%, transparent));
+  box-shadow:
+    0 2px 5px color-mix(in srgb, var(--jelly-deep) 18%, transparent),
+    0 18px 44px color-mix(in srgb, var(--jelly-deep) 30%, transparent),
+    inset 0 0 0 8px rgba(255,255,255,.20),
+    inset 0 0 0 9px rgba(255,255,255,.34),
+    inset 6px 7px 11px -3px rgba(255,255,255,.95),
+    inset -6px -8px 13px -3px color-mix(in srgb, var(--jelly-candy-2) 78%, transparent);
+}
+:where(.dropdown-content a:hover) { background: color-mix(in srgb, var(--jelly-tint) 62%, transparent); }
+:where([data-jelly-bar="dark"] .dropdown-content) {
+  background: var(--jelly-popup-dark);
+  border-color: rgba(255,255,255,.26);
+  box-shadow: 0 13px 32px rgba(14,18,25,.28), inset 0 2px 2px rgba(255,255,255,.20), inset 0 -3px 7px rgba(14,18,25,.22);
+}
+:where([data-jelly-bar="dark"] .dropdown-content a:hover) { background: rgba(255,255,255,.15); }
+
+/* ================= 卡片內的凹槽 ================= */
+:where(.audio-player, .vp-desc, .lyrics-container, .event-sub-desc, .series-name, .timeline-year, .jelly-inset) {
+  background: var(--jelly-inset);
+  box-shadow: var(--jelly-inset-shadow);
+}
+:where(.audio-player, .lyrics-container, .series-name, .timeline-year, .jelly-inset) { border: 1px solid var(--jelly-border); }
+:where(.singer-info, .news-info) { background: var(--jelly-inset); }
+:where(.singer-info) { border-top: 1px solid var(--jelly-border); }
+
+/* ================= 果凍按鈕 =================
+   畫法與 KiyoVocal「關於」視窗的「官方網站」按鈕相同：三色斜向果凍、上緣光澤、白色細邊、底部接觸陰影。
+   --jelly-solid 決定透光程度：主要按鈕 100%，其他按鈕半透明，看得到後面的卡片。 */
+:where(.info-btn-small, .lyrics-btn, .contact-btn, .rules-btn, .group-info-btn, .news-toolbar :is(button, a), .platform-label, .yt-btn, .modal-close) { position: relative; }
+:where(.info-btn-small, .lyrics-btn, .contact-btn, .rules-btn, .group-info-btn, .news-toolbar :is(button, a), .platform-label, .yt-btn,
+  .back-to-top, #backToTopBtn, #scrollToTopBtn, .close-modal, .modal-close) {
+  --jelly-solid: 60%;
+  --jelly-gloss: .55;
+  isolation: isolate;
+  background: none;
+  color: var(--jelly-ink);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 6px 8px -5px rgb(11 12 34 / .34);
+  transition: opacity .3s ease, visibility .3s ease, transform .3s ease;
+}
+:where(.contact-btn, .rules-btn, .yt-btn, .news-toolbar [aria-pressed="true"]) { --jelly-solid: 100%; }
+:where(.back-to-top, #backToTopBtn, #scrollToTopBtn) { --jelly-solid: 66%; }  /* 浮在頁面文字上方，稍不透明 */
+:where(.group-info-btn) {
+  --jelly-candy-1: color-mix(in srgb, var(--group-accent) 26%, #fff);
+  --jelly-candy-2: color-mix(in srgb, var(--group-accent) 46%, #fff);
+  --jelly-candy-3: color-mix(in srgb, var(--group-accent) 62%, #fff);
+  color: color-mix(in srgb, var(--group-accent) 62%, #14172e);
+}
+:where(.yt-btn) { --jelly-candy-1: #ff8a80; --jelly-candy-2: #e5453d; --jelly-candy-3: #c92f2a; border: 0; color: #fff; }
+:where(.back-to-top, #backToTopBtn, #scrollToTopBtn) :where(svg) { stroke: var(--jelly-ink); }
+
+/* 果凍本體。--jelly-dent 為 1 時上下緣向內凹，負值時表面略微隆起；按鈕、文字與可點範圍的尺寸不變。 */
+:where(.info-btn-small, .lyrics-btn, .contact-btn, .rules-btn, .group-info-btn, .news-toolbar :is(button, a), .platform-label, .yt-btn,
+  .back-to-top, #backToTopBtn, #scrollToTopBtn, .close-modal, .modal-close)::before {
+  --bow: calc(max(0, var(--jelly-dent)) * 3px);
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -2;
+  border: 1.1px solid rgb(255 255 255 / var(--jelly-gloss));
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(14 18 25 / calc(max(0, var(--jelly-dent)) * .19)), rgb(14 18 25 / calc(max(0, var(--jelly-dent)) * .13)) 26%, rgb(14 18 25 / 0) 55%, rgb(255 255 255 / calc(max(0, var(--jelly-dent)) * .31))) border-box,
+    linear-gradient(180deg, rgb(255 255 255 / calc(max(0, -1 * var(--jelly-dent)) * .6)), rgb(255 255 255 / 0) 55%, rgb(14 18 25 / calc(max(0, -1 * var(--jelly-dent)) * .10))) border-box,
+    linear-gradient(180deg, transparent 45%, color-mix(in srgb, color-mix(in srgb, var(--jelly-candy-3) 45%, var(--jelly-candy-2)) 58%, transparent)) border-box,
+    linear-gradient(to bottom right,
+      color-mix(in srgb, var(--jelly-candy-1) var(--jelly-solid), transparent),
+      color-mix(in srgb, var(--jelly-candy-2) var(--jelly-solid), transparent) 52%,
+      color-mix(in srgb, var(--jelly-candy-3) var(--jelly-solid), transparent)) border-box;
+  clip-path: polygon(0 0, 10% calc(var(--bow) * .36), 20% calc(var(--bow) * .64), 35% calc(var(--bow) * .91), 50% var(--bow), 65% calc(var(--bow) * .91), 80% calc(var(--bow) * .64), 90% calc(var(--bow) * .36), 100% 0,
+    100% 100%, 90% calc(100% - var(--bow) * .36), 80% calc(100% - var(--bow) * .64), 65% calc(100% - var(--bow) * .91), 50% calc(100% - var(--bow)), 35% calc(100% - var(--bow) * .91), 20% calc(100% - var(--bow) * .64), 10% calc(100% - var(--bow) * .36), 0 100%);
+}
+/* 上緣光澤：游標移入時變亮，按下時變暗 */
+:where(.info-btn-small, .lyrics-btn, .contact-btn, .rules-btn, .group-info-btn, .news-toolbar :is(button, a), .platform-label, .yt-btn,
+  .back-to-top, #backToTopBtn, #scrollToTopBtn, .close-modal, .modal-close)::after {
+  content: "";
+  position: absolute;
+  inset: 9% min(10px, 20%) auto;
+  height: 42%;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / var(--jelly-gloss)), rgb(255 255 255 / 0));
+  opacity: calc(1 - .35 * max(0, var(--jelly-dent)));
+  transform: translateY(calc(max(0, var(--jelly-dent)) * 2px));
+}
+:where(.info-btn-small, .lyrics-btn, .contact-btn, .rules-btn, .group-info-btn, .news-toolbar :is(button, a), .yt-btn,
+  .back-to-top, #backToTopBtn, #scrollToTopBtn, .close-modal, .modal-close):where(:hover) { --jelly-gloss: .8; }
+.jelly-press { animation: jelly-press 85ms ease-out forwards; }
+.jelly-release { animation: jelly-release 255ms ease-in-out; }
+@keyframes jelly-press { from { --jelly-dent: .46; } to { --jelly-dent: 1; } }
+@keyframes jelly-release { 0% { --jelly-dent: 1; } 16% { --jelly-dent: .78; } 58% { --jelly-dent: -.42; } 100% { --jelly-dent: 0; } }
+
+:where(a, button, [role="button"], [tabindex]):where(:focus-visible) {
+  outline: 2px solid var(--jelly-accent);
+  outline-offset: 2px;
+}
+
+/* 影片 */
+:where(.vb-video-container) { border: 1px solid var(--jelly-border); box-shadow: var(--jelly-shadow); }
+:where(.play-btn) {
+  background: linear-gradient(180deg, rgba(105,145,166,.94), rgba(53,90,112,.92) 58%, rgba(32,60,76,.93));
+  box-shadow: 0 3px 9px rgba(16,52,73,.25), inset 0 1px 2px rgba(255,255,255,.36);
+}
+:where(.mv-card-link:hover .play-btn) { background: linear-gradient(180deg, #fd9d9d, #e65454 45%, #bd3636); }
+
+/* 社群圖示底座 */
+:where(.social-links a) {
+  background: var(--jelly-inset);
+  border: 1px solid var(--jelly-border);
+  box-shadow: var(--jelly-inset-shadow);
+}
+
+/* ================= 水果果凍：標籤、色票、時間軸節點、入口圖示 ================= */
+:where(.mv-title span, .series-badge, .timeline-item, .portal-icon) { --pigment: var(--jelly-accent); }
+:where(.mv-title span, .series-badge, .portal-icon), :where(.timeline-item)::before {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pigment) 76%, #fff), var(--pigment) 36%, var(--pigment) 70%, color-mix(in srgb, var(--pigment) 86%, #0e1219));
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--pigment) 38%, transparent), inset 0 1px 2px rgba(255,255,255,.55);
+}
+:where(.mv-title span, .series-badge) { color: #fff; }
+:where(.portal-icon) {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 27px;
+  box-shadow: 0 5px 12px color-mix(in srgb, var(--pigment) 55%, transparent), inset 0 3px 4px rgba(255,255,255,.72), inset 0 -4px 8px color-mix(in srgb, var(--pigment) 82%, #0e1219);
+}
+:where(.portal-card:nth-child(1) .portal-icon) { --pigment: var(--suner-blue); }
+:where(.portal-card:nth-child(2) .portal-icon) { --pigment: var(--suner-yellow); }
+:where(.portal-card:nth-child(3) .portal-icon) { --pigment: var(--suner-mint); }
+:where(.portal-card:nth-child(4) .portal-icon) { --pigment: var(--suner-cream); }
+/* 色票的底色由各頁指定，這裡只加果凍的光澤與厚度 */
+:where(.color-indicator > :first-child) {
+  box-shadow: inset 0 2px 2px rgba(255,255,255,.5), inset 0 -2px 3px rgba(14,18,25,.14), inset 0 0 0 1px rgba(14,18,25,.07), 0 2px 4px rgba(14,18,25,.18);
+}
+
+/* 古早味果凍條：時間軸 */
+:where(.timeline)::before {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, color-mix(in srgb, var(--jelly-accent) 60%, #fff) 86%, transparent),
+    color-mix(in srgb, var(--jelly-accent) 46%, transparent) 36%,
+    color-mix(in srgb, var(--jelly-accent) 46%, transparent) 67%,
+    color-mix(in srgb, var(--jelly-accent) 70%, transparent));
+}
+
+/* ================= 減少動態效果 ================= */
+@media (prefers-reduced-motion: reduce) {
+  .jelly-press, .jelly-release, .blob, .mascot-img { animation: none !important; }
+}

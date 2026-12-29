@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>情報與消息 | 森爾 SUNER</title>
+  <meta name="description" content="獲取森爾 SUNER 旗下虛擬歌手的最新情報、聲庫發布與音樂企劃消息。">
+
+  <link rel="icon" href="img/森爾Logo-192.png" type="image/png">
+
+  <link rel="stylesheet" href="css/jelly.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <script src="js/lang.js"></script>
+  <script src="js/jelly.js" defer></script>
+
+  <style>
+    /* ================= 全域設定與重置 ================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* 變數 (SUNER Jelly 風格配色) */
+    :root {
+      /* SUNER Jelly 色票，材質在 css/jelly.css */
+      --jelly-tint: #d9edf8;
+      --jelly-deep: #4a7699;
+      --jelly-ink: #2b2f58;
+      --bg-color: #fff9e8; /* 極淺奶油底色 */
+      --macaron-yellow: #F9E49A;
+      --cream-yellow: #FFF3D1;
+      --macaron-blue: #C5E4F8;
+      --mint-green: #BAEBD8;
+      --text-main: #0f172a;
+      --text-title: #0f172a;
+      --text-muted: #475569;
+      --accent-dark: #3b82f6;
+      --date-color: #64748b; /* 日期文字顏色，稍微加深以配合亮底 */
+
+    }
+
+    body {
+      margin: 0;
+      padding-top: 80px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column; /* 讓 footer 可以黏在底部 */
+      background-color: var(--bg-color);
+      background-image: linear-gradient(rgba(255,255,255,0.40), rgba(255,255,255,0.40)),
+        linear-gradient(125deg, var(--macaron-yellow) 0%, var(--cream-yellow) 32%, var(--macaron-blue) 66%, var(--mint-green) 100%);
+      background-attachment: fixed;
+      isolation: isolate; /* 讓負 z-index 色塊留在背景與內容之間 */
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ================= 流動背景色塊 ================= */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+      opacity: 0.6;
+      animation: float 15s infinite ease-in-out alternate;
+    }
+    .blob-1 {
+      width: 400px; height: 400px;
+      background: var(--macaron-yellow); /* 馬卡龍黃 */
+      top: -100px; left: -100px;
+    }
+    .blob-2 {
+      width: 500px; height: 500px;
+      background: var(--mint-green); /* 薄荷綠 */
+      bottom: -150px; right: -100px;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 350px; height: 350px;
+      background: var(--cream-yellow); /* 奶油黃 */
+      top: 40%; left: 30%;
+      animation-delay: -10s;
+      animation-duration: 20s;
+    }
+    .blob-4 {
+      width: 450px; height: 450px;
+      background: var(--macaron-blue); /* 馬卡龍淺藍 */
+      top: 5%; right: -60px;
+      animation-delay: -7s;
+      animation-duration: 18s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -50px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+
+    /* 滑鼠星星粒子畫布樣式 */
+    #cursor-canvas {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none !important; z-index: 90;
+    }
+
+    /* ================= 頂部導覽列 (SUNER Jelly) ================= */
+    header {
+      padding: 10px 0;
+      display: flex;
+      justify-content: center;
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 20px;
+    }
+
+    .header-left, .header-center, .header-right {
+      display: flex; align-items: center; flex: 1;
+    }
+    .header-left { justify-content: flex-start; gap: 20px; }
+    .header-center { justify-content: center; }
+    .header-right { justify-content: flex-end; gap: 20px; }
+
+    .logo { text-decoration: none; display: flex; align-items: center; z-index: 1001; position: relative;}
+    .logo-image { max-height: 45px; width: auto; display: block; border-radius: 4px; }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .nav-links a.active { color: var(--accent-dark); border-bottom: 2px solid var(--accent-dark); padding-bottom: 2px;}
+
+    /* 漢堡選單按鈕 (電腦版隱藏) */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001; /* 確保在展開選單的最上層 */
+      position: relative;
+    }
+    .menu-btn svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--text-main);
+      transition: stroke 0.3s;
+    }
+    .menu-btn:hover svg { stroke: var(--accent-dark); }
+
+    /* ================= 手機版全螢幕選單 (Mobile Overlay) ================= */
+    .mobile-menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .mobile-nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+    .mobile-nav-links a:hover, .mobile-nav-links a.active {
+      color: var(--accent-dark);
+    }
+
+    /* ================= 通用區塊設定 ================= */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-grow: 1; /* 佔滿剩餘空間，把 footer 擠下去 */
+      position: relative;
+      z-index: 1; /* 確保在 Blob 之上 */
+    }
+
+    /* 頁面大標題 (SUNER Jelly 風格) */
+    .page-hero {
+      text-align: center;
+      margin-top: 60px;
+      margin-bottom: 60px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden; /* 防止內部元素超出圓角 */
+    }
+
+    .page-hero h1 {
+      margin: 0 0 15px 0;
+      color: var(--accent-dark);
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 5px rgba(255,255,255,1);
+    }
+    .page-hero p {
+      margin: 0;
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 600;
+    }
+
+    /* ================= 情報與消息 預留區塊 (Empty State SUNER Jelly版) ================= */
+    .empty-state-panel {
+      width: 100%;
+      padding: 80px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      margin-bottom: 80px;
+    }
+    .empty-state-panel svg {
+      width: 50px;
+      height: 50px;
+      color: var(--accent-dark);
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+    .empty-state-panel h2 {
+      color: var(--text-main);
+      font-size: 22px;
+      margin: 0 0 10px 0;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+    .empty-state-panel p {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* 未來有新聞時使用的 Grid (先隱藏保留樣式) */
+    .news-grid {
+      display: none; /* 目前隱藏 */
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      width: 100%;
+      margin-bottom: 80px;
+    }
+    .news-card {
+border-radius: 20px; overflow: hidden; text-decoration: none;transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; flex-direction: column;
+    }
+    .news-card:hover {
+      transform: translateY(-8px);
+    }
+    .news-img-box {
+      width: 100%; aspect-ratio: 16 / 9; background: rgba(255,255,255,0.3); overflow: hidden; position: relative;
+    }
+    .news-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .news-card:hover .news-img-box img { transform: scale(1.05); }
+    .news-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1;border-top: 1px solid rgba(255,255,255,0.5); }
+    .news-date { color: var(--date-color); font-size: 13px; font-weight: bold; margin-bottom: 10px; letter-spacing: 0.5px; }
+    .news-title { margin: 0 0 10px 0; color: var(--text-title); font-size: 18px; font-weight: 800; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 2px rgba(255,255,255,0.8);}
+    .news-desc { margin: 0; color: var(--text-muted); font-size: 14px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500;}
+
+    /* ================= 頁尾 ================= */
+    footer {
+      text-align: center; padding: 30px; color: var(--text-muted); font-size: 14px;
+      width: 100%;
+      margin-top: auto; /* 確保內容不夠時 footer 在最下面 */
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ================= 回到頂部按鈕 ================= */
+    #scrollToTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 999;
+      opacity: 0; /* 預設隱藏，靠 JS 判斷滾動距離顯示 */
+      visibility: hidden;
+      transform: translateY(10px);
+    }
+
+    #scrollToTopBtn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #scrollToTopBtn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ================= RWD 響應式 ================= */
+    @media (max-width: 768px) {
+      /* 導覽列：手機版 Logo 至左，漢堡選單至右 */
+      header { padding: 10px 0;}
+      .nav-container {
+        flex-direction: row; /* 強制左右排列 */
+        justify-content: space-between;
+        padding: 10px 25px;
+      }
+
+      /* 隱藏電腦版的文字連結區塊 */
+      .header-left, .header-right { display: none; }
+
+      /* Logo 改為靠左 */
+      .header-center { flex: unset; justify-content: flex-start; }
+
+      /* 顯示漢堡選單按鈕 */
+      .menu-btn { display: block; }
+
+      .page-hero { padding: 30px 15px; }
+      .page-hero h1 { font-size: 28px; }
+
+      .blob-1 { width: 300px; height: 300px; }
+      .blob-2 { width: 350px; height: 350px; }
+      .blob-3 { width: 250px; height: 250px; }
+      .blob-4 { width: 320px; height: 320px; }
+
+      /* 手機版回到頂部按鈕調整 */
+      #scrollToTopBtn {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+      }
+    }
+
+    .news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+    .news-toolbar { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; width:100%; }
+    .news-toolbar button,.news-toolbar a { font:inherit; font-weight:700;padding:10px 18px; cursor:pointer; text-decoration:none; }
+    .news-desc { display:block; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .news-title { display:block; overflow-wrap:anywhere; }
+    .news-card { color:inherit; }
+    #news-status { color:var(--text-muted); margin:24px 0; }
+    .news-source { color:var(--accent-dark); font-size:13px; margin-top:16px; }
+   .social-panel { width:100%; max-width:760px; margin:0 auto 60px; padding:24px; border-radius:24px;}
+    .social-panel[hidden] {display:none;} .social-panel a {color:var(--accent-dark);} .social-panel h2 {margin-top:0;}
+  </style>
+</head>
+<body>
+  <!-- 背景色塊 -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <!-- 滑鼠星星粒子畫布 -->
+  <canvas id="cursor-canvas"></canvas>
+
+  <header>
+    <div class="nav-container">
+      <!-- 電腦版：左側連結 -->
+      <div class="header-left">
+        <nav class="nav-pill">
+          <a href="about.html">關於</a>
+          <a href="history.html">歷史</a>
+          <a href="vsinger.html">歌手</a>
+          <a href="kiyovocal/suner-kiyovocal.html">KiyoVocal</a>
+        </nav>
+      </div>
+
+      <!-- Logo (電腦版置中，手機版靠左) -->
+      <div class="header-center">
+        <a href="index.html" class="logo">
+          <img src="img/森爾Logo(橫).png" alt="森爾 Logo" class="logo-image">
+        </a>
+      </div>
+
+      <!-- 右側：語言切換，由 js/lang.js 放入 -->
+      <div class="header-right lang-slot"></div>
+
+      <!-- 手機版：漢堡選單按鈕 (電腦版隱藏) -->
+      <button class="menu-btn" id="mobileMenuBtn" aria-label="打開選單">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 預設顯示三條線 -->
+          <line x1="3" y1="12" x2="21" y2="12" class="line-mid"></line>
+          <line x1="3" y1="6" x2="21" y2="6" class="line-top"></line>
+          <line x1="3" y1="18" x2="21" y2="18" class="line-bot"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 手機版：全螢幕展開選單 -->
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+    <div class="mobile-nav-links">
+      <a href="about.html">關於</a>
+      <a href="history.html">歷史</a>
+      <a href="vsinger.html">歌手</a>
+      <a href="kiyovocal/suner-kiyovocal.html">KiyoVocal</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 頁面大標題 -->
+    <div class="page-hero">
+      <h1>News / 情報與消息</h1>
+      <p>關注森爾最新動態。<br>這裡發布包含聲庫更新、原創音樂企劃及最新活動情報。</p>
+    </div>
+
+    <div class="news-toolbar" aria-label="消息分類">
+      <button data-filter="all" aria-pressed="true">全部消息</button>
+      <button data-filter="official" aria-pressed="false">官方公告</button>
+      <button data-filter="x" aria-pressed="false">𝕏 社群動態</button>
+      <a href="https://x.com/SMDOFFICIAL_222" target="_blank" rel="noopener noreferrer">前往官方 𝕏 ↗</a>
+    </div>
+    <p id="news-status" role="status">正在載入情報…</p>
+    <div class="news-grid" id="news-grid"></div>
+    <section id="x-timeline" class="social-panel" aria-label="X 官方社群動態">
+      <h2>𝕏 官方社群動態</h2>
+      <p>森爾 @SMDOFFICIAL_222</p>
+      <a class="twitter-timeline" data-height="650" data-dnt="true" href="https://x.com/SMDOFFICIAL_222?ref_src=twsrc%5Etfw">Posts by SMDOFFICIAL_222</a>
+      <p><a href="https://x.com/SMDOFFICIAL_222" target="_blank" rel="noopener noreferrer">前往官方 X 查看最新消息 ↗</a></p>
+      <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+    </section>
+    <script src="js/news.js" defer></script>
+  </main>
+
+  <footer>
+    <p>© 2024-2026 森爾 (SUNER)</p>
+  </footer>
+
+  <!-- 回到頂部按鈕 -->
+  <button id="scrollToTopBtn" aria-label="回到頂部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- 手機版選單切換腳本 -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    let isMenuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if(isMenuOpen) {
+        mobileMenuOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden'; // 鎖定背景滾動
+        // 替換圖示為 'X' (關閉)
+        mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+      } else {
+        mobileMenuOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto'; // 恢復背景滾動
+        // 替換回漢堡選單 (三條線)
+        mobileMenuBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+      }
+    });
+
+    // 點擊選單內的連結後自動關閉選單
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if(isMenuOpen) {
+          mobileMenuBtn.click(); // 模擬點擊按鈕來關閉
+        }
+      });
+    });
+  </script>
+
+  <!-- 滑鼠星星粒子特效 -->
+  <!-- 回到頂部按鈕邏輯 -->
+  <script>
+    const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+    // 監聽滾動事件
+    window.addEventListener("scroll", () => {
+      // 當頁面向下滾動超過 300px 時顯示按鈕
+      if (window.scrollY > 300) {
+        scrollToTopBtn.classList.add("show");
+      } else {
+        scrollToTopBtn.classList.remove("show");
+      }
+    });
+
+    // 點擊返回頂部（平滑滾動）
+    scrollToTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+  <script src="js/stars.js"></script>
+</body>
+</html>
