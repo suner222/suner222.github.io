@@ -276,6 +276,19 @@ tbody th { font-weight: 500; white-space: nowrap; color: var(--muted); }
 .part .scroll { padding: 10px clamp(18px, 2.4vw, 32px); }
 .part tbody tr:last-child :is(th, td) { border-bottom: 0; }
 .engines { min-width: 760px; }
+.hw th:first-child { width: 24%; }
+.hw td { width: 38%; }
+.paths td { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .hw { table-layout: fixed; font-size: clamp(.78rem, 3.6vw, .88rem); }
+  .hw :is(th, td) { padding-right: 8px; white-space: normal; overflow-wrap: break-word; }
+  .hw :is(th, td):last-child { padding-right: 0; }
+  .hw thead th { font-size: clamp(.76rem, 3.6vw, .95rem); }
+  .hw th:first-child { width: 27%; }
+  .hw td { width: auto; }
+}
+.sub { margin: 34px 0 14px; }
+header + .sub { margin-top: 0; }
 
 .order { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
 .order li { counter-increment: s; position: relative; padding: 32px 22px 24px; }

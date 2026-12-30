@@ -49,9 +49,13 @@
   <main class="doc">
     <header>
       <h1>KiyoVocal 使用說明書</h1>
-      <p>適用版本 0.5.2 Alpha，macOS。Alpha 版的功能與畫面可能再調整。</p>
+      <p>適用版本 0.5.2 Alpha。畫面與按鍵以 macOS 為準，Windows 不同的地方另外說明。Alpha 版的功能與畫面可能再調整。</p>
     </header>
-<section id="install"><h2>安裝</h2><p>需要 Apple 晶片的 Mac 與 macOS 26 以上。Windows 安裝程式尚未完成測試，暫不提供。</p>
+<section id="install"><h2>安裝</h2><p>支援 Apple 晶片的 Mac，以及 64 位元的 Windows 10（1809 以上）和 Windows 11。Windows 安裝程式尚未完成測試，暫不提供。</p>
+<h3>硬體需求</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="硬體需求"><table class="hw"><thead><tr><th scope="col">項目</th><th scope="col">最低</th><th scope="col">建議</th></tr></thead><tbody><tr><th scope="row">作業系統</th><td>macOS 26 或 Windows 10（1809 版）</td><td>最新版 macOS 或 Windows 11</td></tr><tr><th scope="row">Mac 處理器</th><td>任何 Apple 晶片</td><td>Apple 晶片，8 核心以上</td></tr><tr><th scope="row">Windows 處理器</th><td>64 位元 4 核心（x64 或 ARM64）</td><td>64 位元 8 核心以上（x64 或 ARM64）</td></tr><tr><th scope="row">記憶體</th><td>8 GB</td><td>16 GB 以上</td></tr><tr><th scope="row">顯示卡</th><td>內建顯示即可</td><td>內建顯示即可，歌聲由處理器合成</td></tr><tr><th scope="row">儲存空間</th><td>2 GB 可用空間，聲庫另計</td><td>SSD，10 GB 以上可用空間</td></tr><tr><th scope="row">螢幕</th><td>1280 × 720</td><td>1920 × 1080 以上</td></tr><tr><th scope="row">KV AI</th><td>需通過首次啟動的效能檢測（中階以上）</td><td>16 GB 記憶體，效能檢測達中階以上</td></tr></tbody></table></div>
+<p>8 GB 記憶體的 Mac 已實際測試。Windows 版還沒有在實機測試，數值依程式需求預估，提供下載前會再確認。DiffSinger 聲庫最需要處理器效能。</p>
+<h3>在 macOS 安裝</h3>
 <ol>
 <li>打開 KiyoVocal 的 <code>.pkg</code> 安裝檔。</li>
 <li>選擇要安裝的項目：桌面版、VST3 外掛，或兩者都裝。</li>
@@ -59,9 +63,18 @@
 <li>有安裝 VST3 的話，在 DAW 裡重新掃描外掛，再載入 <strong>MINI KiyoVocal</strong>。</li>
 </ol>
 <p class="note">Alpha 版安裝檔尚未經過 Apple 公證。如果 macOS 不讓你打開，請確認檔案來自 SUNER，再到「系統設定 → 隱私權與安全性」選擇「仍要打開」。</p>
+<h3>在 Windows 安裝</h3>
+<p>以下步驟適用於之後提供的 Windows 版。</p>
+<ol>
+<li>依電腦的處理器選擇 x64 或 ARM64 版，打開 <code>.exe</code> 安裝檔。</li>
+<li>選擇要安裝的項目：桌面版、VST3 外掛，或兩者都裝。</li>
+<li>完成後，從「開始」功能表或桌面捷徑開啟 KiyoVocal。</li>
+<li>有安裝 VST3 的話，在 DAW 裡重新掃描外掛，再載入 <strong>MINI KiyoVocal</strong>。</li>
+</ol>
+<p class="note">Windows 安裝檔尚未簽章。如果出現「Windows 已保護您的電腦」，請確認檔案來自 SUNER，再選「其他資訊 → 仍要執行」。</p>
 <h3>第一次啟動</h3>
 <p>KiyoVocal 會先檢測電腦效能，用結果決定介面動畫的品質，以及能不能使用 KV AI。之後可在「設定」重新檢測。</p>
-<div class="scroll" tabindex="0" role="region" aria-label="安裝位置"><table><thead><tr><th scope="col">項目</th><th scope="col">安裝位置</th></tr></thead><tbody><tr><th scope="row">桌面版</th><td>/Applications/KiyoVocal.app</td></tr><tr><th scope="row">VST3</th><td>/Library/Audio/Plug-Ins/VST3/KiyoVocal.vst3</td></tr></tbody></table></div></section>
+<div class="scroll" tabindex="0" role="region" aria-label="安裝位置"><table class="paths"><thead><tr><th scope="col">項目</th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead><tbody><tr><th scope="row">桌面版</th><td>/Applications/KiyoVocal.app</td><td>C:\Program Files\SUNER\KiyoVocal</td></tr><tr><th scope="row">VST3</th><td>/Library/Audio/Plug-Ins/VST3/KiyoVocal.vst3</td><td>C:\Program Files\Common Files\VST3\KiyoVocal.vst3</td></tr></tbody></table></div></section>
 <section id="first"><h2>唱出第一句</h2><p>先準備一個 DiffSinger、UTAU 或 DeepVocal 聲庫的 ZIP 檔。KiyoVocal 不附歌手。</p>
 <ol>
 <li><strong>匯入聲庫。</strong>把 ZIP 拖進視窗，等候匯入完成。</li>
@@ -73,7 +86,7 @@
 </ol>
 <figure class="clip"><img src="gif/play.gif" data-still="gif/play.webp" width="1000" height="418" loading="lazy" alt="播放時，指針經過的音符變成紅色"><figcaption><span>播放到的音符會變紅。</span><button class="jelly" type="button" hidden aria-label="暫停或播放動畫"><span>暫停</span></button></figcaption></figure>
 <h3>從示範工程開始</h3>
-<p>在 macOS 左上角的「KiyoVocal」選單選「導入示範工程…」。成人類有中、日、英、韓各 2 首原創歌曲，兒童類是各地童謠。成人類的示範工程沒有預設歌手，開啟後請自己選一位。</p>
+<p>在 macOS 左上角的「KiyoVocal」選單選「導入示範工程…」；Windows 在「檔案」選單選「載入示範工程」。成人類有中、日、英、韓各 2 首原創歌曲，兒童類是各地童謠。成人類的示範工程沒有預設歌手，開啟後請自己選一位。</p>
 <figure class="shot"><img src="img/demo-adult.webp" width="1440" height="1160" loading="lazy" alt="示範工程選擇視窗的成人分類"></figure></section>
 <section id="screen"><h2>認識介面</h2><figure><div class="mapped"><img class="on-dark" src="img/main-dark.webp" width="2880" height="1720" alt="KiyoVocal 主視窗，標出九個區域"><img class="on-light" src="img/main-light.webp" width="2880" height="1720" loading="lazy" alt="KiyoVocal 主視窗，標出九個區域"><span style="--x:10%;--y:2.7%">1</span><span style="--x:48%;--y:8.1%">2</span><span style="--x:84.8%;--y:8.1%">3</span><span style="--x:17.2%;--y:19.6%">4</span><span style="--x:48%;--y:16.5%">5</span><span style="--x:35%;--y:44.9%">6</span><span style="--x:2.1%;--y:58%">7</span><span style="--x:60%;--y:73%">8</span><span style="--x:34%;--y:95.5%">9</span></div></figure><ol><li><strong>選單列</strong>：工程、編輯、檢視、歌手與設定。</li><li><strong>播放列</strong>：回到開頭、播放、錄音、循環、節拍器，以及時間、BPM 與拍號。</li><li><strong>合成狀態</strong>：顯示目前進度，點一下可看詳細訊息。</li><li><strong>音軌</strong>：歌手頭像、靜音（M）、獨奏（S）、效果器（FX）、音量與左右聲像。</li><li><strong>編曲區</strong>：所有 MIDI 片段與伴奏音訊。</li><li><strong>音軌標題列</strong>：歌手、歌唱語言、格線、音階輔助，以及獨立視窗按鈕。</li><li><strong>MIDI 工具</strong>：畫音符、分割、擦除、畫音高、顫音等工具。</li><li><strong>鋼琴捲簾</strong>：目前音軌的音符、歌詞與音高曲線。</li><li><strong>參數面板</strong>：聲態、唱法、呼吸與音素。再點一次分頁可收合。</li></ol>
 <h3>移動與縮放</h3>
@@ -185,7 +198,7 @@
 <p>在 DAW 的音軌上播放 MIDI，停止後音符會加入 MINI。再次播放時，位置相同的音符會保留歌詞與音高。</p></section>
 <section id="settings"><h2>設定</h2><p>按 <kbd>⌘</kbd> <kbd>,</kbd> 開啟設定。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="設定項目"><table><thead><tr><th scope="col">項目</th><th scope="col">說明</th></tr></thead><tbody><tr><th scope="row">介面語言</th><td>繁體中文、简体中文、English、日本語、한국어，或跟隨系統。重新開啟編輯器後套用。</td></tr><tr><th scope="row">顯示主題</th><td>石墨黑（暗色）、香草白（淺色）</td></tr><tr><th scope="row">輸出裝置、取樣率</th><td>桌面版的音訊輸出</td></tr><tr><th scope="row">播放時自動翻頁</th><td>畫面跟著播放指針前進</td></tr><tr><th scope="row">音符播放動畫</th><td>播放到的音符會變紅並彈跳</td></tr><tr><th scope="row">KV AI</th><td>開啟或關閉自動演唱安排</td></tr><tr><th scope="row">SUNER Jelly</th><td>果凍材質與動畫。電腦較慢時可以關閉</td></tr><tr><th scope="row">重新檢測電腦效能</th><td>更換硬體或系統後使用</td></tr></tbody></table></div></section>
-<section id="keys"><h2>快速鍵</h2><p>下表是 macOS 的按鍵。</p>
+<section id="keys"><h2>快速鍵</h2><p>下表是 macOS 的按鍵。Windows 請把 <kbd>⌘</kbd> 換成 <span class="keep"><kbd>Ctrl</kbd>，</span><kbd>⌥</kbd> 換成 <span class="keep"><kbd>Alt</kbd>，</span><kbd>⇧</kbd> 換成 <span class="keep"><kbd>Shift</kbd>，</span><kbd>⌫</kbd> 換成 <span class="keep"><kbd>Backspace</kbd>。</span>說明書其他地方的按鍵也一樣。</p>
 <h3>工程與播放</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="工程與播放快速鍵"><table><thead><tr><th scope="col">按鍵</th><th scope="col">功能</th></tr></thead><tbody><tr><th scope="row"><kbd>空白鍵</kbd></th><td>播放、停止</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>N</kbd></th><td>新建專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>O</kbd></th><td>開啟專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>S</kbd></th><td>儲存專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>S</kbd></th><td>另存新檔</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>Z</kbd></th><td>復原</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Z</kbd> 或 <kbd>⌘</kbd> <kbd>Y</kbd></th><td>重做</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>K</kbd></th><td>虛擬鍵盤</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>,</kbd></th><td>設定</td></tr></tbody></table></div>
 <h3>音符</h3>
