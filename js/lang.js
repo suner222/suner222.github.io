@@ -5,7 +5,8 @@
   // 語言檔的位置；KiyoVocal 的頁面用 data-dict 指向自己的語言檔。
   const dict = document.currentScript.dataset.dict, base = dict ? new URL(dict, location.href).href : document.currentScript.src.replace(/lang\.js.*$/, 'lang/');
   const data = window.SUNER_LANG = {}, root = document.documentElement;
-  const SKIP = 'script, style, svg, noscript, .lang, .twitter-timeline', ATTRS = ['alt', 'aria-label', 'title'];
+  // 歌詞保留原文。
+  const SKIP = 'script, style, noscript, .lang, .twitter-timeline, .lyrics-container', ATTRS = ['alt', 'aria-label', 'title'];
   const html = new WeakMap(), attrs = new WeakMap();
   const tidy = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
   let lang = 'zh', head;

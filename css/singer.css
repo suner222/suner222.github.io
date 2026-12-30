@@ -20,28 +20,6 @@ body {
   position: relative;
 }
 #cursor-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none !important; z-index: 900; display: block; }
-
-/* ================= 頂部導覽列 ================= */
-header { position: fixed; top: 0; left: 0; width: 100%; padding: 10px 0; z-index: 1000; display: flex; justify-content: center; }
-.nav-container { width: 100%; max-width: 1100px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
-.header-left, .header-center, .header-right { flex: 1; display: flex; align-items: center; }
-.header-left { justify-content: flex-start; gap: 25px; }
-.header-center { justify-content: center; }
-.header-right { justify-content: flex-end; gap: 25px; }
-.logo { display: flex; align-items: center; text-decoration: none; }
-.logo img { display: block; width: auto; max-height: 45px; }
-.site-logo-fallback { color: var(--nav); font-size: 21px; font-weight: 800; letter-spacing: 2px; line-height: 1.05; text-align: center; }
-.site-logo-fallback small { display: block; margin-top: 4px; font-size: 7px; }
-header a, .dropdown-btn { color: var(--nav); font-size: 15px; font-weight: bold; text-decoration: none; cursor: pointer; transition: color .3s; }
-header a:hover, .dropdown:hover .dropdown-btn { color: var(--nav-hover); }
-
-/* 下拉選單 */
-.dropdown { position: relative; display: inline-block; }
-.dropdown::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 15px; }
-.dropdown-btn { margin: -10px 0; padding: 10px 0; border: 0; background: none; font-family: inherit; line-height: normal; white-space: nowrap; user-select: none; }
-.dropdown-content { display: none; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); min-width: 160px; padding: 8px 0; z-index: 101; }
-.dropdown-content.show { display: block; animation: singer-menu .2s ease-in-out; }
-.dropdown-content a { display: block; padding: 12px 20px; font-size: 14px; font-weight: normal; text-align: center; white-space: nowrap; }
 @keyframes singer-menu { from { opacity: 0; transform: translate(-50%, -5px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 /* ================= 人物檔案區 ================= */
@@ -85,10 +63,6 @@ footer { position: relative; z-index: 1; width: 100%; padding: 40px; color: var(
 }
 @media (max-width: 768px) {
   body { padding-top: 130px; }
-  .nav-container { flex-direction: column; justify-content: center; gap: 10px; padding: 10px 20px; }
-  .header-left { display: none; }
-  .header-center, .header-right { width: 100%; justify-content: center; }
-  .header-right { gap: 20px; }
   .left-column { flex-direction: column; }
   .logo-card, .name-card { flex: none; height: auto; min-height: 140px; padding: 20px; }
   .portrait-card { flex: none; height: auto; }
@@ -98,4 +72,4 @@ footer { position: relative; z-index: 1; width: 100%; padding: 40px; color: var(
   .back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; }
   .back-to-top svg { width: 20px; height: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .blob, .dropdown-content.show { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .blob { animation: none; } }

@@ -1,7 +1,7 @@
 // SUNER Jelly 按壓：按下 85 ms、回彈 255 ms，外觀在 css/jelly.css。
 // 用類別而不只靠 :active，快速點擊與鍵盤操作才會完整回彈。
 (() => {
-  const gummy = '.info-btn-small, .lyrics-btn, .contact-btn, .rules-btn, .group-info-btn, .news-toolbar button, .news-toolbar a, .yt-btn, .back-to-top, #backToTopBtn, #scrollToTopBtn, .close-modal, .modal-close';
+  const gummy = '.info-btn-small, .lyrics-btn, .contact-btn, .rules-btn, .group-info-btn, .news-toolbar button, .news-toolbar a, .yt-btn, .back-to-top, #backToTopBtn, #scrollToTopBtn, .close-modal, .modal-close, .jelly';
   let held = null;
 
   const press = target => {

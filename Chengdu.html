@@ -7,7 +7,10 @@
   <meta name="description" content="程都（Chengdu），森爾旗下 StreetEchoes 的17歲台灣男性虛擬歌手。">
   <link rel="icon" href="img/STREETECHOES_Logo.png" type="image/png">
   <link rel="stylesheet" href="css/jelly.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/singer-nav.css">
   <link rel="stylesheet" href="css/singer.css">
+  <script src="js/lang.js"></script>
   <script src="js/jelly.js" defer></script>
 
   <style>
@@ -98,18 +101,21 @@
   <div class="blob blob-3"></div>
   </div>
 
-  <header>
+  <header class="singer-nav">
     <div class="nav-container">
       <div class="header-left">
-        <a href="https://acestudio.ai/" target="_blank">ACE官網</a>
-        <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank">ACE社群</a>
+        <nav class="nav-pill">
+          <a href="https://acestudio.ai/" target="_blank">ACE官網</a>
+          <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank">ACE社群</a>
+        </nav>
       </div>
       <div class="header-center">
         <a href="index.html" class="logo">
           <img src="img/森爾Logo(橫).png" alt="森爾 Logo">
         </a>
       </div>
-      <div class="header-right">
+      <!-- 語言切換由 js/lang.js 放入 -->
+      <div class="header-right lang-slot">
         <div class="dropdown" onclick="toggleDropdown(event, this)">
           <button class="dropdown-btn" type="button" aria-expanded="false">其他歌手 ▾</button>
           <div class="dropdown-content">
@@ -119,7 +125,6 @@
             <a href="vsinger.html">查看全陣容</a>
           </div>
         </div>
-        <a href="index.html">返回首頁</a>
       </div>
     </div>
   </header>

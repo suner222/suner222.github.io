@@ -9,6 +9,9 @@
   <link rel="icon" href="img/森爾Logo-192.png" type="image/png">
 
   <link rel="stylesheet" href="css/jelly.css">
+  <link rel="stylesheet" href="css/lang.css">
+  <link rel="stylesheet" href="css/singer-nav.css">
+  <script src="js/lang.js"></script>
   <script src="js/jelly.js" defer></script>
 
   <style>
@@ -87,111 +90,10 @@
       pointer-events: none !important; z-index: 90;
     }
 
-    /* ================= 頂部導覽列 (SUNER Jelly) ================= */
-    header {
-      padding: 10px 0;
-      display: flex;
-      justify-content: center;
-      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-    }
-
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      max-width: 1100px;
-      padding: 0 20px;
-    }
-
-    .header-left, .header-center, .header-right {
-      display: flex; align-items: center; flex: 1;
-    }
-    .header-left { justify-content: flex-start; gap: 25px; }
-    .header-center { justify-content: center; }
-    .header-right { justify-content: flex-end; gap: 25px; }
-
-    .logo { text-decoration: none; display: flex; align-items: center; }
-    .logo-image { max-height: 45px; width: auto; display: block; border-radius: 4px; }
-
-    header a, .dropdown-btn {
-      color: var(--text-main); text-decoration: none; font-size: 15px; font-weight: bold; transition: color 0.3s; cursor: pointer;
-    }
-    header a:hover, .dropdown:hover .dropdown-btn { color: var(--accent-dark); }
-
-    /* 下拉選單樣式 */
-    .dropdown { position: relative; display: inline-block; }
-    .dropdown-btn { padding: 10px 0; user-select: none; }
-    .dropdown::after { content: ''; position: absolute; top: 100%; left: 0; width: 100%; height: 15px; }
-    .dropdown-content {
-      display: none; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
-      min-width: 160px;
-      z-index: 101; padding: 8px 0;
-    }
-    .dropdown-content.show { display: block; animation: fadeIn 0.2s ease-in-out; }
-    .dropdown-content a { color: var(--text-main); padding: 12px 20px; text-decoration: none; display: block; margin-left: 0; font-size: 14px; text-align: center; transition: background 0.3s, color 0.3s; font-weight: normal;}
-    .dropdown-content a:hover {color: var(--accent-dark); }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translate(-50%, -5px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
-
-    /* 漢堡選單按鈕 (電腦版隱藏) */
-    .menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 5px;
-      z-index: 1001;
-      position: relative;
-    }
-    .menu-btn svg {
-      width: 32px;
-      height: 32px;
-      stroke: var(--text-main);
-      transition: stroke 0.3s;
-    }
-    .menu-btn:hover svg { stroke: var(--accent-dark); }
-
-    /* ================= 手機版全螢幕選單 (Mobile Overlay) ================= */
-    .mobile-menu-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-    .mobile-menu-overlay.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .mobile-nav-links {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-      text-align: center;
-    }
-
-    .mobile-nav-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      transition: color 0.3s;
-    }
-    .mobile-nav-links a:hover, .mobile-nav-links a.active { color: var(--accent-dark); }
 
     /* ================= 通用區塊設定 ================= */
     main {
@@ -462,11 +364,6 @@ margin-top: 60px;
       .portrait-card { flex: 2; height: 250px; padding: 20px;}
     }
     @media (max-width: 768px) {
-      /* 手機版導覽列：隱藏左側連結，置中排列 */
-      header { padding: 10px 0;}
-      .nav-container { flex-direction: column; gap: 10px; justify-content: center; padding: 10px 20px; }
-      .header-left { display: none; }
-      .header-center, .header-right { flex: unset; justify-content: center; width: 100%; gap: 15px; }
 
       body { padding-top: 130px; }
       .left-column { flex-direction: column; height: auto; }
@@ -490,20 +387,23 @@ margin-top: 60px;
   <!-- 滑鼠星星粒子畫布 -->
   <canvas id="cursor-canvas"></canvas>
 
-  <header>
+  <header class="singer-nav">
     <div class="nav-container">
-      <div class="header-left nav-links">
-        <a href="https://acestudio.ai/" target="_blank">ACE官網</a>
-        <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank">ACE社群</a>
+      <div class="header-left">
+        <nav class="nav-pill">
+          <a href="https://acestudio.ai/" target="_blank">ACE官網</a>
+          <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank">ACE社群</a>
+        </nav>
       </div>
       <div class="header-center">
         <a href="index.html" class="logo">
           <img src="img/森爾Logo(橫).png" alt="森爾 Logo" class="logo-image">
         </a>
       </div>
-      <div class="header-right nav-links">
+      <!-- 語言切換由 js/lang.js 放入 -->
+      <div class="header-right lang-slot">
         <div class="dropdown" onclick="toggleDropdown(event, this)">
-          <span class="dropdown-btn">其他歌手 ▾</span>
+          <button class="dropdown-btn" type="button" aria-haspopup="true">其他歌手 ▾</button>
           <div class="dropdown-content">
             <a href="HoshiKiha.html">星希羽 (HoshiKiha)</a>
             <a href="HoshiJoken.html">星丞軒 (HoshiJoken)</a>
@@ -511,36 +411,10 @@ margin-top: 60px;
             <a href="vsinger.html">查看全陣容</a>
           </div>
         </div>
-        <a href="index.html">返回首頁</a>
       </div>
-      <!-- 手機版：漢堡選單按鈕 -->
-      <button class="menu-btn" id="mobileMenuBtn" aria-label="打開選單">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
     </div>
   </header>
 
-  <!-- 手機版：全螢幕展開選單 -->
-  <div class="mobile-menu-overlay" id="mobileMenuOverlay">
-    <div class="mobile-nav-links">
-      <a href="https://acestudio.ai/" target="_blank">ACE官網</a>
-      <a href="https://acestudio.ai/app/zh/creative-library/voices" target="_blank">ACE社群</a>
-      <a href="index.html">返回首頁</a>
-      <div class="dropdown" onclick="toggleDropdown(event, this)">
-        <span class="dropdown-btn" style="color: var(--text-main);">其他歌手 ▾</span>
-        <div class="dropdown-content">
-          <a href="HoshiKiha.html">星希羽 (HoshiKiha)</a>
-          <a href="HoshiJoken.html">星丞軒 (HoshiJoken)</a>
-          <a href="HoshiHuiha.html">星彗羽 (HoshiHuiha)</a>
-          <a href="vsinger.html">查看全陣容</a>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <main>
     <section class="profile-section">
@@ -567,7 +441,7 @@ margin-top: 60px;
           <tr><td>代表色</td>
             <td>
               <div class="color-indicator">
-                <div style="width: 16px; height: 16px; background-color: #FCC89B; border-radius: 50%;"></div> 馬卡龍橙
+                <div style="width: 16px; height: 16px; background-color: #FCC89B; border-radius: 50%;"></div> <span>馬卡龍橙</span>
               </div>
             </td>
           </tr>
@@ -609,7 +483,7 @@ margin-top: 60px;
         <div style="margin-top: 30px;">
           <div class="platform-label" style="margin-bottom: 15px;">
             <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            聲庫示範影片 (準備中)
+            <span>聲庫示範影片 (準備中)</span>
           </div>
           <div class="vb-video-container" style="max-width: 600px; cursor: default;">
             <!-- 已修正 SVG 無黑邊的寫法 -->

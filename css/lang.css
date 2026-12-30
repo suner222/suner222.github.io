@@ -1,40 +1,41 @@
 /* 導覽列（左：頁面，中：標誌，右：語言）與語言切換 */
 html.lang-wait body { visibility: hidden; }
 /* 左黃右藍；標誌後方轉為近白色，淺色標誌才看得清楚。 */
-header { background: linear-gradient(90deg, var(--suner-yellow), #fffdf8 var(--logo-at, 50%), var(--suner-blue)); }
-header .nav-container .header-left, header .nav-container .header-right { flex: 1 1 0; min-width: 0; }
-header .nav-container .header-center { flex: none; }
+header:not(.singer-nav) { background: linear-gradient(90deg, var(--suner-yellow), #fffdf8 var(--logo-at, 50%), var(--suner-blue)); }
+header:not(.singer-nav) .nav-container .header-left, header:not(.singer-nav) .nav-container .header-right { flex: 1 1 0; min-width: 0; }
+header:not(.singer-nav) .nav-container .header-center { flex: none; }
 html:lang(ja) body { font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; word-break: auto-phrase; }
 html:lang(ko) body { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+html:lang(ja) .char-table td:last-child { overflow-wrap: anywhere; }
 html:lang(en) body { overflow-wrap: break-word; }
 html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
 
-.lang, .nav-pill {
+.lang, .nav-pill, .singer-nav .dropdown {
   display: inline-grid; grid-auto-flow: column; padding: 3px; border-radius: 999px;
   background: var(--jelly-inset); box-shadow: var(--jelly-inset-shadow); border: 1px solid var(--jelly-border);
 }
 .lang { grid-auto-columns: 1fr; }
-.lang button, .nav-pill a {
+.lang button, .nav-pill a, .singer-nav .dropdown-btn {
   min-width: 40px; min-height: 34px; padding: 0 8px; border: 0; border-radius: 999px; background: none; cursor: pointer;
   font: 700 14px/1 "Noto Sans TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; color: var(--jelly-ink);
 }
 .nav-pill a { display: grid; place-items: center; padding: 0 14px; white-space: nowrap; text-decoration: none; }
-.lang button:hover, .nav-pill a:hover { background: rgba(255, 255, 255, .55); }
+.lang button:hover, .nav-pill a:hover, .singer-nav .dropdown-btn:hover { background: rgba(255, 255, 255, .55); }
 .lang button[aria-pressed="true"], .nav-pill a.active {
   background: var(--suner-blue);
   box-shadow: inset 0 2px 2px rgba(255, 255, 255, .75), inset 0 -2px 4px rgba(60, 80, 110, .14), 0 1px 4px rgba(50, 65, 100, .3); color: #24264a;
 }
 .nav-pill a.active { background: var(--suner-yellow); }
-.lang button:focus-visible, .nav-pill a:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.lang button:focus-visible, .nav-pill a:focus-visible, .singer-nav .dropdown-btn:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
 .mobile-nav-links .lang { justify-self: center; align-self: center; margin-top: 10px; }
 .mobile-nav-links .lang button { min-width: 56px; min-height: 44px; font-size: 16px; }
 
 /* 寬度不足時改用選單按鈕。 */
 @media (max-width: 1020px) {
-  header { --logo-at: 125px; }
-  header .nav-container { justify-content: space-between; gap: 14px; }
-  header .nav-container .header-left { display: none; }
-  header .nav-container .header-right { display: flex; justify-content: flex-end; }
-  header .nav-container .menu-btn { display: block; }
+  header:not(.singer-nav) { --logo-at: 125px; }
+  header:not(.singer-nav) .nav-container { justify-content: space-between; gap: 14px; }
+  header:not(.singer-nav) .nav-container .header-left { display: none; }
+  header:not(.singer-nav) .nav-container .header-right { display: flex; justify-content: flex-end; }
+  header:not(.singer-nav) .nav-container .menu-btn { display: block; }
 }
-@media (max-width: 560px) { header .nav-container .header-right { display: none; } }
+@media (max-width: 560px) { header:not(.singer-nav) .nav-container .header-right { display: none; } }
