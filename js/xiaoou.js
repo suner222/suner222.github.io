@@ -17,7 +17,7 @@
   const LINKS = {
     about: '<a href="about.html">認識森爾</a>', history: '<a href="history.html">看歷史概要</a>',
     singers: '<a href="vsinger.html">看看所有歌手</a>', news: '<a href="news.html">看最新公告</a>',
-    contact: '<a href="mailto:starmusicdreamstudio@gmail.com">寄信給森爾</a>',
+    contact: '<a href="mailto:sunerofficial.222@gmail.com">寄信給森爾</a>',
     kiyovocal: '<a href="kiyovocal/suner-kiyovocal.html">看 KiyoVocal 介紹</a>', manual: '<a href="kiyovocal/KVmanual.html">看使用說明書</a>',
     making: '<a href="https://youtu.be/_RaKnxQegEY" target="_blank" rel="noopener">看歌手製作影片</a>'
   };
@@ -67,7 +67,7 @@
     ['有哪些歌手？', '一共 12 位！小歐只有八隻手，數到一半就不夠用了 <span>(；ω；)</span><br><strong>StreetEchoes</strong>：柊赫、懿姍、程都、悠珊<br><strong>森嶼之聲</strong>：岳嵐、穗蓉、湛嶠、雉瑜<br><strong>星幻之城 × StarLeo</strong>：星希羽、星彗羽、星丞軒、星卉芯<br><a href="vsinger.html">看看所有歌手</a>', 'singers'],
     ['KiyoVocal 介紹', '寫旋律、調聲、伴奏、混音，一個視窗全部搞定，小歐八隻手終於可以休息了 <span>(≧▽≦)</span> 支援 DiffSinger、UTAU、DeepVocal 聲庫，有 KV AI 幫忙安排唱法，還有 12 款 KiyoFX 效果器。2027 年 4 月 9 日開放下載！ <a href="kiyovocal/suner-kiyovocal.html">看 KiyoVocal 介紹</a> <a href="kiyovocal/KVmanual.html">看使用說明書</a>', 'kiyovocal', 'manual'],
     ['可以二創嗎？', '可以可以！小歐舉八隻手歡迎 <span>(≧▽≦)</span> 記得寫上角色名字。但是不能用 AI 生成角色圖片，也不能拿歌手的聲音訓練 AI，不然小歐會噴墨喔！發表前先看<a href="vsinger.html">歌手資訊頁裡的使用規範</a> 🐙', 'singers'],
-    ['怎麼聯絡森爾？', '寫信過來就可以了，小歐用八隻手幫你接住 <span>(≧▽≦)</span> 想加入我們也可以寫信喔！ <a href="mailto:starmusicdreamstudio@gmail.com">寄信給森爾</a>', 'contact']
+    ['怎麼聯絡森爾？', '寫信過來就可以了，小歐用八隻手幫你接住 <span>(≧▽≦)</span> 想加入我們也可以寫信喔！ <a href="mailto:sunerofficial.222@gmail.com">寄信給森爾</a>', 'contact']
   ];
   const FACE = /([(（][^()（）\w\u4e00-\u9fff]{2,9}[)）])/; // 顏文字不斷行
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
