@@ -96,8 +96,10 @@
 .eq i:nth-child(4) { --t: .54s; --d: -.15s; }
 @keyframes eq { 0% { scale: 1 .25; } 40% { scale: 1 .8; } 70% { scale: 1 .45; } 100% { scale: 1 1; } }
 @media (prefers-reduced-motion: reduce) { .sounding .eq i { animation: none; scale: 1 .7; } .bar.wobble .fill { animation: none; } .fill { transition: none; } }
-body.playing-bar { padding-bottom: 110px; }
-body.playing-bar #backToTopBtn { bottom: 118px; }
+/* 播放列蓋住畫面底部，頁尾把底色往下延伸，讓內容捲得上來、下方也不會露出背景 */
+body.playing-bar .site-foot { padding-bottom: 118px; }
+/* 畫面夠寬時播放列碰不到「回到頂部」，按鈕留在原位；較窄才移到播放列上方 */
+@media (max-width: 1060px) { body.playing-bar #backToTopBtn { bottom: 108px; } }
 
 @media (max-width: 640px) {
   .album { grid-template-columns: 112px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
@@ -119,7 +121,7 @@ body.playing-bar #backToTopBtn { bottom: 118px; }
   .track .name { font-size: 16px; }
   .player { flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 14px 10px; width: calc(100vw - 20px); bottom: 10px; }
   .now { order: -1; flex-basis: 100%; padding: 0 4px; }
-  body.playing-bar { padding-bottom: 150px; }
+  body.playing-bar .site-foot { padding-bottom: 150px; }
   body.playing-bar #backToTopBtn { bottom: 152px; }
 }
 @media (max-width: 375px) {
