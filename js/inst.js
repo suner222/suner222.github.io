@@ -2,9 +2,12 @@
 (() => {
   const tracks = [...document.querySelectorAll('.track')], bar = document.querySelector('.player');
   if (!tracks.length || !bar) return;
-  const $ = s => bar.querySelector(s), seek = $('input'), time = $('.time'), fail = $('.fail'), loop = $('.loop'), audio = new Audio();
+  const $ = s => bar.querySelector(s), seek = $('input'), track = $('.bar'), time = $('.time'), fail = $('.fail'), loop = $('.loop'), audio = new Audio();
   audio.preload = 'none';
-  let at = -1, dragging = false;
+  let at = -1, dragging = false, tabbed = false;
+  // 曲名旁的播放動畫只有一個，跟著目前的曲目移動。
+  const eq = document.createElement('span');
+  eq.className = 'eq'; eq.setAttribute('aria-hidden', 'true'); eq.innerHTML = '<i></i><i></i><i></i><i></i>';
 
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   // 音檔載入前先用網頁上寫的長度。
@@ -12,7 +15,7 @@
   function draw(now = audio.currentTime) {
     const total = length();
     seek.max = total; seek.value = now;
-    seek.style.setProperty('--at', Math.min(100, now / total * 100) + '%');
+    track.style.setProperty('--at', Math.min(100, now / total * 100) + '%');
     seek.setAttribute('aria-valuetext', `${clock(now)} / ${clock(total)}`);
     time.textContent = `${clock(now)} / ${clock(total)}`;
   }
@@ -25,6 +28,7 @@
   function choose(i) {
     at = (i + tracks.length) % tracks.length;
     const t = tracks[at];
+    t.querySelector('.name').append(eq);
     fail.hidden = true; bar.hidden = false; document.body.classList.add('playing-bar');
     audio.src = t.dataset.src; $('.title').textContent = t.dataset.title;
     draw(0); start();
@@ -45,8 +49,38 @@
   $('.prev').addEventListener('click', previous);
   $('.next').addEventListener('click', next);
   loop.addEventListener('click', () => { audio.loop = !audio.loop; loop.setAttribute('aria-pressed', audio.loop); });
-  seek.addEventListener('input', () => { dragging = true; draw(+seek.value); });
-  seek.addEventListener('change', () => { audio.currentTime = +seek.value; dragging = false; });
+  // 跳到指定秒數，進度條像 KiyoVocal 輸出時一樣輕晃一下。
+  function jump(to) {
+    audio.currentTime = Math.min(Math.max(0, to), Math.max(0, length() - .1));
+    draw();
+    track.classList.remove('wobble'); void track.offsetWidth; track.classList.add('wobble');
+  }
+  const point = e => { const r = track.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * length(); };
+  track.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    dragging = true; track.setPointerCapture(e.pointerId); track.classList.add('drag'); draw(point(e));
+  });
+  track.addEventListener('pointermove', e => { if (dragging) draw(point(e)); });
+  track.addEventListener('pointerup', e => { if (dragging) { dragging = false; track.classList.remove('drag'); jump(point(e)); } });
+  track.addEventListener('pointercancel', () => { dragging = false; track.classList.remove('drag'); draw(); });
+  seek.addEventListener('input', () => jump(+seek.value));
+
+  // 鍵盤：空白鍵播放／暫停，左右鍵倒退與快轉 5 秒。用 Tab 移到按鈕上時，空白鍵仍然是按下那顆按鈕。
+  addEventListener('pointerdown', () => { tabbed = false; }, true);
+  const typing = e => e.target.closest?.('input:not([type="range"]), textarea, select, [contenteditable]');
+  const onButton = () => tabbed && document.activeElement?.matches('button, a');
+  addEventListener('keydown', e => {
+    if (e.key === 'Tab') tabbed = true;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || typing(e)) return;
+    if (e.key === ' ' && !onButton()) {
+      e.preventDefault(); e.stopPropagation();
+      if (e.repeat) return;
+      if (document.activeElement?.matches('button, a')) document.activeElement.blur();
+      if (at < 0) choose(0); else toggle();
+    } else if (at >= 0 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      e.preventDefault(); jump(audio.currentTime + (e.key === 'ArrowLeft' ? -5 : 5));
+    }
+  }, true);
   for (const e of ['play', 'pause']) audio.addEventListener(e, state);
   for (const e of ['timeupdate', 'loadedmetadata']) audio.addEventListener(e, () => { if (!dragging && at >= 0) draw(); });
   audio.addEventListener('error', () => { if (at >= 0) { fail.hidden = false; state(); } });

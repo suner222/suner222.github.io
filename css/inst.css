@@ -59,14 +59,30 @@
 .now .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .now .time { flex: none; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .now .fail { margin: 2px 0 0; font-size: 13px; color: #a4262c; }
-.now input {
-  --at: 0%; appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 26px; margin: 0; background: none; cursor: pointer;
+/* 進度條：與 KiyoVocal「輸出中」視窗的進度條同色同尺寸（Source/ui/Editor.cpp 的 ExportProgress）。
+   點按與拖曳由 js/inst.js 處理，裡面的 input 供鍵盤與螢幕閱讀器使用。 */
+.bar { --at: 0%; position: relative; height: 20px; margin: 5px 0 3px; border-radius: 10px; overflow: hidden; cursor: pointer; touch-action: none; background: color-mix(in srgb, #9fde58 15%, #f0f1f4); }
+.bar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 3px rgba(60, 80, 110, .2); }
+.bar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.bar:has(input:focus-visible) { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.fill {
+  position: absolute; inset: 0 auto 0 0; width: var(--at); border-radius: 10px; pointer-events: none; transition: width .25s linear;
+  background: linear-gradient(180deg, #e5ffba, rgba(159, 222, 88, .89) 38%, rgba(181, 237, 114, .91) 73%, #65ba43);
 }
-.now input::-webkit-slider-runnable-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, var(--accent-dark) var(--at), color-mix(in srgb, var(--jelly-deep) 22%, #fff) var(--at)); }
-.now input::-moz-range-track { height: 8px; border-radius: 9px; background: linear-gradient(90deg, var(--accent-dark) var(--at), color-mix(in srgb, var(--jelly-deep) 22%, #fff) var(--at)); }
-.now input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -6px; border-radius: 50%; background: #fff; border: 1px solid rgba(74, 118, 153, .35); box-shadow: 0 2px 6px rgba(50, 75, 110, .3); }
-.now input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 1px solid rgba(74, 118, 153, .35); box-shadow: 0 2px 6px rgba(50, 75, 110, .3); }
-.now input:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; border-radius: 9px; }
+.fill::before { content: ""; position: absolute; inset: 4px 3px auto; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .54); }
+.bar.drag .fill { transition: none; }
+.bar.wobble .fill { animation: bar-wobble .34s linear; }
+@keyframes bar-wobble { 0%, 50%, 100% { translate: 0 0; } 20% { translate: 0 -1.5px; } 70% { translate: 0 .7px; } }
+
+/* 曲名右邊的播放動畫：播放時跳動，暫停時停住 */
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 15px; margin-left: 10px; vertical-align: -1px; }
+.eq i { width: 3.5px; height: 100%; border-radius: 2px; background: linear-gradient(180deg, #9fde58, #65ba43); transform-origin: 50% 100%; scale: 1 .25; transition: scale .25s; }
+.track[aria-pressed="true"] .eq i { animation: eq var(--t, .9s) ease-in-out var(--d, 0s) infinite alternate; }
+.eq i:nth-child(2) { --t: .62s; --d: -.3s; }
+.eq i:nth-child(3) { --t: .78s; --d: -.55s; }
+.eq i:nth-child(4) { --t: .54s; --d: -.15s; }
+@keyframes eq { 0% { scale: 1 .25; } 40% { scale: 1 .8; } 70% { scale: 1 .45; } 100% { scale: 1 1; } }
+@media (prefers-reduced-motion: reduce) { .track[aria-pressed="true"] .eq i { animation: none; scale: 1 .7; } .bar.wobble .fill { animation: none; } .fill { transition: none; } }
 body.playing-bar { padding-bottom: 110px; }
 body.playing-bar #backToTopBtn { bottom: 118px; }
 
@@ -93,4 +109,6 @@ body.playing-bar #backToTopBtn { bottom: 118px; }
   .album { grid-template-columns: 92px minmax(0, 1fr) auto; column-gap: 12px; }
   .album h2 { font-size: 22px; }
   .play-all { padding: 0 16px; }
+  .track .name { font-size: 15px; }
+  .eq { margin-left: 6px; }
 }
