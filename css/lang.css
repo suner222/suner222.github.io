@@ -50,7 +50,7 @@ footer.site-foot { padding: 44px 0 36px; overflow: hidden; border-radius: 0; tex
 .foot-col a { display: flex; align-items: center; width: fit-content; min-height: 38px; font-weight: 500; }
 .foot-col a[aria-current] { font-weight: 800; color: var(--jelly-ink); }
 /* 標誌圖檔四周有空白，用負邊距讓圖案本身對齊文字 */
-.foot-brand img { display: block; height: 56px; width: auto; max-width: none; margin: -10px -43px 0 -52px; filter: drop-shadow(0 1px 1px rgba(60, 80, 110, .28)); }
+.foot-brand img { display: block; height: 44px; width: auto; max-width: none; margin: -3px -1px 4px -1px; filter: drop-shadow(0 1px 1px rgba(60, 80, 110, .28)); }
 .foot-brand { font-size: 14px; line-height: 1.7; }
 .foot-brand p { margin: 0; }
 .foot-social { display: flex; gap: 4px; margin: 6px 0 0 -9px; }
