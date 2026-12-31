@@ -4,6 +4,7 @@
   const LANGS = [['zh', '中', '中文', 'zh-Hant'], ['en', 'EN', 'English', 'en'], ['ja', '日', '日本語', 'ja'], ['ko', '한', '한국어', 'ko']];
   // 語言檔的位置；KiyoVocal 的頁面用 data-dict 指向自己的語言檔。
   const dict = document.currentScript.dataset.dict, base = dict ? new URL(dict, location.href).href : document.currentScript.src.replace(/lang\.js.*$/, 'lang/');
+  const version = new URL(document.currentScript.src).search;  // 字典沿用 lang.js 的版本碼（見 stamp.py）
   const data = window.SUNER_LANG = {}, root = document.documentElement;
   // 歌詞保留原文。
   const SKIP = 'script, style, noscript, .lang, .twitter-timeline, .lyrics-container', ATTRS = ['alt', 'aria-label', 'title'];
@@ -57,7 +58,7 @@
   }
   const load = name => name === 'zh' || data[name] ? Promise.resolve() : new Promise((done, fail) => {
     const s = document.createElement('script');
-    s.src = base + name + '.js'; s.onload = done; s.onerror = fail; document.head.append(s);
+    s.src = base + name + '.js' + version; s.onload = done; s.onerror = fail; document.head.append(s);
   });
   async function choose(name) {
     try { await load(name); } catch { return; }
