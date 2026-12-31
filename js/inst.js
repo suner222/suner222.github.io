@@ -1,6 +1,6 @@
-// 伴奏專區的播放器。曲目寫在 inst.html：data-src 音檔、data-title 曲名、data-length 秒數。
+// 伴奏專區的播放器。曲目（專輯的 .track 與單曲的 .solo）寫在 inst.html：data-src 音檔、data-title 曲名、data-length 秒數。
 (() => {
-  const tracks = [...document.querySelectorAll('.track')], bar = document.querySelector('.player');
+  const tracks = [...document.querySelectorAll('.track, .solo')], bar = document.querySelector('.player');
   if (!tracks.length || !bar) return;
   const $ = s => bar.querySelector(s), seek = $('input'), track = $('.bar'), time = $('.time'), fail = $('.fail'), loop = $('.loop'), audio = new Audio();
   audio.preload = 'none';
@@ -9,7 +9,7 @@
   const eq = document.createElement('span');
   eq.className = 'eq'; eq.setAttribute('aria-hidden', 'true'); eq.innerHTML = '<i></i><i></i><i></i><i></i>';
   const albums = [...document.querySelectorAll('.album')];
-  for (const a of albums) a.querySelector('.playing').append(eq.cloneNode(true));
+  for (const a of albums) a.querySelector('.playing')?.append(eq.cloneNode(true));
 
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   // 音檔載入前先用網頁上寫的長度。
@@ -28,14 +28,15 @@
     for (const a of albums) {
       const mine = at >= 0 && a.contains(tracks[at]);
       a.classList.toggle('has-now', mine); a.classList.toggle('sounding', mine && on);
-      if (mine) a.querySelector('.song').textContent = tracks[at].dataset.title;
+      const song = a.querySelector('.song');
+      if (mine && song) song.textContent = tracks[at].dataset.title;
     }
   }
   const start = () => audio.play().catch(e => { if (e.name !== 'AbortError') { fail.hidden = false; state(); } });
   function choose(i) {
     at = (i + tracks.length) % tracks.length;
     const t = tracks[at];
-    t.querySelector('.name').append(eq);
+    (t.querySelector('.name') || t.closest('.album').querySelector('.name')).append(eq);
     fail.hidden = true; bar.hidden = false; document.body.classList.add('playing-bar');
     audio.src = t.dataset.src; $('.title').textContent = t.dataset.title;
     draw(0); start(); state();
@@ -71,6 +72,18 @@
   track.addEventListener('pointerup', e => { if (dragging) { dragging = false; track.classList.remove('drag'); jump(point(e)); } });
   track.addEventListener('pointercancel', () => { dragging = false; track.classList.remove('drag'); draw(); });
   seek.addEventListener('input', () => jump(+seek.value));
+
+  // 歌詞視窗：音樂照常播放；按 Esc、✕ 或視窗外面關閉。
+  const lyrics = document.querySelector('.lyrics-window'), words = lyrics.querySelector('.lyrics-container');
+  for (const b of document.querySelectorAll('.words')) b.addEventListener('click', () => {
+    lyrics.querySelector('h2').textContent = b.closest('li, .single').querySelector('[data-title]').dataset.title;
+    words.textContent = b.nextElementSibling.content.textContent.trim();
+    lyrics.showModal(); words.scrollTop = 0; words.focus({ preventScroll: true });
+  });
+  lyrics.addEventListener('click', e => {
+    const r = lyrics.getBoundingClientRect(), outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (e.target.closest('.close-modal') || (e.target === lyrics && outside)) lyrics.close();
+  });
 
   // 鍵盤：空白鍵播放／暫停，左右鍵倒退與快轉 5 秒。用 Tab 移到按鈕上時，空白鍵仍然是按下那顆按鈕。
   const byTab = on => { tabbed = on; document.documentElement.classList.toggle('by-mouse', !on); };

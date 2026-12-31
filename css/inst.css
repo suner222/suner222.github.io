@@ -9,7 +9,7 @@
 .playing .song { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .playing .eq { flex: none; }
 .sum { margin: 4px 0 18px; color: var(--text-muted); font-weight: 600; }
-.play-all { min-height: 46px; padding: 0 30px; font: inherit; font-weight: 800; cursor: pointer; }
+:is(.play-all, .solo) { min-height: 46px; padding: 0 30px; font: inherit; font-weight: 800; cursor: pointer; }
 /* 收合：按右上的箭頭，只留封面、專輯名稱與播放全部 */
 .fold { align-self: start; }
 .fold svg { transition: rotate .3s; }
@@ -24,13 +24,17 @@
 .album.folded .info { min-width: 0; }
 .album.folded :is(.sum, .playing) { margin: 0 0 10px; line-height: 1.6; }
 /* 收起時，正在播放的專輯把「共幾首」換成目前的曲目 */
-.album.folded.has-now .sum { display: none; }
+.album.folded.has-now:not(.single) .sum { display: none; }
 .album.folded.has-now .playing { display: flex; }
+/* 單曲：沒有曲目表，右邊直接放下載 */
+.album:not(:last-child) { margin-bottom: 28px; }
+.solo .halt, .solo[aria-pressed="true"] .go { display: none; }
+.solo[aria-pressed="true"] .halt { display: inline; }
 @media (prefers-reduced-motion: reduce) { .list, .fold svg { transition: none; } }
 .tracks { list-style: none; margin: 0; padding: 26px 0 0; }
-.tracks li { display: flex; align-items: center; gap: 10px; border-top: 1px solid color-mix(in srgb, var(--jelly-deep) 16%, transparent); padding: 5px 0; }
+.tracks li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto auto; align-items: center; column-gap: 14px; border-top: 1px solid color-mix(in srgb, var(--jelly-deep) 16%, transparent); padding: 5px 0; }
 .track {
-  flex: 1; min-width: 0; min-height: 54px; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  grid-column: 1 / 5; grid-row: 1; min-width: 0; min-height: 54px; display: grid; grid-template-columns: subgrid; align-items: center;
   padding: 6px 16px 6px 10px; border: 0; border-radius: 16px; background: none; color: var(--jelly-ink); font: inherit; text-align: left; cursor: pointer;
 }
 .track:hover { background: rgba(255, 255, 255, .5); }
@@ -42,7 +46,10 @@
 .track[aria-pressed="true"] .no { font-size: 0; }
 @media (hover: hover) { .track:hover .no::before { content: ""; } .track:hover .no { font-size: 0; } }
 .track .name { font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
-.track .len { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* 「查看歌詞」疊在曲目按鈕上、時間的左邊；四欄對齊用 subgrid */
+.tracks .words { grid-column: 3; grid-row: 1; z-index: 1; }
+.tracks .get { grid-column: 5; grid-row: 1; }
+.track .len { grid-column: 4; min-width: 2.5em; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .track.now-on { background: var(--jelly-inset); box-shadow: var(--jelly-inset-shadow); }
 .track.now-on .no { background: var(--suner-yellow); color: var(--jelly-ink); box-shadow: inset 0 2px 2px rgba(255, 255, 255, .75), inset 0 -2px 4px rgba(60, 80, 110, .14); }
 .rights { margin: 26px 0 0; color: var(--text-muted); font-size: 14px; }
@@ -51,6 +58,19 @@
 :is(.get, .fold, .player button) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; }
 :is(.get, .fold, .player) svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :is(.get, .player) .solid { fill: currentColor; }
+
+/* 歌詞 */
+.words { flex: none; min-height: 40px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.words .short { display: none; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.acts .words { min-height: 46px; padding: 0 22px; }
+.lyrics-window { width: min(620px, 100vw - 32px); max-height: min(86vh, 900px); max-height: min(86dvh, 900px); margin: auto; padding: 34px; border-radius: 24px; overflow: hidden; color: var(--text-main); }
+.lyrics-window[open] { display: flex; flex-direction: column; }
+.lyrics-window::backdrop { background: color-mix(in srgb, var(--accent-dark) 16%, rgba(255, 255, 255, .1)); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.lyrics-window h2 { margin: 0 0 20px; padding: 0 50px 0 14px; border-left: 5px solid var(--accent-dark); color: var(--jelly-ink); font-size: 24px; line-height: 1.35; }
+.lyrics-window .close-modal { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font: inherit; font-size: 18px; color: var(--jelly-ink); cursor: pointer; }
+.lyrics-window .lyrics-container { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 26px 18px; border-radius: 16px; text-align: center; white-space: pre-line; line-height: 2; font-size: 16px; font-weight: 500; }
+html:has(.lyrics-window[open]) { overflow: hidden; }
 
 /* 用滑鼠點過按鈕後再按鍵盤，不顯示藍色焦點框；用 Tab 移動時照常顯示 */
 .by-mouse :is(button, a):focus-visible { outline: none; }
@@ -115,8 +135,18 @@ body.playing-bar .site-foot { padding-bottom: 118px; }
   .album h2 { font-size: 26px; }
   .sum { margin: 2px 0 12px; }
   .cover { border-radius: 18px; }
-  .play-all { min-height: 44px; padding: 0 22px; }
-  .track { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 6px 10px 6px 4px; }
+  :is(.play-all, .solo) { min-height: 44px; padding: 0 22px; }
+  .tracks li { grid-template-columns: 34px minmax(0, 1fr) auto auto auto; column-gap: 8px; }
+  .track { padding: 6px 2px 6px 4px; }
+  .words .full { display: none; }
+  .words .short { display: inline; }
+  .words { padding: 0 11px; font-size: 13px; }
+  .acts { gap: 8px; }
+  .acts .words { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .lyrics-window { padding: 22px 16px 16px; }
+  .lyrics-window h2 { margin-bottom: 18px; font-size: 21px; }
+  .lyrics-window .close-modal { top: 14px; right: 14px; }
+  .lyrics-window .lyrics-container { padding: 20px 8px; }
   .track .no { height: 30px; }
   .track .name { font-size: 16px; }
   .player { flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 14px 10px; width: calc(100vw - 20px); bottom: 10px; }
@@ -127,9 +157,13 @@ body.playing-bar .site-foot { padding-bottom: 118px; }
 @media (max-width: 375px) {
   .album { grid-template-columns: 92px minmax(0, 1fr) auto; column-gap: 12px; }
   .album h2 { font-size: 22px; }
-  .play-all { padding: 0 16px; }
+  :is(.play-all, .solo) { padding: 0 16px; }
   .album.folded { grid-template-columns: 76px minmax(0, 1fr) auto; }
   .playing { font-size: 13px; }
   .track .name { font-size: 15px; }
+  .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto auto auto; column-gap: 5px; }
+  .track .no { height: 26px; }
+  .track .len { font-size: 14px; }
+  .words { padding: 0 8px; }
   .eq { margin-left: 6px; }
 }

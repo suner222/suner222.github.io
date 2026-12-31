@@ -46,6 +46,8 @@
     quietly(() => { for (const el of touched) if (el?.isConnected) { html.delete(el); translate(el); } });
   });
   function quietly(work) {
+    // 還沒處理的變動先記下，切換語言時才不會放回舊文字。
+    for (const { target } of watch.takeRecords()) html.delete(target.nodeType === 1 ? target : target.parentElement);
     watch.disconnect(); work();
     watch.observe(document.body, { childList: true, characterData: true, subtree: true });
   }

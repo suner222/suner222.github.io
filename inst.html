@@ -10,10 +10,10 @@
 
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=06a01d7f">
-  <link rel="stylesheet" href="css/inst.css?v=52b25a0c">
-  <script src="js/lang.js?v=4b793745"></script>
+  <link rel="stylesheet" href="css/inst.css?v=df749caf">
+  <script src="js/lang.js?v=8aff6cad"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
-  <script src="js/inst.js?v=b3fd4ee7" defer></script>
+  <script src="js/inst.js?v=9c4d57d8" defer></script>
 
   <style>
     /* ================= 全域設定與重置 ================= */
@@ -382,13 +382,14 @@
       <p>SUNER 官方原創曲的伴奏，可以線上試聽與下載。</p>
     </div>
 
-    <!-- 新增專輯：複製整個 section，改封面、曲名、音檔與秒數（data-length），album-1 與 album-1-list 也要改成新的編號。 -->
+    <!-- 新增專輯：複製整個 section，改封面、曲名、音檔與秒數（data-length），album-1 與 album-1-list 也要改成新的編號。
+         新增單曲：複製下方 class 有 single 的 section，single-1 改成新的編號。 -->
     <section class="glass-panel album folded" aria-labelledby="album-1">
       <div class="cover"><img src="img/summer-at-ten.jpg" width="1000" height="1000" alt="《十歲夏末》封面"></div>
       <div class="info">
         <h2 id="album-1">十歲夏末</h2>
         <p class="singer">星希羽</p>
-        <p class="sum">共 6 首</p>
+        <p class="sum">共 8 首</p>
         <p class="playing"><span class="label">目前播放</span><span class="song"></span></p>
         <button type="button" class="contact-btn play-all">播放全部</button>
       </div>
@@ -396,58 +397,447 @@
       <div class="list" id="album-1-list"><div>
       <ol class="tracks">
           <li>
-            <button type="button" class="track" data-src="audio/summer-at-ten/01-listen.mp3" data-title="Listen" data-length="189" aria-pressed="false">
+            <button type="button" class="track" data-src="audio/summer-at-ten/xuzhang.mp3" data-title="序章" data-length="97" aria-pressed="false">
               <span class="no" aria-hidden="true">1</span>
+              <span class="name">序章</span>
+              <span class="len">1:37</span>
+            </button>
+            <a class="info-btn-small get" href="audio/summer-at-ten/xuzhang.mp3" download="序章_inst.mp3" aria-label="下載 序章"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
+          </li>
+          <li>
+            <button type="button" class="track" data-src="audio/summer-at-ten/01-listen.mp3" data-title="Listen" data-length="189" aria-pressed="false">
+              <span class="no" aria-hidden="true">2</span>
               <span class="name">Listen</span>
               <span class="len">3:09</span>
             </button>
+            <button type="button" class="info-btn-small words" aria-haspopup="dialog" aria-label="Listen 歌詞"><span class="full">查看歌詞</span><span class="short">歌詞</span></button><template>
+微風吹過清晨安靜的窗櫺
+喚醒昨天還在沉睡的風景
+信紙上寫滿了曾經的約定
+字跡裡藏著最稚嫩的倒影
+閉上雙眼感受氣流的輕盈
+準備迎接這場未知的旅行
+
+與過去那個迷惘的自己揮手
+把所有勇氣裝進小小的胸口
+
+就讓我迎著風大步地向前走
+不再回頭去看昨日的舊傷口
+聆聽著微風傳來溫柔的問候
+把所有害怕都拋在雲朵背後
+每一次呼吸都是全新的感受
+就算跌倒了也不會再找藉口
+張開雙手去擁抱蔚藍的宇宙
+邁開步伐跟著光芒一起漫遊
+
+陽光穿透樹梢灑下了碎影
+照亮腳下那條泥濘的小徑
+微風吹散心中不安的幻境
+才發現遠方有最美的繁星
+深呼吸感受這片刻的寧靜
+原來答案就是與風的共鳴
+
+把所有猶豫交給這陣風帶走
+讓這份心跳指引未來的路口
+
+就讓我迎著風大步地向前走
+不再回頭去看昨日的舊傷口
+聆聽著微風傳來溫柔的問候
+把所有害怕都拋在雲朵背後
+每一次呼吸都是全新的感受
+就算跌倒了也不會再找藉口
+張開雙手去擁抱蔚藍的宇宙
+邁開步伐跟著光芒一起漫遊
+
+當時光悄悄流走不再作停留
+我學會珍惜每個成長的時候
+風中的溫暖約定一直陪著我
+迎向那啟程盡頭勇敢地追求
+
+就讓我迎著風大步地向前走
+不再回頭去看昨日的舊傷口
+聆聽著微風傳來溫柔的問候
+把所有害怕都拋在雲朵背後
+每一次呼吸都是全新的感受
+就算跌倒了也不會再找藉口
+張開雙手去擁抱遼闊的宇宙
+這是我們最勇敢啟程的開頭
+</template>
             <a class="info-btn-small get" href="audio/summer-at-ten/01-listen.mp3" download="Listen_inst.mp3" aria-label="下載 Listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
           </li>
           <li>
             <button type="button" class="track" data-src="audio/summer-at-ten/02-qingkong.mp3" data-title="晴空下的約定" data-length="197" aria-pressed="false">
-              <span class="no" aria-hidden="true">2</span>
+              <span class="no" aria-hidden="true">3</span>
               <span class="name">晴空下的約定</span>
               <span class="len">3:17</span>
             </button>
+            <button type="button" class="info-btn-small words" aria-haspopup="dialog" aria-label="晴空下的約定 歌詞"><span class="full">查看歌詞</span><span class="short">歌詞</span></button><template>
+風暴過後的天際線變得清澈
+陽光灑在剛長出豐滿的羽翼
+迎著微風在天空寫下的回憶
+如今已經化作了乘風的勇氣
+回望著星空下曾並肩的軌跡
+眼淚也折射出最耀眼的奇蹟
+
+就算世界充滿著未知的波段
+這份歌聲依然是唯一的答案
+
+就讓我們迎向萬里無雲的遼闊
+輕輕翱翔在這片湛藍色的天空
+把從前那份閃爍著星光的承諾
+寫成此刻晴空下的約定訴說
+每一片羽毛都承載著你的守候
+不再害怕未來有任何風雨經過
+用最堅定的歌聲為你唱這首歌
+把最純粹的感動永遠留在心窩
+
+曾穿過寒冷黑夜與無邊的寂靜
+才終於看見破曉時耀眼的風景
+作為追風的使者聽見你的共鳴
+是這趟旅程中最珍貴的指引
+卸下迷惘後眼神變得更加堅定
+漫天的羽翼交織出閃亮的光影
+
+就算時光推著我們不斷向前走
+這雙手依然緊緊牽著不曾放手
+
+當微風再次吹拂過我們的臉龐
+就讓這羽翼化作守護你的城牆
+把一路走來所有跌跌撞撞的傷
+化作這晴空下的約定無限延長
+聽見了嗎？這熟悉又陌生的迴響
+是我用盡全力放聲歌唱的模樣
+只要這首旋律依然為你而唱響
+我都會在雲端為你閃爍著光芒
+
+去飛吧！帶著那些最初的感動
+去追吧！擁抱這片湛藍色的天空
+將乘風的羽翼與這片天空相融
+烙下這晴空下的約定在你眼中
+
+謝謝你陪我走過這無數的時光
+接下來的樂章由我們一起朗誦
+當乘風的羽翼在最高點被放送
+這份愛將會穿越所有的平行時空
+
+星的～約定在風中
+永遠不會～停息～
+這片天空～會見證
+我們新的開始
+</template>
             <a class="info-btn-small get" href="audio/summer-at-ten/02-qingkong.mp3" download="晴空下的約定_inst.mp3" aria-label="下載 晴空下的約定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
           </li>
           <li>
             <button type="button" class="track" data-src="audio/summer-at-ten/03-zhuifeng.mp3" data-title="追風使者" data-length="246" aria-pressed="false">
-              <span class="no" aria-hidden="true">3</span>
+              <span class="no" aria-hidden="true">4</span>
               <span class="name">追風使者</span>
               <span class="len">4:06</span>
             </button>
+            <button type="button" class="info-btn-small words" aria-haspopup="dialog" aria-label="追風使者 歌詞"><span class="full">查看歌詞</span><span class="short">歌詞</span></button><template>
+穿過了雲層的邊緣
+迎面是清澈的藍天
+閉上眼聽微風盤旋
+揮別了熟悉的起點
+煩惱都化作輕盈畫卷
+讓微風輕輕帶走疲倦
+
+不用再緊握著振翅的倔強
+順著氣流找到心底的方向
+
+將那些捨不得的過往
+裝進這片溫暖的星光
+每一次最自信的滑翔
+都是勇敢折射的光芒
+就算換上全新的聲線
+依然會陪伴你的身邊
+感受著這氣流的溫度
+畫出天空最自由的弧度
+
+指尖輕輕掠過了霧氣
+陽光在白晝寫下期許
+不再害怕未知的距離
+回憶是最堅強的防禦
+行囊變輕了笑容更清晰
+聽見你們是前進的動力
+
+不用再頻繁回首假裝感傷
+這雙新羽翼已懂得飛翔
+
+在這片雲端上大聲唱著
+收集過去閃爍的片刻
+讓我化作追風的使者
+唱出一首最輕快的歌
+越過那一片無垠的海洋
+承載著你給予的信仰
+聽微風撫過羽毛的聲響
+帶著我前往更遠的遠方
+
+讓心中的夢想繼續閃爍
+穿梭在無邊際的遼闊
+沿途收集的每一道風景
+是我給予你最美的回應
+繼續乘著這透明的微風
+緊緊擁抱這柔軟的晴空
+輕聲許下對未來的承諾
+下個新旅程我們一起走
+
+聽見了嗎這微風的溫柔
+是我正在你的耳邊停留
+</template>
             <a class="info-btn-small get" href="audio/summer-at-ten/03-zhuifeng.mp3" download="追風使者_inst.mp3" aria-label="下載 追風使者"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
           </li>
           <li>
             <button type="button" class="track" data-src="audio/summer-at-ten/04-feiniao.mp3" data-title="飛鳥(展翅高飛版)" data-length="184" aria-pressed="false">
-              <span class="no" aria-hidden="true">4</span>
+              <span class="no" aria-hidden="true">5</span>
               <span class="name">飛鳥(展翅高飛版)</span>
               <span class="len">3:04</span>
             </button>
+            <button type="button" class="info-btn-small words" aria-haspopup="dialog" aria-label="飛鳥(展翅高飛版) 歌詞"><span class="full">查看歌詞</span><span class="short">歌詞</span></button><template>
+午後的陽光穿透了窗櫺
+空氣中懸浮著微小的曾經
+課桌椅刻下的名是我們長大的證明
+收進心底當作遠行的行李
+鐘聲催促著步伐卻催不走回憶
+誰的吉他還在走廊練習著勇氣
+
+雖然不捨這熟悉的舊場景
+但我們知道候鳥必須遷徙
+
+展翅吧！擁抱這片穹蒼
+把青春寫成最驕傲的篇章
+當最初的夢在指尖發燙
+指引我們越過海洋尋找新的方向
+翱翔吧！逆著風的狂妄
+讓淚水蒸發成名為成長的光
+掙脫了那些迷惘的牆
+原來天空一直在我們頭頂等待飛翔
+
+教室裡的對白換了誰來接棒
+舞台上的燈光會有新的模樣
+卸下了這身行囊換上未知的渴望
+在下個路口我會變得更堅強
+季節總會更迭羽翼終將豐滿
+如果聲音改變了形狀與波段
+
+請記得這首曾一起唱過的歌
+是我們之間最美的羈絆
+
+去飛吧！擁抱這片穹蒼
+把青春寫成最驕傲的篇章
+當炙熱的夢在指尖發燙
+就算孤單也要大聲地唱
+去追吧！逆著風的狂妄
+讓淚水蒸發成名為成長的光
+飛鳥啊！別回頭看過往
+因為未來正在前方的雲端
+閃閃發亮
+
+再見了我的青春
+謝謝你給了我展翅的天分
+</template>
             <a class="info-btn-small get" href="audio/summer-at-ten/04-feiniao.mp3" download="飛鳥(展翅高飛版)_inst.mp3" aria-label="下載 飛鳥(展翅高飛版)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
           </li>
           <li>
             <button type="button" class="track" data-src="audio/summer-at-ten/05-poxiao.mp3" data-title="破曉之際" data-length="176" aria-pressed="false">
-              <span class="no" aria-hidden="true">5</span>
+              <span class="no" aria-hidden="true">6</span>
               <span class="name">破曉之際</span>
               <span class="len">2:56</span>
             </button>
+            <button type="button" class="info-btn-small words" aria-haspopup="dialog" aria-label="破曉之際 歌詞"><span class="full">查看歌詞</span><span class="short">歌詞</span></button><template>
+星光在黑夜裡指引著方向
+迎面是穿越了雲層的氣流
+羽翼在晴空中自由地翱翔
+透過那小小的窗眺望遠方
+懷抱著對新世界無限想像
+飛越了海洋與廣闊的天空
+
+不再猶豫
+跨越那無形界線
+準備迎接即將到來的全新世界
+
+在破曉之際點燃了燦爛
+第一道光芒將黑夜給驅散
+看見了地平線升起的期盼
+交織著藍天與白雲的畫卷
+那熟悉的笑容在遠方呼喚
+乘著那微風飛向夢想彼岸
+帶著滿滿期待無所畏懼
+迎向這片天空最美的奇蹟
+
+陽光悄悄地灑落在我臉上
+窗外的風景是如此的明亮
+每一片白雲都是新的想像
+歡笑的旋律在空氣中迴盪
+
+不再害怕
+那些未知的挑戰
+因為有你們的愛化作翅膀
+
+全速推進穿越那片蔚藍
+大步跨向我們共同約定的未來
+迎著那破曉之際的耀眼
+飛越過所有曾想像的界線
+讓輕快節奏帶著心跳狂奔
+每一道光芒都照亮我旅程
+追尋著閃爍在遠方的星辰
+期待著再次相遇的那一瞬
+用歡快的歌聲響徹著天際
+描繪著新生活輪廓的清晰
+
+飛越那破曉之際的雲端
+把所有煩惱都拋在最高處
+電子合成器彈奏著新旅途
+電吉他刷下最驕傲的音符
+這份祝福是永不熄的溫度
+陪伴我踏上更遙遠的長路
+嶄新的羽翼已完全地展開
+飛向那萬里無雲的未來
+</template>
             <a class="info-btn-small get" href="audio/summer-at-ten/05-poxiao.mp3" download="破曉之際_inst.mp3" aria-label="下載 破曉之際"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
           </li>
           <li>
             <button type="button" class="track" data-src="audio/summer-at-ten/06-zheli.mp3" data-title="從這裡開始" data-length="257" aria-pressed="false">
-              <span class="no" aria-hidden="true">6</span>
+              <span class="no" aria-hidden="true">7</span>
               <span class="name">從這裡開始</span>
               <span class="len">4:17</span>
             </button>
+            <button type="button" class="info-btn-small words" aria-haspopup="dialog" aria-label="從這裡開始 歌詞"><span class="full">查看歌詞</span><span class="short">歌詞</span></button><template>
+晨光灑在熟悉的街道
+微風輕輕吹過了樹梢
+背起裝滿期待的書包
+迎接每個未知的美好
+穿過街角熱鬧的人潮
+遠方傳來熟悉的歡笑
+揮著雙手向彼此奔跑
+嶄新的一天悄悄來到
+
+抬頭仰望那片蔚藍
+心中的期待不斷蔓延
+不必急著尋找答案
+讓腳步帶我探索明天
+
+迎著微風向遠方奔跑
+讓青春的天空更加閃耀
+每一條街道每一次遇見
+都是值得收藏的美好
+把小小的夢裝進背包
+讓歡笑隨著時光飄搖
+即使前方還有許多未知
+我也想看看世界的全貌
+
+放學鐘聲迴盪在耳旁
+夕陽映著並肩的身影
+分享那些天真的夢想
+約好一起去探索遠方
+
+偶爾也會走錯了方向
+卻能笑著尋找下一站
+平凡日子有你們陪伴
+連小小的事都變得難忘
+
+四季悄悄改變了模樣
+回憶在心中慢慢生長
+那些尚未抵達的地方
+正等待著我們去闖蕩
+
+讓夢想飛越城市屋簷
+看自由的鳥飛過地平線
+每一個清晨每一個夜晚
+都將成為故事的書籤
+
+不怕偶爾遇見了雨天
+彩虹總會出現在天邊
+和你們一起慢慢長大
+迎接屬於我們的明天
+
+張開雙手擁抱新的時光
+讓心中的希望盡情綻放
+帶著跨越海洋的回憶
+勇敢追尋屬於我的方向
+讓新的故事從這裡開始
+將無限可能寫進每個日子
+無論未來還有多少篇章
+我都會帶著笑容走向遠方
+
+新的天空 新的期待
+未完的夢 等待盛開
+屬於我的下一段旅程
+就從這裡開始
+</template>
             <a class="info-btn-small get" href="audio/summer-at-ten/06-zheli.mp3" download="從這裡開始_inst.mp3" aria-label="下載 從這裡開始"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
+          </li>
+          <li>
+            <button type="button" class="track" data-src="audio/summer-at-ten/huiwang.mp3" data-title="回望" data-length="219" aria-pressed="false">
+              <span class="no" aria-hidden="true">8</span>
+              <span class="name">回望</span>
+              <span class="len">3:39</span>
+            </button>
+            <a class="info-btn-small get" href="audio/summer-at-ten/huiwang.mp3" download="回望_inst.mp3" aria-label="下載 回望"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
           </li>
       </ol>
       <p class="rights">伴奏的版權屬於 SUNER 森爾。</p>
       </div></div>
     </section>
+
+    <section class="glass-panel album single folded" aria-labelledby="single-1">
+      <div class="cover"><img src="img/huatu.jpg" width="1000" height="1000" alt="《花途》封面"></div>
+      <div class="info">
+        <h2 id="single-1"><span class="name">花途</span></h2>
+        <p class="singer">星彗羽</p>
+        <p class="sum">單曲</p>
+        <div class="acts"><button type="button" class="contact-btn solo" data-src="audio/singles/huatu.mp3" data-title="花途" data-length="170" aria-pressed="false"><span class="go">播放</span><span class="halt">暫停</span></button><button type="button" class="info-btn-small words" aria-haspopup="dialog" aria-label="花途 歌詞"><span class="full">查看歌詞</span><span class="short">歌詞</span></button><template>
+當熟悉的鐘聲劃破了冬日的微寒
+翻開下一頁是尚未命名的期盼
+溫柔地告別那些跌跌撞撞的從前
+所有的迷惘都化作土壤裡的沉澱
+不盲從誰的航線我有我扎根的起點
+準備好綻放迎向這嶄新的明天
+
+當第一陣春風輕撫過懵懂的側臉
+我知道是時候向未知的遠方許願
+
+聽見了嗎？這是花開的宣告
+熬過寒冬換來這一刻的驕傲
+微笑著轉身走過那些熟悉的街道
+未知的旅程我會帶著溫柔的步調
+不再害怕狂風陣陣地呼嘯
+每一次飄落都是成長蛻變的記號
+就讓這漫天粉雪成為青春的座標
+在自己的時區裡畫出最美的微笑
+
+告別了溫室踏上未知的風景
+偶爾有逆風天空卻無比透明
+將那些回憶摺疊成沿途的幸運
+陪伴著我度過每一次的瓶頸
+不再需要誰來為我點亮繁星
+內心的微光早已足夠澄明
+
+當突來的狂風捲起了沉睡的落葉
+我知道這一次將毫無保留地跨界
+
+綻放吧！染上一抹無畏的紅妝
+在屬於我的季節迎著風歌唱
+揮手告別昨天眼淚化作閃耀的光芒
+不再猶豫向著未來勇敢地闖蕩
+每一片花瓣都是歲月凝結的信仰
+就算曾經受傷也要長出堅韌的翅膀
+這就是我絕不退縮的倔強
+化作漫天櫻花為自己驕傲地盛放
+
+乘著你振翅高飛的那陣微風
+就是我們約定好 一起盛開的春天
+</template></div>
+      </div>
+      <a class="info-btn-small get" href="audio/singles/huatu.mp3" download="花途_inst.mp3" aria-label="下載 花途"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg></a>
+    </section>
   </main>
+
+  <!-- 歌詞視窗：歌詞寫在各曲「歌詞」按鈕後面的 template，一行一句，段落之間空一行；沒有歌詞的曲目不放按鈕 -->
+  <dialog class="modal-card lyrics-window" aria-labelledby="lyrics-name">
+    <h2 id="lyrics-name"></h2>
+    <button type="button" class="close-modal" aria-label="關閉歌詞">✕</button>
+    <div class="lyrics-container" tabindex="0"></div>
+  </dialog>
 
   <!-- 播放列：選了曲目才出現 -->
   <div class="player" role="region" aria-label="播放器" hidden>
