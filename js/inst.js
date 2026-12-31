@@ -73,16 +73,18 @@
   track.addEventListener('pointercancel', () => { dragging = false; track.classList.remove('drag'); draw(); });
   seek.addEventListener('input', () => jump(+seek.value));
 
-  // 歌詞視窗：音樂照常播放；按 Esc、✕ 或視窗外面關閉。
+  // 歌詞與使用規範的視窗：音樂照常播放；按 Esc、✕ 或視窗外面關閉。
   const lyrics = document.querySelector('.lyrics-window'), words = lyrics.querySelector('.lyrics-container');
   for (const b of document.querySelectorAll('.words')) b.addEventListener('click', () => {
     lyrics.querySelector('h2').textContent = b.closest('li, .single').querySelector('[data-title]').dataset.title;
     words.textContent = b.nextElementSibling.content.textContent.trim();
-    lyrics.showModal(); words.scrollTop = 0; words.focus({ preventScroll: true });
+    show(lyrics);
   });
-  lyrics.addEventListener('click', e => {
-    const r = lyrics.getBoundingClientRect(), outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    if (e.target.closest('.close-modal') || (e.target === lyrics && outside)) lyrics.close();
+  document.querySelector('.rules-btn').addEventListener('click', () => show(document.querySelector('.rules-window')));
+  function show(box) { const text = box.querySelector('[tabindex]'); box.showModal(); text.scrollTop = 0; text.focus({ preventScroll: true }); }
+  for (const box of document.querySelectorAll('.window')) box.addEventListener('click', e => {
+    const r = box.getBoundingClientRect(), outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (e.target.closest('.close-modal') || (e.target === box && outside)) box.close();
   });
 
   // 鍵盤：空白鍵播放／暫停，左右鍵倒退與快轉 5 秒。用 Tab 移到按鈕上時，空白鍵仍然是按下那顆按鈕。

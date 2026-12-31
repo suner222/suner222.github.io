@@ -59,18 +59,25 @@
 :is(.get, .fold, .player) svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :is(.get, .player) .solid { fill: currentColor; }
 
-/* 歌詞 */
+/* 歌詞與使用規範 */
 .words { flex: none; min-height: 40px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .words .short { display: none; }
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .acts .words { min-height: 46px; padding: 0 22px; }
-.lyrics-window { width: min(620px, 100vw - 32px); max-height: min(86vh, 900px); max-height: min(86dvh, 900px); margin: auto; padding: 34px; border-radius: 24px; overflow: hidden; color: var(--text-main); }
-.lyrics-window[open] { display: flex; flex-direction: column; }
-.lyrics-window::backdrop { background: color-mix(in srgb, var(--accent-dark) 16%, rgba(255, 255, 255, .1)); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-.lyrics-window h2 { margin: 0 0 20px; padding: 0 50px 0 14px; border-left: 5px solid var(--accent-dark); color: var(--jelly-ink); font-size: 24px; line-height: 1.35; }
-.lyrics-window .close-modal { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font: inherit; font-size: 18px; color: var(--jelly-ink); cursor: pointer; }
-.lyrics-window .lyrics-container { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 26px 18px; border-radius: 16px; text-align: center; white-space: pre-line; line-height: 2; font-size: 16px; font-weight: 500; }
-html:has(.lyrics-window[open]) { overflow: hidden; }
+.window { width: min(620px, 100vw - 32px); max-height: min(86vh, 900px); max-height: min(86dvh, 900px); margin: auto; padding: 34px; border-radius: 24px; overflow: hidden; color: var(--text-main); }
+.window[open] { display: flex; flex-direction: column; }
+.window::backdrop { background: color-mix(in srgb, var(--accent-dark) 16%, rgba(255, 255, 255, .1)); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.window h2 { margin: 0 0 20px; padding: 0 50px 0 14px; border-left: 5px solid var(--accent-dark); color: var(--jelly-ink); font-size: 24px; line-height: 1.35; }
+.window .close-modal { position: absolute; top: 24px; right: 24px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font: inherit; font-size: 18px; color: var(--jelly-ink); cursor: pointer; }
+.window .lyrics-container { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 26px 18px; border-radius: 16px; text-align: center; white-space: pre-line; line-height: 2; font-size: 16px; font-weight: 500; }
+.rules-btn { margin: 8px 0 0; min-height: 48px; padding: 0 30px; font: inherit; font-weight: 800; cursor: pointer; }
+.rules-text { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 26px; border-radius: 16px; font-size: 16px; line-height: 1.8; }
+.rules-text p { margin: 0; }
+.rules-text h3 { margin: 22px 0 6px; color: var(--jelly-ink); font-size: 18px; line-height: 1.5; }
+.rules-text ul { margin: 0; padding-left: 1.3em; }
+.rules-text li { margin: 4px 0; }
+.rules-text li::marker { color: var(--accent-dark); }
+html:has(.window[open]) { overflow: hidden; }
 
 /* 用滑鼠點過按鈕後再按鍵盤，不顯示藍色焦點框；用 Tab 移動時照常顯示 */
 .by-mouse :is(button, a):focus-visible { outline: none; }
@@ -143,10 +150,11 @@ body.playing-bar .site-foot { padding-bottom: 118px; }
   .words { padding: 0 11px; font-size: 13px; }
   .acts { gap: 8px; }
   .acts .words { min-height: 44px; padding: 0 16px; font-size: 14px; }
-  .lyrics-window { padding: 22px 16px 16px; }
-  .lyrics-window h2 { margin-bottom: 18px; font-size: 21px; }
-  .lyrics-window .close-modal { top: 14px; right: 14px; }
-  .lyrics-window .lyrics-container { padding: 20px 8px; }
+  .window { padding: 22px 16px 16px; }
+  .window h2 { margin-bottom: 18px; font-size: 21px; }
+  .window .close-modal { top: 14px; right: 14px; }
+  .window .lyrics-container { padding: 20px 8px; }
+  .rules-text { padding: 18px 16px; font-size: 15px; }
   .track .no { height: 30px; }
   .track .name { font-size: 16px; }
   .player { flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 12px 14px 10px; width: calc(100vw - 20px); bottom: 10px; }

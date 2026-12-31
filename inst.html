@@ -10,10 +10,10 @@
 
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=06a01d7f">
-  <link rel="stylesheet" href="css/inst.css?v=df749caf">
-  <script src="js/lang.js?v=8aff6cad"></script>
+  <link rel="stylesheet" href="css/inst.css?v=6d6303f3">
+  <script src="js/lang.js?v=4122bd96"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
-  <script src="js/inst.js?v=9c4d57d8" defer></script>
+  <script src="js/inst.js?v=b0eb82f2" defer></script>
 
   <style>
     /* ================= 全域設定與重置 ================= */
@@ -380,6 +380,7 @@
     <div class="page-hero">
       <h1>伴奏專區</h1>
       <p>SUNER 官方原創曲的伴奏，可以線上試聽與下載。</p>
+      <button type="button" class="rules-btn" aria-haspopup="dialog">伴奏使用規範</button>
     </div>
 
     <!-- 新增專輯：複製整個 section，改封面、曲名、音檔與秒數（data-length），album-1 與 album-1-list 也要改成新的編號。
@@ -832,8 +833,34 @@
     </section>
   </main>
 
+  <!-- 伴奏使用規範 -->
+  <dialog class="modal-card window rules-window" aria-labelledby="rules-name">
+    <h2 id="rules-name">伴奏使用規範</h2>
+    <button type="button" class="close-modal" aria-label="關閉使用規範">✕</button>
+    <div class="rules-text jelly-inset" tabindex="0">
+      <p>SUNER（森爾）提供官方原創歌曲伴奏，供創作者進行翻唱及音樂二次創作。下載及使用前，請遵守以下規範。</p>
+      <h3>允許事項</h3>
+      <ul>
+        <li>個人非商業性質的翻唱。</li>
+        <li>使用歌聲合成軟體進行翻唱及調聲。</li>
+        <li>因翻唱需求調整伴奏的音高、速度及混音。</li>
+        <li>於社群平台及影音平台公開翻唱作品，並標註原曲及伴奏來源。</li>
+      </ul>
+      <h3>禁止事項</h3>
+      <ul>
+        <li>將伴奏用於生成式 AI 音樂創作、模型訓練或資料集建置。</li>
+        <li>將伴奏上傳至 AI 音樂生成平台，進行歌曲生成、改編或延伸。</li>
+        <li>未經授權重新上傳、散布或販售原始伴奏檔案。</li>
+        <li>將原曲或伴奏冒稱為自己的原創作品。</li>
+        <li>未經授權進行商業使用。</li>
+      </ul>
+      <h3>版權聲明</h3>
+      <p>伴奏之下載不代表著作權或相關權利的轉讓。如有商業使用或其他超出本規範的需求，請事先聯繫 SUNER 取得授權。</p>
+    </div>
+  </dialog>
+
   <!-- 歌詞視窗：歌詞寫在各曲「歌詞」按鈕後面的 template，一行一句，段落之間空一行；沒有歌詞的曲目不放按鈕 -->
-  <dialog class="modal-card lyrics-window" aria-labelledby="lyrics-name">
+  <dialog class="modal-card window lyrics-window" aria-labelledby="lyrics-name">
     <h2 id="lyrics-name"></h2>
     <button type="button" class="close-modal" aria-label="關閉歌詞">✕</button>
     <div class="lyrics-container" tabindex="0"></div>
