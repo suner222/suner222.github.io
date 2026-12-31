@@ -15,6 +15,8 @@
   lang = new URLSearchParams(location.search).get('lang') || lang;
   if (!LANGS.some(l => l[0] === lang)) lang = 'zh';
 
+  // KiyoVocal 說明書在 Windows 上把 macOS 的按鍵換成對應的按鍵（kiyovocal/js/system.js）。
+  const adapt = window.SUNER_ADAPT ?? (text => text);
   const lookup = key => {
     const d = data[lang];
     if (!d) return null;
@@ -34,7 +36,7 @@
     // 直接含有文字的最外層元素為一個翻譯單位。
     if ([...el.childNodes].some(n => n.nodeType === 3 && n.data.trim())) {
       if (!html.has(el)) html.set(el, el.innerHTML);
-      const source = html.get(el), value = lookup(tidy(source)) ?? source;
+      const source = html.get(el), value = adapt(lookup(tidy(source)) ?? source);
       if (el.innerHTML !== value) el.innerHTML = value;
     } else for (const child of el.children) translate(child);
   }

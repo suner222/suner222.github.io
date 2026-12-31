@@ -20,11 +20,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../css/jelly.css?v=68347352">
-<link rel="stylesheet" href="css/kiyovocal.css?v=37bcf2c8">
-<script src="../js/lang.js?v=f9401698" data-dict="js/lang/"></script>
+<link rel="stylesheet" href="css/kiyovocal.css?v=90d348ec">
+<script src="js/system.js?v=9387263b"></script>
+<script src="../js/lang.js?v=4aa75454" data-dict="js/lang/"></script>
 <script src="../js/jelly.js?v=5cd7b6fd" defer></script>
 <script src="../js/stars.js?v=4c815db8" defer></script>
 <script src="js/kiyovocal.js?v=32b1a131" defer></script>
+<script src="js/download.js?v=4f6843f8" defer></script>
 </head>
 <body>
 <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div>
@@ -57,9 +59,31 @@
       <div class="intro">
         <p class="lead">KiyoVocal 是歌聲合成 DAW。畫好旋律、填上歌詞、選一位歌手，就能聽到整首歌的演唱，並在同一個視窗裡完成調聲、伴奏與混音。</p>
         <div>
-          <div class="cta"><a class="jelly candy" href="KVmanual.html"><span>閱讀使用說明書</span></a></div>
-          <p class="stage"><strong>0.5.2 Alpha</strong>，封閉測試準備中，尚未公開下載。</p>
+          <div class="cta"><a class="jelly candy" id="get" data-open="2027-01-01" data-release="kiyovocal-0.5.2-beta" role="link" aria-disabled="true"><span>2027 年 1 月 1 日開放下載</span></a><a class="jelly" href="KVmanual.html"><span>閱讀使用說明書</span></a></div>
+          <p class="stage"><strong>0.5.2 Alpha</strong></p>
+          <details class="pick">
+            <summary class="jelly"><span>選擇安裝檔</span></summary>
+            <ul>
+              <li><a data-file="mac">macOS 安裝檔</a></li>
+              <li><a data-file="x64">Windows x64 安裝檔</a></li>
+              <li><a data-file="arm">Windows ARM64 安裝檔</a></li>
+            </ul>
+          </details>
         </div>
+      </div>
+
+      <div class="doc testers">
+        <section>
+          <h2>安裝前先看</h2>
+          <p class="note not-windows">Alpha 版安裝檔尚未經過 Apple 公證。如果 macOS 不讓你打開，請確認檔案來自 SUNER，再到「系統設定 → 隱私權與安全性」選擇「仍要打開」。</p>
+          <p class="note not-mac">Windows 安裝檔尚未簽章。如果出現「Windows 已保護您的電腦」，請確認檔案來自 SUNER，再選「其他資訊 → 仍要執行」。</p>
+          <p>詳細步驟見<a href="KVmanual.html#install">使用說明書的安裝章節</a>。</p>
+          <p>KiyoVocal 不附歌手。請先準備一個 DiffSinger、UTAU 或 DeepVocal 聲庫的 ZIP 檔。</p>
+        </section>
+        <section>
+          <h2>回報問題</h2>
+          <p>遇到問題請寄信到 <a href="mailto:sunerofficial.222@gmail.com">sunerofficial.222@gmail.com</a>，附上你的電腦系統、操作步驟和畫面截圖。</p>
+        </section>
       </div>
 
       <figure class="shot">
@@ -302,13 +326,13 @@
       </header>
       <h3 class="sub">硬體需求</h3>
       <div class="scroll" tabindex="0" role="region" aria-label="硬體需求"><table class="hw"><thead><tr><th scope="col">項目</th><th scope="col">最低</th><th scope="col">建議</th></tr></thead><tbody><tr><th scope="row">作業系統</th><td>macOS 26 或 Windows 10（1809 版）</td><td>最新版 macOS 或 Windows 11</td></tr><tr><th scope="row">Mac 處理器</th><td>任何 Apple 晶片</td><td>Apple 晶片，8 核心以上</td></tr><tr><th scope="row">Windows 處理器</th><td>64 位元 4 核心（x64 或 ARM64）</td><td>64 位元 8 核心以上（x64 或 ARM64）</td></tr><tr><th scope="row">記憶體</th><td>8 GB</td><td>16 GB 以上</td></tr><tr><th scope="row">顯示卡</th><td>內建顯示即可</td><td>內建顯示即可，歌聲由處理器合成</td></tr><tr><th scope="row">儲存空間</th><td>2 GB 可用空間，聲庫另計</td><td>SSD，10 GB 以上可用空間</td></tr><tr><th scope="row">螢幕</th><td>1280 × 720</td><td>1920 × 1080 以上</td></tr><tr><th scope="row">KV AI</th><td>需通過首次啟動的效能檢測（中階以上）</td><td>16 GB 記憶體，效能檢測達中階以上</td></tr></tbody></table></div>
-      <p class="aside">8 GB 記憶體的 Mac 已實際測試。Windows 版還沒有在實機測試，數值依程式需求預估，提供下載前會再確認。DiffSinger 聲庫最需要處理器效能。</p>
+      <p class="aside">8 GB 記憶體的 Mac 已實際測試。Windows x64 版已在實機安裝並使用過，ARM64 版尚未在實機測試；Windows 的數值依程式需求預估。DiffSinger 聲庫最需要處理器效能。</p>
       <h3 class="sub">系統與格式</h3>
       <div class="scroll" tabindex="0" role="region" aria-label="系統需求與支援格式">
         <table>
           <tbody>
             <tr><th scope="row">macOS</th><td>Apple 晶片的 Mac，macOS 26 以上</td></tr>
-            <tr><th scope="row">Windows</th><td>64 位元 Windows 10（1809 以上）或 Windows 11，x64 與 ARM64。安裝程式尚未完成測試，暫不提供</td></tr>
+            <tr><th scope="row">Windows</th><td>64 位元 Windows 10（1809 以上）或 Windows 11，x64 與 ARM64（ARM64 版尚未在實機測試）</td></tr>
             <tr><th scope="row">介面語言</th><td>繁體中文、简体中文、English、日本語、한국어</td></tr>
             <tr><th scope="row">歌唱語言</th><td>中文、英文、日文、韓文，依聲庫支援；可逐音符指定</td></tr>
             <tr><th scope="row">工程檔</th><td>KVP</td></tr>

@@ -231,6 +231,20 @@ html.lang-wait body { visibility: hidden; }
 .stage { margin: 0; font-size: .92rem; color: var(--muted); text-align: right; }
 .stage strong { color: var(--ink); font-weight: 500; }
 .cta + .stage { margin-top: 14px; }
+/* 安裝檔下拉選單 */
+.intro { position: relative; z-index: 2; }
+.pick { position: relative; width: fit-content; margin: 12px 0 0 auto; }
+.pick summary { min-height: 38px; padding: 0 16px; font-size: .9rem; list-style: none; cursor: pointer; gap: 9px; }
+.pick summary::-webkit-details-marker { display: none; }
+.pick summary > span { display: flex; align-items: center; gap: 9px; }
+.pick summary > span::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; rotate: 45deg; translate: 0 -2px; }
+.pick[open] summary > span::after { rotate: 225deg; translate: 0 2px; }
+.pick ul { position: absolute; z-index: 5; top: calc(100% + 8px); right: 0; min-width: 100%; margin: 0; padding: 6px; list-style: none; border-radius: 18px; border: 1px solid var(--jelly-border); background: color-mix(in srgb, var(--panel) 94%, transparent); box-shadow: var(--drop); }
+.pick a { display: flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 12px; white-space: nowrap; font-size: .92rem; color: var(--ink); text-decoration: none; }
+.pick a[href]:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.pick a:not([href]) { opacity: .5; cursor: default; }
+/* 尚未開放時按鈕只顯示日期 */
+#get[aria-disabled="true"] { cursor: default; opacity: .72; }
 
 .shot { margin: 0; }
 .shot img { width: 100%; border-radius: 16px; box-shadow: var(--drop); }
@@ -340,6 +354,15 @@ footer p + p { margin-top: 8px; }
 .doc .scroll { margin-top: 14px; }
 .doc td:last-child, .doc th:last-child { padding-right: 0; }
 .doc tbody th { color: var(--ink); }
+/* 封測頁的說明 */
+.testers { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px 52px; margin-bottom: clamp(40px, 6vw, 68px); padding-block: clamp(24px, 3vw, 36px); }
+.testers section { padding-top: 0; }
+.testers section > h2 { font-size: 1.4rem; }
+@media (max-width: 800px) { .testers { grid-template-columns: 1fr; } }
+[data-system="windows"] .not-windows, [data-system="mac"] .not-mac { display: none; }
+/* 認得出電腦系統時按鍵已換好，手機才需要對照說明 */
+.on-computer, :is([data-system="mac"], [data-system="windows"]) .on-phone { display: none; }
+:is([data-system="mac"], [data-system="windows"]) .on-computer { display: block; }
 kbd {
   display: inline-block; min-width: 1.9em; padding: 0 .5em; text-align: center; white-space: nowrap;
   font: 500 .86em/1.75 "SF Pro Text", "Segoe UI", var(--body); color: var(--ink);
@@ -388,6 +411,8 @@ kbd {
   .intro { grid-template-columns: 1fr; }
   .cta { justify-content: flex-start; }
   .stage { text-align: left; }
+  .pick { margin-left: 0; }
+  .pick ul { right: auto; left: 0; }
   .fx { grid-template-columns: 1fr; }
   .order { grid-template-columns: 1fr; }
   footer .wrap { grid-template-columns: 1fr; }

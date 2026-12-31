@@ -20,12 +20,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="../css/jelly.css?v=68347352">
-<link rel="stylesheet" href="css/kiyovocal.css?v=37bcf2c8">
+<link rel="stylesheet" href="css/kiyovocal.css?v=90d348ec">
 <link rel="stylesheet" href="../css/xiaoou.css?v=97efc2cb">
-<script src="../js/lang.js?v=f9401698" data-dict="js/lang/"></script>
+<script src="js/system.js?v=9387263b"></script>
+<script src="../js/lang.js?v=4aa75454" data-dict="js/lang/"></script>
 <script src="../js/jelly.js?v=5cd7b6fd" defer></script>
 <script src="../js/stars.js?v=4c815db8" defer></script>
 <script src="js/kiyovocal.js?v=32b1a131" defer></script>
+<script src="../js/kiyovocal-link.js?v=4302eaf7" defer></script>
 <script src="../js/xiaoou.js?v=615bbf49" defer></script>
 </head>
 <body>
@@ -49,12 +51,12 @@
   <main class="doc">
     <header>
       <h1>KiyoVocal 使用說明書</h1>
-      <p>適用版本 0.5.2 Alpha。畫面與按鍵以 macOS 為準，Windows 不同的地方另外說明。Alpha 版的功能與畫面可能再調整。</p>
+      <p>適用版本 0.5.2 Alpha。畫面以 macOS 為準，按鍵依你的電腦系統顯示。Alpha 版的功能與畫面可能再調整。</p>
     </header>
-<section id="install"><h2>安裝</h2><p>支援 Apple 晶片的 Mac，以及 64 位元的 Windows 10（1809 以上）和 Windows 11。Windows 安裝程式尚未完成測試，暫不提供。</p>
+<section id="install"><h2>安裝</h2><p>支援 Apple 晶片的 Mac，以及 64 位元的 Windows 10（1809 以上）和 Windows 11。2027 年 4 月 9 日開放下載，<a href="suner-kiyovocal.html">KiyoVocal 首頁</a>會依你的電腦選出適合的安裝檔。</p>
 <h3>硬體需求</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="硬體需求"><table class="hw"><thead><tr><th scope="col">項目</th><th scope="col">最低</th><th scope="col">建議</th></tr></thead><tbody><tr><th scope="row">作業系統</th><td>macOS 26 或 Windows 10（1809 版）</td><td>最新版 macOS 或 Windows 11</td></tr><tr><th scope="row">Mac 處理器</th><td>任何 Apple 晶片</td><td>Apple 晶片，8 核心以上</td></tr><tr><th scope="row">Windows 處理器</th><td>64 位元 4 核心（x64 或 ARM64）</td><td>64 位元 8 核心以上（x64 或 ARM64）</td></tr><tr><th scope="row">記憶體</th><td>8 GB</td><td>16 GB 以上</td></tr><tr><th scope="row">顯示卡</th><td>內建顯示即可</td><td>內建顯示即可，歌聲由處理器合成</td></tr><tr><th scope="row">儲存空間</th><td>2 GB 可用空間，聲庫另計</td><td>SSD，10 GB 以上可用空間</td></tr><tr><th scope="row">螢幕</th><td>1280 × 720</td><td>1920 × 1080 以上</td></tr><tr><th scope="row">KV AI</th><td>需通過首次啟動的效能檢測（中階以上）</td><td>16 GB 記憶體，效能檢測達中階以上</td></tr></tbody></table></div>
-<p>8 GB 記憶體的 Mac 已實際測試。Windows 版還沒有在實機測試，數值依程式需求預估，提供下載前會再確認。DiffSinger 聲庫最需要處理器效能。</p>
+<p>8 GB 記憶體的 Mac 已實際測試。Windows x64 版已在實機安裝並使用過，ARM64 版尚未在實機測試；Windows 的數值依程式需求預估。DiffSinger 聲庫最需要處理器效能。</p>
 <h3>在 macOS 安裝</h3>
 <ol>
 <li>打開 KiyoVocal 的 <code>.pkg</code> 安裝檔。</li>
@@ -64,7 +66,6 @@
 </ol>
 <p class="note">Alpha 版安裝檔尚未經過 Apple 公證。如果 macOS 不讓你打開，請確認檔案來自 SUNER，再到「系統設定 → 隱私權與安全性」選擇「仍要打開」。</p>
 <h3>在 Windows 安裝</h3>
-<p>以下步驟適用於之後提供的 Windows 版。</p>
 <ol>
 <li>依電腦的處理器選擇 x64 或 ARM64 版，打開 <code>.exe</code> 安裝檔。</li>
 <li>選擇要安裝的項目：桌面版、VST3 外掛，或兩者都裝。</li>
@@ -198,7 +199,7 @@
 <p>在 DAW 的音軌上播放 MIDI，停止後音符會加入 MINI。再次播放時，位置相同的音符會保留歌詞與音高。</p></section>
 <section id="settings"><h2>設定</h2><p>按 <kbd>⌘</kbd> <kbd>,</kbd> 開啟設定。</p>
 <div class="scroll" tabindex="0" role="region" aria-label="設定項目"><table><thead><tr><th scope="col">項目</th><th scope="col">說明</th></tr></thead><tbody><tr><th scope="row">介面語言</th><td>繁體中文、简体中文、English、日本語、한국어，或跟隨系統。重新開啟編輯器後套用。</td></tr><tr><th scope="row">顯示主題</th><td>石墨黑（暗色）、香草白（淺色）</td></tr><tr><th scope="row">輸出裝置、取樣率</th><td>桌面版的音訊輸出</td></tr><tr><th scope="row">播放時自動翻頁</th><td>畫面跟著播放指針前進</td></tr><tr><th scope="row">音符播放動畫</th><td>播放到的音符會變紅並彈跳</td></tr><tr><th scope="row">KV AI</th><td>開啟或關閉自動演唱安排</td></tr><tr><th scope="row">SUNER Jelly</th><td>果凍材質與動畫。電腦較慢時可以關閉</td></tr><tr><th scope="row">重新檢測電腦效能</th><td>更換硬體或系統後使用</td></tr></tbody></table></div></section>
-<section id="keys"><h2>快速鍵</h2><p>下表是 macOS 的按鍵。Windows 請把 <kbd>⌘</kbd> 換成 <span class="keep"><kbd>Ctrl</kbd>，</span><kbd>⌥</kbd> 換成 <span class="keep"><kbd>Alt</kbd>，</span><kbd>⇧</kbd> 換成 <span class="keep"><kbd>Shift</kbd>，</span><kbd>⌫</kbd> 換成 <span class="keep"><kbd>Backspace</kbd>。</span>說明書其他地方的按鍵也一樣。</p>
+<section id="keys"><h2>快速鍵</h2><p class="on-computer">依你的電腦系統顯示對應的按鍵。</p><p class="on-phone">下表是 macOS 的按鍵。Windows 請把 <kbd>⌘</kbd> 換成 <span class="keep"><kbd>Ctrl</kbd>，</span><kbd>⌥</kbd> 換成 <span class="keep"><kbd>Alt</kbd>，</span><kbd>⇧</kbd> 換成 <span class="keep"><kbd>Shift</kbd>，</span><kbd>⌫</kbd> 換成 <span class="keep"><kbd>Backspace</kbd>。</span>說明書其他地方的按鍵也一樣。</p>
 <h3>工程與播放</h3>
 <div class="scroll" tabindex="0" role="region" aria-label="工程與播放快速鍵"><table><thead><tr><th scope="col">按鍵</th><th scope="col">功能</th></tr></thead><tbody><tr><th scope="row"><kbd>空白鍵</kbd></th><td>播放、停止</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>N</kbd></th><td>新建專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>O</kbd></th><td>開啟專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>S</kbd></th><td>儲存專案</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>S</kbd></th><td>另存新檔</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>Z</kbd></th><td>復原</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Z</kbd> 或 <kbd>⌘</kbd> <kbd>Y</kbd></th><td>重做</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>K</kbd></th><td>虛擬鍵盤</td></tr><tr><th scope="row"><kbd>⌘</kbd> <kbd>,</kbd></th><td>設定</td></tr></tbody></table></div>
 <h3>音符</h3>
