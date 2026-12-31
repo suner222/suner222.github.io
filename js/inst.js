@@ -5,9 +5,11 @@
   const $ = s => bar.querySelector(s), seek = $('input'), track = $('.bar'), time = $('.time'), fail = $('.fail'), loop = $('.loop'), audio = new Audio();
   audio.preload = 'none';
   let at = -1, dragging = false, tabbed = false;
-  // 曲名旁的播放動畫只有一個，跟著目前的曲目移動。
+  // 曲目表裡的播放動畫只有一個，跟著目前的曲目移動；專輯收起時的「目前播放」另有一份。
   const eq = document.createElement('span');
   eq.className = 'eq'; eq.setAttribute('aria-hidden', 'true'); eq.innerHTML = '<i></i><i></i><i></i><i></i>';
+  const albums = [...document.querySelectorAll('.album')];
+  for (const a of albums) a.querySelector('.playing').append(eq.cloneNode(true));
 
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   // 音檔載入前先用網頁上寫的長度。
@@ -23,6 +25,11 @@
     const on = !audio.paused && fail.hidden;
     bar.classList.toggle('on', on);
     tracks.forEach((t, i) => { t.classList.toggle('now-on', i === at); t.setAttribute('aria-pressed', on && i === at); });
+    for (const a of albums) {
+      const mine = at >= 0 && a.contains(tracks[at]);
+      a.classList.toggle('has-now', mine); a.classList.toggle('sounding', mine && on);
+      if (mine) a.querySelector('.song').textContent = tracks[at].dataset.title;
+    }
   }
   const start = () => audio.play().catch(e => { if (e.name !== 'AbortError') { fail.hidden = false; state(); } });
   function choose(i) {
@@ -31,7 +38,7 @@
     t.querySelector('.name').append(eq);
     fail.hidden = true; bar.hidden = false; document.body.classList.add('playing-bar');
     audio.src = t.dataset.src; $('.title').textContent = t.dataset.title;
-    draw(0); start();
+    draw(0); start(); state();
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: t.dataset.title, artist: 'SUNER 森爾', album: t.closest('.album').querySelector('h2').textContent, artwork: [{ src: t.closest('.album').querySelector('.cover img').src, sizes: '1000x1000', type: 'image/jpeg' }] });
   }
   function toggle() {
@@ -66,11 +73,12 @@
   seek.addEventListener('input', () => jump(+seek.value));
 
   // 鍵盤：空白鍵播放／暫停，左右鍵倒退與快轉 5 秒。用 Tab 移到按鈕上時，空白鍵仍然是按下那顆按鈕。
-  addEventListener('pointerdown', () => { tabbed = false; }, true);
+  const byTab = on => { tabbed = on; document.documentElement.classList.toggle('by-mouse', !on); };
+  addEventListener('pointerdown', () => byTab(false), true);
   const typing = e => e.target.closest?.('input:not([type="range"]), textarea, select, [contenteditable]');
   const onButton = () => tabbed && document.activeElement?.matches('button, a');
   addEventListener('keydown', e => {
-    if (e.key === 'Tab') tabbed = true;
+    if (e.key === 'Tab') byTab(true);
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || typing(e)) return;
     if (e.key === ' ' && !onButton()) {
       e.preventDefault(); e.stopPropagation();

@@ -3,7 +3,12 @@
 .cover { aspect-ratio: 1; border-radius: 22px; overflow: hidden; border: 1px solid var(--jelly-border); box-shadow: var(--jelly-shadow); }
 .cover :is(svg, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
 .album h2 { margin: 0; font-size: 34px; font-weight: 900; line-height: 1.3; color: var(--jelly-ink); }
-.sum { margin: 6px 0 20px; color: var(--text-muted); font-weight: 600; }
+.singer { margin: 2px 0 0; font-size: 17px; font-weight: 700; color: var(--jelly-ink); }
+.playing { display: none; align-items: center; min-width: 0; font-weight: 700; color: var(--jelly-ink); }
+.playing .label { flex: none; margin-right: 8px; font-size: 14px; font-weight: 600; color: var(--text-muted); }
+.playing .song { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.playing .eq { flex: none; }
+.sum { margin: 4px 0 18px; color: var(--text-muted); font-weight: 600; }
 .play-all { min-height: 46px; padding: 0 30px; font: inherit; font-weight: 800; cursor: pointer; }
 /* 收合：按右上的箭頭，只留封面、專輯名稱與播放全部 */
 .fold { align-self: start; }
@@ -15,7 +20,12 @@
 .album.folded .fold { align-self: center; }
 .album.folded .list { grid-template-rows: 0fr; visibility: hidden; }
 .album.folded h2 { font-size: 26px; }
-.album.folded .sum { margin: 2px 0 10px; }
+.album.folded .singer { margin: 0; font-size: 15px; line-height: 1.5; }
+.album.folded .info { min-width: 0; }
+.album.folded :is(.sum, .playing) { margin: 0 0 10px; line-height: 1.6; }
+/* 收起時，正在播放的專輯把「共幾首」換成目前的曲目 */
+.album.folded.has-now .sum { display: none; }
+.album.folded.has-now .playing { display: flex; }
 @media (prefers-reduced-motion: reduce) { .list, .fold svg { transition: none; } }
 .tracks { list-style: none; margin: 0; padding: 26px 0 0; }
 .tracks li { display: flex; align-items: center; gap: 10px; border-top: 1px solid color-mix(in srgb, var(--jelly-deep) 16%, transparent); padding: 5px 0; }
@@ -41,6 +51,9 @@
 :is(.get, .fold, .player button) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; }
 :is(.get, .fold, .player) svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :is(.get, .player) .solid { fill: currentColor; }
+
+/* 用滑鼠點過按鈕後再按鍵盤，不顯示藍色焦點框；用 Tab 移動時照常顯示 */
+.by-mouse :is(button, a):focus-visible { outline: none; }
 
 /* 播放列 */
 .player {
@@ -77,12 +90,12 @@
 /* 曲名右邊的播放動畫：播放時跳動，暫停時停住 */
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 15px; margin-left: 10px; vertical-align: -1px; }
 .eq i { width: 3.5px; height: 100%; border-radius: 2px; background: linear-gradient(180deg, #9fde58, #65ba43); transform-origin: 50% 100%; scale: 1 .25; transition: scale .25s; }
-.track[aria-pressed="true"] .eq i { animation: eq var(--t, .9s) ease-in-out var(--d, 0s) infinite alternate; }
+.sounding .eq i { animation: eq var(--t, .9s) ease-in-out var(--d, 0s) infinite alternate; }
 .eq i:nth-child(2) { --t: .62s; --d: -.3s; }
 .eq i:nth-child(3) { --t: .78s; --d: -.55s; }
 .eq i:nth-child(4) { --t: .54s; --d: -.15s; }
 @keyframes eq { 0% { scale: 1 .25; } 40% { scale: 1 .8; } 70% { scale: 1 .45; } 100% { scale: 1 1; } }
-@media (prefers-reduced-motion: reduce) { .track[aria-pressed="true"] .eq i { animation: none; scale: 1 .7; } .bar.wobble .fill { animation: none; } .fill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sounding .eq i { animation: none; scale: 1 .7; } .bar.wobble .fill { animation: none; } .fill { transition: none; } }
 body.playing-bar { padding-bottom: 110px; }
 body.playing-bar #backToTopBtn { bottom: 118px; }
 
@@ -90,6 +103,10 @@ body.playing-bar #backToTopBtn { bottom: 118px; }
   .album { grid-template-columns: 112px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; }
   .album.folded { grid-template-columns: 92px minmax(0, 1fr) auto; }
   .album.folded h2 { font-size: 22px; }
+  .playing .label { position: absolute; clip-path: inset(50%); }  /* 空間小，只留曲名與動畫 */
+  .singer, .album.folded .singer { font-size: 14px; }
+  .playing { font-size: 14px; }
+  .playing .eq { margin-left: 6px; }
   .tracks { padding-top: 20px; }
   .rights { margin-top: 20px; }
   .album.glass-panel { padding: 20px 16px; }
@@ -109,6 +126,8 @@ body.playing-bar #backToTopBtn { bottom: 118px; }
   .album { grid-template-columns: 92px minmax(0, 1fr) auto; column-gap: 12px; }
   .album h2 { font-size: 22px; }
   .play-all { padding: 0 16px; }
+  .album.folded { grid-template-columns: 76px minmax(0, 1fr) auto; }
+  .playing { font-size: 13px; }
   .track .name { font-size: 15px; }
   .eq { margin-left: 6px; }
 }

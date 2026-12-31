@@ -5,6 +5,7 @@ SUNER_LANG.en = { pattern: [
   [/^(\d+)歲$/, "$1 years old"],
   [/^(A|B|O|AB)型$/, "$1"]
 ], text: {
+  "目前播放": "Now playing",
   "曲目列表": "Track list",
   "《十歲夏末》封面": "十歲夏末 album cover",
   "軟體": "Software",
