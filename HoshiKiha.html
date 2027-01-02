@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="css/lang.css?v=3a0d42bd">
   <link rel="stylesheet" href="css/singer-foot.css?v=8e354d5a">
   <link rel="stylesheet" href="css/singer-nav.css?v=a6d91ff7">
-  <script src="js/lang.js?v=53735924"></script>
+  <script src="js/lang.js?v=90d0dfcd"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
 
   <style>
@@ -438,37 +438,6 @@ padding: 20px 25px; border-left: 4px solid var(--accent-dark); border-radius: 0 
     .spotify-embed:hover { transform: translateY(-5px);}
     .spotify-embed iframe { display: block; border: none; width: 100%; flex-grow: 1;}
 
-    /* 歌詞按鈕 */
-    .lyrics-btn {
-      align-self: center;
-      margin-top: 10px; /* 將按鈕靠上 */
-      padding: 10px 28px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* 歌詞 Modal 特別樣式 */
-    .lyrics-container {
-      text-align: center;
-      line-height: 2;
-      font-size: 16px;
-      color: var(--text-main);
-      padding: 30px 20px;
-      border-radius: 16px;
-      white-space: pre-line; /* 保持歌詞換行 */
-      font-weight: 500;
-    }
-    .lyrics-title {
-      font-size: 20px;
-      font-weight: bold;
-      color: var(--accent-dark);
-      margin-bottom: 15px;
-      border-bottom: 2px dashed rgba(2, 132, 199, 0.3);
-      padding-bottom: 10px;
-      display: inline-block;
-    }
-
     /* 飛鳥裝飾圖樣式 */
     .bird-img {
       position: absolute;
@@ -816,7 +785,7 @@ display: flex; align-items: center; justify-content: center; cursor: pointer;fon
             </a>
           </div>
 
-          <!-- 右側：Spotify EP 與 歌詞按鈕 -->
+          <!-- 右側：Spotify -->
           <div class="theme-col">
             <div class="platform-label" style="align-self: flex-start;">
               <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.781s.18-1.2.78-1.381c4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.56.3z"/></svg>
@@ -833,9 +802,6 @@ display: flex; align-items: center; justify-content: center; cursor: pointer;fon
                 loading="lazy">
               </iframe>
             </div>
-
-            <!-- 歌詞按鈕移至此處 -->
-            <button class="lyrics-btn" onclick="openLoreModal('lyricsModal')">📖 觀看歌詞</button>
           </div>
         </div>
       </div>
@@ -968,58 +934,6 @@ display: flex; align-items: center; justify-content: center; cursor: pointer;fon
             <li><strong>14歲</strong><br>與朋友們組了樂團，重新以祐恩Yuon身份，踏上舞台，繼續寫下的新篇章。</li>
           </ul>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 彈出視窗：歌詞 ================= -->
-  <div class="modal-overlay" id="lyricsModal">
-    <div class="modal-card">
-      <div class="close-modal" onclick="closeLoreModal('lyricsModal')">✕</div>
-      <h2>《飛鳥》 歌詞</h2>
-      <div class="lyrics-container">
-        <div class="lyrics-title">飛鳥</div>
-        <p>午後的陽光 穿透了窗櫺<p>
-        <p>空氣中懸浮著 微小的曾經<p>
-        <p>課桌椅刻下的名 是我們長大的證明<p>
-        <p>收進心底 當作遠行的行李<p>
-        <p>鐘聲催促著步伐 卻催不走回憶<p>
-        <p>誰的吉他還在走廊 練習著勇氣<p>
-
-        <p>雖然不捨這熟悉的舊場景<p>
-        <p>但我們知道候鳥必須遷徙<p>
-
-        <p>展翅吧！擁抱這片穹蒼<p>
-        <p>把青春寫成最驕傲的篇章<p>
-        <p>當星樂之夢在指尖發燙<p>
-        <p>指引我們越過海洋尋找新的方向<p>
-        <p>翱翔吧！逆著風的狂妄<p><p>
-        <p>讓淚水蒸發成名為成長的光
-        <p>掙脫了那些迷惘的牆<p>
-        <p>原來天空一直在我們頭頂等待飛翔<p>
-
-        <p>教室裡的對白換了誰來接棒<p>
-        <p>舞台上的燈光會有新的模樣<p>
-        <p>卸下了這身行囊換上未知的渴望<p>
-        <p>在下個路口我會變得更堅強<p>
-        <p>季節總會更迭羽翼終將豐滿<p>
-        <p>如果聲音改變了形狀與波段<p>
-
-        <p>請記得這首曾一起唱過的歌<p>
-        <p>是我們之間最美的羈絆<p>
-
-        <p>去飛吧！擁抱這片穹蒼<p>
-        <p>把青春寫成最驕傲的篇章<p>
-        <p>當星樂之夢在指尖發燙<p>
-        <p>就算孤單也要大聲地唱<p>
-        <p>去追吧！逆著風的狂妄<p>
-        <p>讓淚水蒸發成名為成長的光<p>
-        <p>飛鳥啊！別回頭看過往<p>
-        <p>因為未來正在前方的雲端<p>
-        <p>閃閃發亮
-
-        <p>再見了我的青春<p>
-        <p>謝謝你給了我展翅的天分<p>
       </div>
     </div>
   </div>

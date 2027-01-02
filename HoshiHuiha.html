@@ -62,7 +62,7 @@
   <link rel="stylesheet" href="css/lang.css?v=3a0d42bd">
   <link rel="stylesheet" href="css/singer-foot.css?v=8e354d5a">
   <link rel="stylesheet" href="css/singer-nav.css?v=a6d91ff7">
-  <script src="js/lang.js?v=53735924"></script>
+  <script src="js/lang.js?v=90d0dfcd"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
 
   <style>
@@ -515,37 +515,6 @@ padding: 15px; border-radius: 14px;
     .spotify-embed:hover { transform: translateY(-5px);}
     .spotify-embed iframe { display: block; border: none; width: 100%; flex-grow: 1;}
 
-    /* 歌詞按鈕 */
-    .lyrics-btn {
-      align-self: center;
-      margin-top: 10px; /* 將按鈕靠上 */
-      padding: 10px 28px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* 歌詞 Modal 特別樣式 */
-    .lyrics-container {
-      text-align: center;
-      line-height: 2;
-      font-size: 16px;
-      color: var(--text-main);
-      padding: 30px 20px;
-      border-radius: 16px;
-      white-space: pre-line; /* 保持歌詞換行 */
-      font-weight: 500;
-    }
-    .lyrics-title {
-      font-size: 20px;
-      font-weight: bold;
-      color: var(--accent-dark);
-      margin-bottom: 15px;
-      border-bottom: 2px dashed rgba(214, 106, 106, 0.3);
-      padding-bottom: 10px;
-      display: inline-block;
-    }
-
     /* ================= 回到頂部按鈕 ================= */
     .back-to-top {
       position: fixed;
@@ -837,7 +806,7 @@ display: flex; align-items: center; justify-content: center; cursor: pointer;fon
             </a>
           </div>
 
-          <!-- 右側：Spotify EP 與 歌詞按鈕 -->
+          <!-- 右側：Spotify -->
           <div class="theme-col">
             <div class="platform-label" style="align-self: flex-start;">
               <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.84.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.781s.18-1.2.78-1.381c4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.56.3z"/></svg>
@@ -854,9 +823,6 @@ display: flex; align-items: center; justify-content: center; cursor: pointer;fon
                 loading="lazy">
               </iframe>
             </div>
-
-            <!-- 歌詞按鈕移至此處 -->
-            <button class="lyrics-btn" onclick="openLoreModal('lyricsModal')">📖 觀看歌詞</button>
           </div>
         </div>
       </div>
@@ -910,57 +876,6 @@ display: flex; align-items: center; justify-content: center; cursor: pointer;fon
 
 
 
-
-  <!-- ================= 彈出視窗：歌詞 ================= -->
-  <div class="modal-overlay" id="lyricsModal">
-    <div class="modal-card">
-      <div class="close-modal" onclick="closeLoreModal('lyricsModal')">✕</div>
-      <h2>《花途》 歌詞</h2>
-      <div class="lyrics-container">
-        <div class="lyrics-title">花途</div>
-        <p>當熟悉的鐘聲，劃破了冬日的微寒</p>
-        <p>翻開下一頁，是尚未命名的期盼</p>
-        <p>溫柔地告別，那些跌跌撞撞的從前</p>
-        <p>所有的迷惘，都化作土壤裡的沉澱</p>
-        <p>不盲從誰的航線，我有我扎根的起點</p>
-        <p>準備好綻放，迎向這嶄新的明天</p>
-        <br>
-        <p>當第一陣春風，輕撫過懵懂的側臉</p>
-        <p>我知道，是時候向未知的遠方許願</p>
-        <br>
-        <p>聽見了嗎？這是花開的宣告</p>
-        <p>熬過寒冬，換來這一刻的驕傲</p>
-        <p>微笑著轉身，走過那些熟悉的街道</p>
-        <p>未知的旅程，我會帶著溫柔的步調</p>
-        <p>不再害怕，狂風陣陣地呼嘯</p>
-        <p>每一次飄落，都是成長蛻變的記號</p>
-        <p>就讓這漫天粉雪，成為青春的座標</p>
-        <p>在自己的時區裡，畫出最美的微笑</p>
-        <br>
-        <p>告別了溫室，踏上未知的風景</p>
-        <p>偶爾有逆風，天空卻無比透明</p>
-        <p>將那些回憶，摺疊成沿途的幸運</p>
-        <p>陪伴著我，度過每一次的瓶頸</p>
-        <p>不再需要，誰來為我點亮繁星</p>
-        <p>內心的微光，早已足夠澄明</p>
-        <br>
-        <p>當突來的狂風，捲起了沉睡的落葉</p>
-        <p>我知道，這一次將毫無保留地跨界</p>
-        <br>
-        <p>綻放吧！染上一抹無畏的紅妝</p>
-        <p>在屬於我的季節，迎著風歌唱</p>
-        <p>揮手告別昨天，眼淚化作閃耀的光芒</p>
-        <p>不再猶豫，向著未來勇敢地闖蕩</p>
-        <p>每一片花瓣，都是歲月凝結的信仰</p>
-        <p>就算曾經受傷，也要長出堅韌的翅膀</p>
-        <p>這就是我，絕不退縮的倔強</p>
-        <p>化作漫天櫻花，為自己驕傲地盛放</p>
-        <br>
-        <p>乘著你振翅高飛的那陣微風</p>
-        <p>就是我們約定好，一起盛開的春天</p>
-      </div>
-    </div>
-  </div>
 
   <!-- Lightbox 燈箱元件 (用於放大顯示圖片) -->
   <div id="lightbox" onclick="this.classList.remove('active')">
