@@ -6,17 +6,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src blob:; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>工程轉換器｜森爾 SUNER</title>
-  <meta name="description" content="免費的歌聲合成工程轉換器，支援 KVP、UST、USTX、SVP、S5P、VSQ、VSQX、VPR、DV、CCS、TSSLN、PPSF、MIDI、MusicXML 與 UFDATA，工程檔只在瀏覽器裡處理。">
+  <meta name="description" content="免費的歌聲合成工程轉換器，支援 KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、UFDATA、MusicXML 與 MIDI，工程檔只在瀏覽器裡處理。">
 
   <link rel="icon" href="img/森爾Logo-192.png" type="image/png">
 
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=06a01d7f">
   <link rel="stylesheet" href="flow/css/flow.css?v=f2cb4ee0">
-  <script src="js/lang.js?v=0df436b9" data-dict="flow/js/lang/"></script>
+  <script src="js/lang.js?v=6d30a98f" data-dict="flow/js/lang/"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
   <script src="flow/js/flow-core.js?v=fcf10f1b" defer></script>
-  <script src="flow/js/flow.js?v=e06b1a82" defer></script>
+  <script src="flow/js/flow.js?v=3d39637d" defer></script>
 </head>
 <body>
   <!-- 背景色塊 -->
@@ -83,7 +83,7 @@
       <label class="drop jelly-inset">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 14.5v3a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg>
         <strong>把工程檔拖到這裡，或點一下選擇</strong>
-        <span class="kinds">KVP、UST、USTX、SVP、S5P、VSQ、VSQX、VPR、DV、CCS、TSSLN、PPSF、MIDI、MusicXML、UFDATA，最大 32 MB</span>
+        <span class="kinds">KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、UFDATA、MusicXML、MIDI，最大 32 MB</span>
         <input type="file" id="flow-file">
       </label>
       <p class="status" role="status" data-own-text></p>
@@ -119,20 +119,20 @@
           <legend><h3>輸出格式</h3></legend>
           <div class="targets">
             <label><input type="radio" name="target" value="kvp"><strong>KVP</strong><span>KiyoVocal</span></label>
-            <label><input type="radio" name="target" value="ust"><strong>UST</strong><span>KiyoVocal</span></label>
-            <label><input type="radio" name="target" value="mid"><strong>MIDI</strong><span>ACE Studio、KiyoVocal</span></label>
-            <label><input type="radio" name="target" value="musicxml"><strong>MusicXML</strong><span>ACE Studio</span></label>
-            <label><input type="radio" name="target" value="ufdata"><strong>UFDATA</strong><span>ACE Studio、KiyoVocal</span></label>
-            <label><input type="radio" name="target" value="svp"><strong>SVP</strong><span>Synthesizer V 2</span></label>
-            <label><input type="radio" name="target" value="s5p"><strong>S5P</strong><span>Synthesizer V（第一代）</span></label>
-            <label><input type="radio" name="target" value="ustx"><strong>USTX</strong><span>OpenUtau、KiyoVocal</span></label>
             <label><input type="radio" name="target" value="vsq"><strong>VSQ</strong><span>VOCALOID2</span></label>
             <label><input type="radio" name="target" value="vsqx"><strong>VSQX</strong><span>VOCALOID4</span></label>
             <label><input type="radio" name="target" value="vpr"><strong>VPR</strong><span>VOCALOID5、VOCALOID6</span></label>
-            <label><input type="radio" name="target" value="dv"><strong>DV</strong><span>DeepVocal、KiyoVocal</span></label>
+            <label><input type="radio" name="target" value="s5p"><strong>S5P</strong><span>Synthesizer V（第一代）</span></label>
+            <label><input type="radio" name="target" value="svp"><strong>SVP</strong><span>Synthesizer V 2</span></label>
             <label><input type="radio" name="target" value="ccs"><strong>CCS</strong><span>CeVIO</span></label>
+            <label><input type="radio" name="target" value="ustx"><strong>USTX</strong><span>OpenUtau、KiyoVocal</span></label>
+            <label><input type="radio" name="target" value="ust"><strong>UST</strong><span>KiyoVocal</span></label>
+            <label><input type="radio" name="target" value="dv"><strong>DV</strong><span>DeepVocal、KiyoVocal</span></label>
             <label><input type="radio" name="target" value="tssln"><strong>TSSLN</strong><span>VoiSona</span></label>
             <label><input type="radio" name="target" value="ppsf"><strong>PPSF</strong><span>Piapro Studio NT</span></label>
+            <label><input type="radio" name="target" value="ufdata"><strong>UFDATA</strong><span>ACE Studio、KiyoVocal</span></label>
+            <label><input type="radio" name="target" value="musicxml"><strong>MusicXML</strong><span>ACE Studio</span></label>
+            <label><input type="radio" name="target" value="mid"><strong>MIDI</strong><span>ACE Studio、KiyoVocal</span></label>
           </div>
         </fieldset>
         <p class="option" data-for="ust" hidden>
@@ -156,17 +156,17 @@
         <thead><tr><th scope="col">軟體</th><th scope="col">格式</th></tr></thead>
         <tbody>
           <tr><th scope="row">KiyoVocal</th><td>.kvp</td></tr>
-          <tr><th scope="row">UTAU</th><td>.ust</td></tr>
-          <tr><th scope="row">OpenUtau</th><td>.ustx</td></tr>
-          <tr><th scope="row">Synthesizer V</th><td>.s5p .svp</td></tr>
           <tr><th scope="row">VOCALOID</th><td>.vsq .vsqx .vpr</td></tr>
-          <tr><th scope="row">DeepVocal</th><td>.dv</td></tr>
+          <tr><th scope="row">Synthesizer V</th><td>.s5p .svp</td></tr>
           <tr><th scope="row">CeVIO</th><td>.ccs</td></tr>
+          <tr><th scope="row">OpenUtau</th><td>.ustx</td></tr>
+          <tr><th scope="row">UTAU</th><td>.ust</td></tr>
+          <tr><th scope="row">DeepVocal</th><td>.dv</td></tr>
           <tr><th scope="row">VoiSona</th><td>.tssln</td></tr>
           <tr><th scope="row">Piapro Studio NT</th><td>.ppsf</td></tr>
           <tr><th scope="row">UtaFormatix</th><td>.ufdata</td></tr>
-          <tr><th scope="row">DAW</th><td>.midi</td></tr>
           <tr><th scope="row">MusicXML</th><td>.musicxml .xml</td></tr>
+          <tr><th scope="row">DAW</th><td>.midi</td></tr>
         </tbody>
       </table>
     </section>

@@ -87,7 +87,7 @@ async function read() {
         busy = '';
         drawTracks();
         if (targets.find(t => t.checked)?.value === info.format || !targets.some(t => t.checked))
-            targets.find(t => !t.disabled && t.value !== info.format).checked = true;
+            (targets.find(t => !t.disabled && t.value === (info.format === 'kvp' ? 'ust' : 'kvp')) ?? targets.find(t => !t.disabled && t.value !== info.format)).checked = true;
         draw();
         $('.project-name').focus({ preventScroll: true });
     }
