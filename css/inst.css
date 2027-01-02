@@ -133,7 +133,7 @@ body.playing-bar .site-foot { padding-bottom: 118px; }
   .album.folded { grid-template-columns: 92px minmax(0, 1fr) auto; }
   .album.folded h2 { font-size: 22px; }
   .playing .label { position: absolute; clip-path: inset(50%); }  /* 空間小，只留曲名與動畫 */
-  .singer, .album.folded .singer { font-size: 14px; }
+  .singer, .album.folded .singer { font-size: 14px; word-break: keep-all; } /* 放不下時從「｜」換行，不拆開日期 */
   .playing { font-size: 14px; }
   .playing .eq { margin-left: 6px; }
   .tracks { padding-top: 20px; }

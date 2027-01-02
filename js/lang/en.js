@@ -6,6 +6,11 @@ SUNER_LANG.en = { pattern: [
   [/^(\d+)歲$/, "$1 years old"],
   [/^(A|B|O|AB)型$/, "$1"]
 ], text: {
+  "共 4 首": "4 tracks",
+  "《羽翼》封面": "羽翼 EP cover",
+  "星希羽｜2026年6月11日發布": "HoshiKiha | Released June 11, 2026",
+  "星希羽｜2027年發布": "HoshiKiha | Release: 2027",
+  "星彗羽｜2027年3月2日發布": "HoshiHuiha | Release: March 2, 2027",
   "森爾原創": "SUNER Originals",
   "查看所有歌手": "All singers",
   "看完整使用規範": "Read the full guidelines",
