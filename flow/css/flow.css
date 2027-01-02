@@ -1,4 +1,4 @@
-/* SUNER Flow（flow.html）。果凍材質在 css/jelly.css，導覽列與頁尾在 css/lang.css；前半段的版面與官網其他頁面相同。 */
+/* 工程轉換器（flow.html）。果凍材質在 css/jelly.css，導覽列與頁尾在 css/lang.css；前半段的版面與官網其他頁面相同。 */
 /* ================= 全域設定與重置 ================= */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -302,7 +302,7 @@ footer {
   }
 }
 
-/* ================= SUNER Flow ================= */
+/* ================= 工程轉換器 ================= */
 [hidden] { display: none !important; }
 .menu-btn.open .line-mid { opacity: 0; }
 .menu-btn.open .line-top { transform: translate(0, 6px) rotate(45deg); }

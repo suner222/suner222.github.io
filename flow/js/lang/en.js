@@ -5,7 +5,8 @@ SUNER_LANG.en = { pattern: [], text: {
   "關於我們": "About us",
   "消息": "News",
   "原創": "Original",
-  "原創記載": "Original stories",
+  "故事記載": "Stories",
+  "工程轉換器": "Project Converter",
   "軟體": "Software",
   "伴奏專區": "Backing tracks",
   "頁尾連結": "Footer links",
@@ -13,7 +14,7 @@ SUNER_LANG.en = { pattern: [], text: {
   "打開選單": "Open menu",
   "森爾 Logo": "SUNER logo",
   "© 2024-2027 森爾 (SUNER)": "© 2024-2027 SUNER",
-  "SUNER Flow 工程轉換器｜森爾 SUNER": "SUNER Flow Project Converter | SUNER",
+  "工程轉換器｜森爾 SUNER": "Project Converter | SUNER",
   "免費的歌聲合成工程轉換器，支援 KVP、UST、USTX、SVP、S5P、VSQ、VSQX、VPR、DV、CCS、TSSLN、PPSF、MIDI、MusicXML 與 UFDATA，工程檔只在瀏覽器裡處理。": "A free converter for singing synthesis projects. Supports KVP, UST, USTX, SVP, S5P, VSQ, VSQX, VPR, DV, CCS, TSSLN, PPSF, MIDI, MusicXML and UFDATA. Your files are processed only in your browser.",
   "免費的歌聲合成工程轉換器，讓同一首歌在不同軟體之間繼續製作。": "A free converter for singing synthesis projects, so you can keep working on the same song in different software.",
   "工程檔只在你的瀏覽器裡處理，不會上傳。": "Your project is processed only in your browser and is never uploaded.",
@@ -42,7 +43,7 @@ SUNER_LANG.en = { pattern: [], text: {
   "Synthesizer V（第一代）": "Synthesizer V (first generation)",
   "格式資料與授權": "Format references and licences",
   "關閉": "Close",
-  "SUNER Flow 的讀取與輸出程式由森爾撰寫，沒有使用第三方程式碼。製作時參考了以下公開資料：": "SUNER wrote the code that reads and writes each format, and it contains no third-party code. These public references were consulted:",
-  "各軟體與格式名稱屬於各自的權利人。SUNER Flow 與這些軟體的開發者沒有合作關係；KiyoVocal 由森爾開發。": "Software and format names belong to their respective owners. SUNER Flow is not affiliated with their developers, except for KiyoVocal, which SUNER makes.",
+  "工程轉換器的讀取與輸出程式由森爾撰寫，沒有使用第三方程式碼。製作時參考了以下公開資料：": "SUNER wrote the code that reads and writes each format, and it contains no third-party code. These public references were consulted:",
+  "各軟體與格式名稱屬於各自的權利人。工程轉換器與這些軟體的開發者沒有合作關係；KiyoVocal 由森爾開發。": "Software and format names belong to their respective owners. The Project Converter is not affiliated with their developers, except for KiyoVocal, which SUNER makes.",
   "支援的格式": "Supported formats"
 } };

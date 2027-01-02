@@ -1,4 +1,4 @@
-/* SUNER Flow：由 flow-core/ 建置，請勿直接修改。© 2027 森爾 SUNER */
+/* 工程轉換器：由 flow-core/ 建置，請勿直接修改。© 2027 森爾 SUNER */
 (() => {
 "use strict";
 const modules = {
@@ -251,7 +251,7 @@ exports.TEXT = {
     'ui.trackNotes': ['{count} 個音符', 'Notes: {count}', '音符 {count} 個', '음표 {count}개'],
     'time.out': ['處理時間過長，已經停止。請確認檔案內容後再試一次。', 'This took too long and was stopped. Check the file and try again.', '時間がかかりすぎたため停止しました。ファイルを確認してもう一度お試しください。', '처리 시간이 너무 길어 중지했습니다. 파일을 확인한 뒤 다시 시도하세요.'],
     'file.one': ['一次請放一個檔案。', 'Please add one file at a time.', 'ファイルは 1 つずつ入れてください。', '파일은 한 번에 하나씩 넣어 주세요.'],
-    'browser.old': ['這個瀏覽器無法使用 SUNER Flow，請更新瀏覽器。', 'SUNER Flow does not work in this browser. Please update it.', 'このブラウザーでは SUNER Flow を使用できません。ブラウザーを更新してください。', '이 브라우저에서는 SUNER Flow를 사용할 수 없습니다. 브라우저를 업데이트하세요.'],
+    'browser.old': ['這個瀏覽器無法使用工程轉換器，請更新瀏覽器。', 'The Project Converter does not work in this browser. Please update it.', 'このブラウザーではプロジェクト変換を使用できません。ブラウザーを更新してください。', '이 브라우저에서는 프로젝트 변환기를 사용할 수 없습니다. 브라우저를 업데이트하세요.'],
     'broken': ['這個 {name} 檔案不完整或已損壞，無法讀取。', 'This {name} file is incomplete or damaged and cannot be read.', 'この {name} ファイルは不完全か破損しているため、読み込めません。', '이 {name} 파일은 불완전하거나 손상되어 읽을 수 없습니다.'],
     'file.broken': ['檔案不完整或已損壞，無法讀取。', 'The file is incomplete or damaged and cannot be read.', 'ファイルが不完全か破損しているため、読み込めません。', '파일이 불완전하거나 손상되어 읽을 수 없습니다.'],
     'file.empty': ['這是空的檔案。', 'This file is empty.', 'このファイルは空です。', '빈 파일입니다.'],
@@ -266,7 +266,7 @@ exports.TEXT = {
     'check.failed': ['轉換後的檢查沒有通過，所以不提供下載。', 'The new file did not pass the check, so it is not offered for download.', '変換後の確認で一致しなかったため、ダウンロードできません。', '변환 후 확인을 통과하지 못해 다운로드를 제공하지 않습니다.'],
     'zip.broken': ['壓縮內容已損壞，無法讀取。', 'The compressed content is damaged and cannot be read.', '圧縮された内容が破損しているため、読み込めません。', '압축된 내용이 손상되어 읽을 수 없습니다.'],
     'zip.tooLarge': ['解壓縮後的內容過大，已停止讀取。', 'The unpacked content is too large, so reading was stopped.', '展開後のサイズが大きすぎるため、読み込みを停止しました。', '압축을 푼 내용이 너무 커서 읽기를 중지했습니다.'],
-    'zip.encrypted': ['這個檔案有密碼保護，SUNER Flow 不會解除保護。', 'This file is password protected. SUNER Flow does not remove protection.', 'このファイルはパスワードで保護されています。SUNER Flow は保護を解除しません。', '이 파일은 암호로 보호되어 있습니다. SUNER Flow는 보호를 해제하지 않습니다.'],
+    'zip.encrypted': ['這個檔案有密碼保護，工程轉換器不會解除保護。', 'This file is password protected. The Project Converter does not remove protection.', 'このファイルはパスワードで保護されています。プロジェクト変換は保護を解除しません。', '이 파일은 암호로 보호되어 있습니다. 프로젝트 변환기는 보호를 해제하지 않습니다.'],
     'zip.method': ['不支援這個檔案的壓縮方式。', 'The compression method in this file is not supported.', 'このファイルの圧縮方式には対応していません。', '이 파일의 압축 방식은 지원하지 않습니다.'],
     'xml.dtd': ['檔案內含自訂的 XML 實體，為了安全不予讀取。', 'The file defines its own XML entities and was not read for safety.', 'ファイルに独自の XML 実体が含まれているため、安全のため読み込みません。', '파일에 사용자 정의 XML 엔터티가 있어 안전을 위해 읽지 않습니다.'],
     'yaml.unsupported': ['檔案使用了不支援的寫法（第 {line} 行）。', 'The file uses syntax that is not supported (line {line}).', 'ファイルに対応していない書き方があります（{line} 行目）。', '파일에 지원하지 않는 표기가 있습니다({line}번째 줄).'],

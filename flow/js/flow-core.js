@@ -1,4 +1,4 @@
-/* SUNER Flow：由 flow-core/ 建置，請勿直接修改。© 2027 森爾 SUNER */
+/* 工程轉換器：由 flow-core/ 建置，請勿直接修改。© 2027 森爾 SUNER */
 window.SUNER_FLOW_CORE = function () {
 "use strict";
 const modules = {
@@ -64,7 +64,7 @@ exports.PLANNED = [
 const extension = (name) => /\.([^.]+)$/.exec(name)?.[1].toLowerCase() ?? '';
 const baseName = (name) => (0, text_1.clean)(name.replace(/\.[^.]+$/, ''), 120);
 exports.baseName = baseName;
-const fileName = (name) => (0, text_1.clean)(name, 120).replace(/[\\/:*?"<>|]/g, '_').replace(/^\.+|[. ]+$/g, '').replace(/^(con|prn|aux|nul|com\d|lpt\d)$/i, '_$1') || 'SUNER Flow';
+const fileName = (name) => (0, text_1.clean)(name, 120).replace(/[\\/:*?"<>|]/g, '_').replace(/^\.+|[. ]+$/g, '').replace(/^(con|prn|aux|nul|com\d|lpt\d)$/i, '_$1') || 'SUNER';
 exports.fileName = fileName;
 function detect(bytes, name) {
     if (!bytes.length)
@@ -1583,7 +1583,7 @@ function prepare(source, report) {
     return (0, ust_1.bakeVibrato)(project, report, v => (0, pitch_1.endsEarly)(v) || v.periodMs > 500 || v.depth > 2 || v.depth < 0.05);
 }
 function write(project) {
-    const o = [`name: ${(0, yaml_1.quoteYaml)(project.name || 'SUNER Flow')}`, 'comment: ""', 'output_dir: Vocal', 'cache_dir: UCache', `ustx_version: "${WRITTEN}"`, 'resolution: 480'];
+    const o = [`name: ${(0, yaml_1.quoteYaml)(project.name || 'SUNER')}`, 'comment: ""', 'output_dir: Vocal', 'cache_dir: UCache', `ustx_version: "${WRITTEN}"`, 'resolution: 480'];
     const m = project.meters[0];
     o.push(`bpm: ${(0, text_1.num)(project.tempos[0].bpm, 4)}`, `beat_per_bar: ${m.numerator}`, `beat_unit: ${m.denominator}`, 'time_signatures:');
     for (const x of project.meters)
@@ -2050,7 +2050,7 @@ function write(project) {
     const body = {
         formatVersion: 1,
         project: {
-            name: project.name || 'SUNER Flow', measurePrefix: 0,
+            name: project.name || 'SUNER', measurePrefix: 0,
             tempos: project.tempos.map(t => ({ tickPosition: t.tick, bpm: t.bpm })),
             timeSignatures: project.meters.map(m => ({ measurePosition: m.bar, numerator: m.numerator, denominator: m.denominator })),
             tracks: project.tracks.map((t, i) => ({
@@ -2386,7 +2386,7 @@ function write(project, options) {
         body.push(0, 0xff, 0x2f, 0);
         return [0x4d, 0x54, 0x72, 0x6b, body.length >>> 24, body.length >> 16 & 255, body.length >> 8 & 255, body.length & 255].concat(body);
     };
-    const starts = (0, timing_1.meterTicks)(project.meters), conductor = [{ tick: 0, order: 0, data: meta(3, (0, text_1.utf8)(project.name || 'SUNER Flow')) }];
+    const starts = (0, timing_1.meterTicks)(project.meters), conductor = [{ tick: 0, order: 0, data: meta(3, (0, text_1.utf8)(project.name || 'SUNER')) }];
     project.meters.forEach((m, i) => conductor.push({ tick: Math.round(starts[i]), order: 1, data: meta(0x58, [m.numerator, Math.log2(m.denominator), 24, 8]) }));
     for (const t of project.tempos) {
         const us = Math.round(6e7 / t.bpm);
@@ -2739,7 +2739,7 @@ function pieces(length) {
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 function write(project) {
     const o = ['<?xml version="1.0" encoding="UTF-8" standalone="no"?>', '<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">', '<score-partwise version="4.0">'];
-    o.push(`<work><work-title>${(0, xml_1.escapeXml)(project.name || 'SUNER Flow')}</work-title></work>`, '<identification><encoding><software>SUNER Flow</software></encoding></identification>', '<part-list>');
+    o.push(`<work><work-title>${(0, xml_1.escapeXml)(project.name || 'SUNER')}</work-title></work>`, '<identification><encoding><software>SUNER</software></encoding></identification>', '<part-list>');
     project.tracks.forEach((t, i) => o.push(`<score-part id="P${i + 1}"><part-name>${(0, xml_1.escapeXml)(t.name || `Track ${i + 1}`)}</part-name></score-part>`));
     o.push('</part-list>');
     const end = (0, timing_1.endTick)(project), bars = [], starts = (0, timing_1.meterTicks)(project.meters);
@@ -4169,7 +4169,7 @@ function write(project) {
         put(`<vVoice><bs>${v.bank}</bs><pc>0</pc>${named('id', v.v4[0])}${named('name', v.v4[1])}<vPrm><bre>0</bre><bri>0</bri><cle>0</cle><gen>0</gen><ope>0</ope></vPrm></vVoice>`);
     put('</vVoiceTable>', '<mixer>', '<masterUnit><oDev>0</oDev><rLvl>0</rLvl><vol>0</vol></masterUnit>');
     project.tracks.forEach((t, i) => { const pan = t.mix?.pan ?? 0; put(`<vsUnit><tNo>${i}</tNo><iGin>0</iGin><sLvl>-898</sLvl><sEnable>0</sEnable><m>${t.mix?.mute ? 1 : 0}</m><s>${t.mix?.solo ? 1 : 0}</s><pan>${64 + Math.round(pan * (pan > 0 ? 63 : 64))}</pan><vol>${(0, vocaloid_1.volumeOf)(t.mix?.volumeDb)}</vol></vsUnit>`); });
-    put('<monoUnit><iGin>0</iGin><sLvl>-898</sLvl><sEnable>0</sEnable><m>0</m><s>0</s><pan>64</pan><vol>0</vol></monoUnit>', '<stUnit><iGin>0</iGin><m>0</m><s>0</s><vol>-129</vol></stUnit>', '</mixer>', '<masterTrack>', named('seqName', project.name || 'SUNER Flow'), named('comment', ''), `<resolution>${types_1.PPQ}</resolution>`, `<preMeasure>${LEAD}</preMeasure>`);
+    put('<monoUnit><iGin>0</iGin><sLvl>-898</sLvl><sEnable>0</sEnable><m>0</m><s>0</s><pan>64</pan><vol>0</vol></monoUnit>', '<stUnit><iGin>0</iGin><m>0</m><s>0</s><vol>-129</vol></stUnit>', '</mixer>', '<masterTrack>', named('seqName', project.name || 'SUNER'), named('comment', ''), `<resolution>${types_1.PPQ}</resolution>`, `<preMeasure>${LEAD}</preMeasure>`);
     for (const m of project.meters)
         put(`<timeSig><m>${m.bar ? m.bar + LEAD : 0}</m><nu>${m.numerator}</nu><de>${m.denominator}</de></timeSig>`);
     for (const t of project.tempos)
@@ -4364,7 +4364,7 @@ const lane = (value, isFolded = true) => ({ isFolded, height: isFolded ? 40 : 0,
 function write(project) {
     const step = (0, vocaloid_1.stepFor)(project), voices = project.tracks.map(t => (0, vocaloid_1.voiceFor)(t.language)), end = Math.max(...project.tracks.map(t => t.notes[t.notes.length - 1]).map(n => n.tick + n.duration));
     const body = {
-        version: { major: 5, minor: 0, revision: 0 }, vender: 'Yamaha Corporation', title: project.name || 'SUNER Flow',
+        version: { major: 5, minor: 0, revision: 0 }, vender: 'Yamaha Corporation', title: project.name || 'SUNER',
         masterTrack: {
             samplingRate: 44100, loop: { isEnabled: false, begin: 0, end: 4 * 4 * types_1.PPQ },
             tempo: { isFolded: false, height: 0, global: { isEnabled: false, value: Math.round(project.tempos[0].bpm * 100) }, events: project.tempos.map(t => ({ pos: t.tick, value: Math.round(t.bpm * 100) })) },
@@ -5504,7 +5504,7 @@ function write(project) {
                 singer: { character_name: 'miku', do_extrapolation: false, frame_shift: 0.001, gender: 0, language_id: 0, library_id: '25E2EBEC-9AE4-40BB-A0A9-FABFDB9A2AF0', name: '', singer_name: SINGER, stationaly_type: 'ParamedNDR', synthesis_version: 'V20200915_H', tail_silent: 0.05, vprm_morph_mode: 'Linear' },
             })),
             meter: { const: { denomi: first.denominator, nume: first.numerator }, ...(project.meters.length > 1 ? { sequence: project.meters.map(m => ({ denomi: m.denominator, measure: m.bar, nume: m.numerator })) } : {}), use_sequence: project.meters.length > 1 },
-            name: project.name || 'SUNER Flow', sampling_rate: 44100, singer_table: [],
+            name: project.name || 'SUNER', sampling_rate: 44100, singer_table: [],
             tempo: { const: bpm(project.tempos[0].bpm), ...(project.tempos.length > 1 ? { sequence: project.tempos.map(t => ({ curve_type: 0, tick: t.tick, value: bpm(t.bpm) })) } : {}), use_sequence: project.tempos.length > 1 },
             vocaloid_track: [],
         },
