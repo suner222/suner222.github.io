@@ -64,7 +64,7 @@ footer.site-foot { padding: 44px 0 36px; overflow: hidden; border-radius: 0; tex
   .foot-col h2 { margin-bottom: 2px; }
   .foot-col a { min-height: 36px; }
   .foot-brand { grid-column: 1 / -1; margin-top: -20px; display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: 13px; line-height: 1.6; }
-  .foot-brand > :not(.foot-social) { grid-column: 2; }
+  .foot-brand > :not(.foot-social) { grid-column: 2; justify-self: end; } /* Logo 與文字靠右對齊 */
   .foot-social { grid-area: 1 / 1 / span 3; margin-top: 0; }
 }
 @media (max-width: 360px) { .foot-in { gap: 14px 10px; } .foot-col h2 { font-size: 15px; } .foot-col a { font-size: 14px; letter-spacing: -.02em; } .foot-social { gap: 0; } }
