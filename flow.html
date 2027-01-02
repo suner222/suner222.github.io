@@ -6,14 +6,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src blob:; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>工程轉換器｜森爾 SUNER</title>
-  <meta name="description" content="免費的歌聲合成工程轉換器，支援 KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、ACEP、UFDATA、MusicXML 與 MIDI，工程檔只在瀏覽器裡處理。">
+  <meta name="description" content="免費的歌聲合成工程轉換器，支援 KVP、VSQ、VSQX、VPR、S5P、SVP、ACEP、CCS、USTX、UST、DV、TSSLN、PPSF、UFDATA、MusicXML 與 MIDI，工程檔只在瀏覽器裡處理。">
 
   <link rel="icon" href="img/森爾Logo-192.png" type="image/png">
 
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=3a0d42bd">
   <link rel="stylesheet" href="flow/css/flow.css?v=f2cb4ee0">
-  <script src="js/lang.js?v=2a2c50ff" data-dict="flow/js/lang/"></script>
+  <script src="js/lang.js?v=85df23bd" data-dict="flow/js/lang/"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
   <script src="flow/js/flow-core.js?v=e528ad17" defer></script>
   <script src="flow/js/flow.js?v=55eba15e" defer></script>
@@ -83,7 +83,7 @@
       <label class="drop jelly-inset">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 14.5v3a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg>
         <strong>把工程檔拖到這裡，或點一下選擇</strong>
-        <span class="kinds">KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、ACEP、UFDATA、MusicXML、MIDI，最大 32 MB</span>
+        <span class="kinds">KVP、VSQ、VSQX、VPR、S5P、SVP、ACEP、CCS、USTX、UST、DV、TSSLN、PPSF、UFDATA、MusicXML、MIDI，最大 32 MB</span>
         <input type="file" id="flow-file">
       </label>
       <p class="status" role="status" data-own-text></p>
@@ -159,13 +159,13 @@
           <tr><th scope="row">KiyoVocal</th><td>.kvp</td></tr>
           <tr><th scope="row">VOCALOID</th><td>.vsq .vsqx .vpr</td></tr>
           <tr><th scope="row">Synthesizer V</th><td>.s5p .svp</td></tr>
+          <tr><th scope="row">ACE Studio</th><td>.acep（只能匯入）</td></tr>
           <tr><th scope="row">CeVIO</th><td>.ccs</td></tr>
           <tr><th scope="row">OpenUtau</th><td>.ustx</td></tr>
           <tr><th scope="row">UTAU</th><td>.ust</td></tr>
           <tr><th scope="row">DeepVocal</th><td>.dv</td></tr>
           <tr><th scope="row">VoiSona</th><td>.tssln</td></tr>
           <tr><th scope="row">Piapro Studio NT</th><td>.ppsf</td></tr>
-          <tr><th scope="row">ACE Studio</th><td>.acep（只能匯入）</td></tr>
           <tr><th scope="row">UtaFormatix</th><td>.ufdata</td></tr>
           <tr><th scope="row">MusicXML</th><td>.musicxml .xml</td></tr>
           <tr><th scope="row">DAW</th><td>.midi</td></tr>
