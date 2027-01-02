@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=3a0d42bd">
   <link rel="stylesheet" href="flow/css/flow.css?v=f2cb4ee0">
-  <script src="js/lang.js?v=20cfaf0e" data-dict="flow/js/lang/"></script>
+  <script src="js/lang.js?v=2a2c50ff" data-dict="flow/js/lang/"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
   <script src="flow/js/flow-core.js?v=e528ad17" defer></script>
-  <script src="flow/js/flow.js?v=c224b1b8" defer></script>
+  <script src="flow/js/flow.js?v=55eba15e" defer></script>
 </head>
 <body>
   <!-- 背景色塊 -->
@@ -95,10 +95,6 @@
           <button type="button" class="info-btn-small again">換一個檔案</button>
         </div>
         <dl class="facts" data-own-text></dl>
-        <fieldset>
-          <legend><h3 class="tracks-title" data-own-text></h3></legend>
-          <ul class="track-list" data-own-text></ul>
-        </fieldset>
         <div class="read-notes" data-own-text></div>
       </div>
 
@@ -112,6 +108,7 @@
           <option value="gb18030">GB18030（簡體中文）</option>
           <option value="euc-kr">EUC-KR（韓文）</option>
         </select>
+        <small class="sample" data-own-text></small>
       </p>
 
       <div class="opened output" hidden>
@@ -125,15 +122,19 @@
             <label><input type="radio" name="target" value="s5p"><strong>S5P</strong><span>Synthesizer V（第一代）</span></label>
             <label><input type="radio" name="target" value="svp"><strong>SVP</strong><span>Synthesizer V 2</span></label>
             <label><input type="radio" name="target" value="ccs"><strong>CCS</strong><span>CeVIO</span></label>
-            <label><input type="radio" name="target" value="ustx"><strong>USTX</strong><span>OpenUtau、KiyoVocal</span></label>
-            <label><input type="radio" name="target" value="ust"><strong>UST</strong><span>KiyoVocal</span></label>
-            <label><input type="radio" name="target" value="dv"><strong>DV</strong><span>DeepVocal、KiyoVocal</span></label>
+            <label><input type="radio" name="target" value="ustx"><strong>USTX</strong><span>OpenUtau</span></label>
+            <label><input type="radio" name="target" value="ust"><strong>UST</strong><span>UTAU</span></label>
+            <label><input type="radio" name="target" value="dv"><strong>DV</strong><span>DeepVocal</span></label>
             <label><input type="radio" name="target" value="tssln"><strong>TSSLN</strong><span>VoiSona</span></label>
             <label><input type="radio" name="target" value="ppsf"><strong>PPSF</strong><span>Piapro Studio NT</span></label>
-            <label><input type="radio" name="target" value="ufdata"><strong>UFDATA</strong><span>ACE Studio、KiyoVocal</span></label>
+            <label><input type="radio" name="target" value="ufdata"><strong>UFDATA</strong><span>UtaFormatix Data</span></label>
             <label><input type="radio" name="target" value="musicxml"><strong>MusicXML</strong><span>ACE Studio</span></label>
-            <label><input type="radio" name="target" value="mid"><strong>MIDI</strong><span>ACE Studio、KiyoVocal</span></label>
+            <label><input type="radio" name="target" value="mid"><strong>MIDI</strong><span>DAW</span></label>
           </div>
+        </fieldset>
+        <fieldset class="pick" hidden>
+          <legend><h3 class="tracks-title" data-own-text></h3></legend>
+          <ul class="track-list" data-own-text></ul>
         </fieldset>
         <p class="option" data-for="ust" hidden>
           <label for="flow-ust">UST 文字編碼</label>

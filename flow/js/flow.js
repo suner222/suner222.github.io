@@ -13,10 +13,11 @@ const make = (tag, name = '', content = '') => { const e = document.createElemen
     e.className = name; if (content)
     e.textContent = content; return e; };
 const work = $('.work'), input = $('#flow-file'), fail = $('.fail'), status = $('.status'), opened = [...document.querySelectorAll('.opened')], facts = $('.facts'), tracks = $('.track-list'), readNotes = $('.read-notes');
-const encoding = $('#flow-encoding'), encodingRow = $('.encoding'), go = $('.go'), result = $('.result');
+const encoding = $('#flow-encoding'), encodingRow = $('.encoding'), go = $('.go'), result = $('.result'), pick = $('.pick'), sample = $('.sample');
 const targets = [...document.querySelectorAll('input[name="target"]')];
 let worker = null, serial = 0, file = null, info = null, notes = [], failure = null;
 let output = null, outputUrl = '', busy = '', cancel = null;
+let crowded = false;
 function start() {
     const url = URL.createObjectURL(new Blob([`(${window.SUNER_FLOW_CORE})()`], { type: 'text/javascript' }));
     const w = new Worker(url);
@@ -69,7 +70,7 @@ async function choose(files) {
     file = { name: chosen.name, bytes };
     await read();
 }
-function reset() { info = null; notes = []; failure = null; forget(); }
+function reset() { info = null; crowded = false; notes = []; failure = null; forget(); }
 function forget() { if (outputUrl)
     URL.revokeObjectURL(outputUrl); output = null; outputUrl = ''; }
 function show(problem) { failure = problem; busy = ''; draw(); }
@@ -97,7 +98,9 @@ async function read() {
     }
 }
 const target = () => targets.find(t => t.checked)?.value;
-const selected = () => [...tracks.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []);
+const picking = () => target() === 'ust' || crowded && target() === 'kvp';
+const checked = () => [...tracks.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []);
+const selected = () => picking() ? checked() : info.tracks.map((_, i) => i);
 async function convert() {
     if (!info || busy)
         return;
@@ -115,11 +118,12 @@ async function convert() {
     catch (e) {
         if (!e)
             return;
-        const problem = e, keep = selected();
+        const problem = e, keep = checked(), full = problem.code === 'kvp.tracks' || crowded;
         if (!worker) {
             await read();
             tracks.querySelectorAll('input').forEach((c, i) => { c.checked = keep.includes(i); });
         }
+        crowded = full;
         show(problem);
     }
 }
@@ -158,6 +162,7 @@ function draw() {
     fail.textContent = failure ? (0, messages_1.text)(failure.code, failure.args) : '';
     const textual = info ? ['ust', 'mid', 'vsq'].includes(info.format) : !!failure?.code.startsWith('text.');
     encodingRow.hidden = !textual;
+    sample.textContent = info?.tracks.find(t => t.lyrics)?.lyrics ?? '';
     for (const part of opened) {
         part.hidden = !info;
         part.inert = !!busy;
@@ -183,6 +188,7 @@ function draw() {
     tracks.querySelectorAll('.count').forEach((e, i) => { const t = info.tracks[i]; e.textContent = `${(0, messages_1.text)('ui.trackNotes', { count: t.notes })}・${t.low === t.high ? pitchName(t.low) : `${pitchName(t.low)}–${pitchName(t.high)}`}`; });
     reports(readNotes, notes, 'ui.attention');
     const to = target();
+    pick.hidden = !picking();
     for (const row of document.querySelectorAll('[data-for]'))
         row.hidden = row.dataset.for !== to;
     go.textContent = (0, messages_1.text)('ui.convert', { name: NAMES[to] });
@@ -379,7 +385,7 @@ exports.TEXT = {
     'mid.vocaloid': ['這個 MIDI 來自早期的 VOCALOID，只讀取音符，專用的歌詞與參數沒有讀入。', 'This MIDI comes from an early VOCALOID. Only notes are read, not its own lyrics and parameters.', 'この MIDI は初期の VOCALOID のものです。音符だけを読み込み、専用の歌詞とパラメーターは読み込みません。', '이 MIDI는 초기 VOCALOID 파일입니다. 음표만 읽고 전용 가사와 파라미터는 읽지 않습니다.'],
     'mid.pedal': ['延音踏板沒有讀入，音符維持原本的長度。', 'The sustain pedal was not read. Notes keep their own length.', 'サステインペダルは読み込まず、音符は元の長さのままです。', '서스테인 페달은 읽지 않으며 음표는 원래 길이를 유지합니다.'],
     'mid.controls': ['音量、聲像、調變等控制資料沒有讀入。', 'Volume, pan, modulation and similar controller data was not read.', '音量、パン、モジュレーションなどのコントロールデータは読み込みませんでした。', '볼륨, 팬, 모듈레이션 등의 컨트롤 데이터는 읽지 않았습니다.'],
-    'mid.drums': ['檔案裡有鼓的音軌，不需要時請取消勾選。', 'The file has a drum track. Untick it if you do not need it.', 'ドラムのトラックがあります。不要な場合はチェックを外してください。', '드럼 트랙이 있습니다. 필요 없으면 선택을 해제하세요.'],
+    'mid.drums': ['檔案裡有鼓的音軌，會和其他音軌一起轉換。', 'The file has a drum track, which is converted along with the others.', 'ドラムのトラックがあり、ほかのトラックと一緒に変換します。', '드럼 트랙이 있으며 다른 트랙과 함께 변환합니다.'],
     'mid.unmatched': ['{count} 個音符的開始與結束不成對，已盡量修正。', 'Notes with a missing start or end, corrected where possible: {count}.', '開始と終了が対応しない音符 {count} 個を、可能な範囲で修正しました。', '시작과 끝이 맞지 않는 음표 {count}개를 가능한 만큼 고쳤습니다.'],
     'mid.looseLyrics': ['{count} 個歌詞對不上音符，沒有讀入。', 'Lyrics that do not match any note and were not read: {count}.', '音符と合わない歌詞 {count} 個は読み込みませんでした。', '음표와 맞지 않는 가사 {count}개는 읽지 않았습니다.'],
     'mid.bendRange': ['音高寫成彎音，請確認目標軟體的彎音範圍是 ±{range} 半音。', 'Pitch is written as pitch bend. Make sure the bend range in the target software is ±{range} semitones.', 'ピッチをピッチベンドで書き込みました。変換先のベンド幅が ±{range} 半音であることを確認してください。', '피치를 피치 벤드로 썼습니다. 대상 소프트웨어의 벤드 범위가 ±{range}반음인지 확인하세요.'],
