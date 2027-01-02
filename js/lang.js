@@ -6,8 +6,8 @@
   const dict = document.currentScript.dataset.dict, base = dict ? new URL(dict, location.href).href : document.currentScript.src.replace(/lang\.js.*$/, 'lang/');
   const version = new URL(document.currentScript.src).search;  // 字典沿用 lang.js 的版本碼（見 stamp.py）
   const data = window.SUNER_LANG = {}, root = document.documentElement;
-  // 歌詞保留原文。
-  const SKIP = 'script, style, noscript, .lang, .twitter-timeline, .lyrics-container', ATTRS = ['alt', 'aria-label', 'title'];
+  // 歌詞保留原文；data-own-text 的內容由頁面自己的程式依語言產生。
+  const SKIP = 'script, style, noscript, .lang, .twitter-timeline, .lyrics-container, [data-own-text]', ATTRS = ['alt', 'aria-label', 'title'];
   const html = new WeakMap(), attrs = new WeakMap();
   const tidy = s => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
   let lang = 'zh', head;
@@ -43,7 +43,7 @@
   // 視窗內容與最新消息由其他程式放入，放入後再翻譯。
   const watch = new MutationObserver(list => {
     const touched = new Set(list.map(m => m.target.nodeType === 1 ? m.target : m.target.parentElement));
-    quietly(() => { for (const el of touched) if (el?.isConnected) { html.delete(el); translate(el); } });
+    quietly(() => { for (const el of touched) if (el?.isConnected && !el.closest('[data-own-text]')) { html.delete(el); translate(el); } });
   });
   function quietly(work) {
     // 還沒處理的變動先記下，切換語言時才不會放回舊文字。
