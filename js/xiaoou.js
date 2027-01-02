@@ -19,7 +19,7 @@
     singers: '<a href="vsinger.html">看看所有歌手</a>', news: '<a href="news.html">看最新公告</a>',
     contact: '<a href="mailto:sunerofficial.222@gmail.com">寄信給森爾</a>',
     kiyovocal: '<a href="kiyovocal/suner-kiyovocal.html">看 KiyoVocal 介紹</a>', manual: '<a href="kiyovocal/KVmanual.html">看使用說明書</a>',
-    flow: '<a href="flow.html">打開工程轉換器</a>', inst: '<a href="inst.html">去伴奏專區</a>', stories: '<a href="original.html">看故事記載</a>',
+    rules: '<a href="vsinger.html#rules">看完整使用規範</a>', flow: '<a href="flow.html">打開工程轉換器</a>', inst: '<a href="inst.html">去伴奏專區</a>', stories: '<a href="original.html">看故事記載</a>',
     home: '<a href="index.html">去首頁找小歐</a>',
     making: '<a href="https://youtu.be/_RaKnxQegEY" target="_blank" rel="noopener">看歌手製作影片</a>'
   };
@@ -69,7 +69,7 @@
     ['森爾介紹', '小歐來帶路，跟好我的觸手！<span>(≧▽≦)</span> 森爾想讓每位虛擬歌手都有自己的聲音、個性和故事。2023 年從「自由之光音樂社」出發，後來叫「星樂之夢」，2027 年 2 月 22 日起正式叫森爾 🌟 <a href="about.html">認識森爾</a> <a href="history.html">看歷史概要</a>', 'about', 'history'],
     ['有哪些歌手？', '一共 12 位！小歐只有八隻手，數到一半就不夠用了 <span>(；ω；)</span><br><strong>StreetEchoes</strong>：柊赫、懿姍、程都、悠珊<br><strong>森嶼之聲</strong>：岳嵐、穗蓉、湛嶠、雉瑜<br><strong>星幻之城 × StarLeo</strong>：星希羽、星彗羽、星丞軒、星卉芯<br><a href="vsinger.html">看看所有歌手</a>', 'singers'],
     ['KiyoVocal 介紹', '寫旋律、調聲、伴奏、混音，一個視窗全部搞定，小歐八隻手終於可以休息了 <span>(≧▽≦)</span> 支援 DiffSinger、UTAU、DeepVocal 聲庫，有 KV AI 幫忙安排唱法，還有 12 款 KiyoFX 效果器。2027 年 4 月 9 日開放下載！ <a href="kiyovocal/suner-kiyovocal.html">看 KiyoVocal 介紹</a> <a href="kiyovocal/KVmanual.html">看使用說明書</a>', 'kiyovocal', 'manual'],
-    ['可以二創嗎？', '可以可以！小歐舉八隻手歡迎 <span>(≧▽≦)</span> 記得寫上角色名字。但是不能用 AI 生成角色圖片，也不能拿歌手的聲音訓練 AI，不然小歐會噴墨喔！發表前先看<a href="vsinger.html">歌手資訊頁裡的使用規範</a> 🐙', 'singers'],
+    ['可以二創嗎？', '可以可以！小歐舉八隻手歡迎 <span>(≧▽≦)</span> 記得寫上角色名字。但是不能用 AI 生成角色圖片，也不能拿歌手的聲音訓練 AI，不然小歐會噴墨喔！發表前先看<a href="vsinger.html">歌手資訊頁裡的使用規範</a> 🐙', 'rules'],
     ['怎麼聯絡森爾？', '寫信過來就可以了，小歐用八隻手幫你接住 <span>(≧▽≦)</span> 想加入我們也可以寫信喔！ <a href="mailto:sunerofficial.222@gmail.com">寄信給森爾</a>', 'contact']
   ];
   const FACE = /([(（][^()（）\w\u4e00-\u9fff]{2,9}[)）])/; // 顏文字不斷行
@@ -101,7 +101,7 @@
     const hash = page[0] === '#' ? page : page === 'manual' && /^(?!none$)[a-z]+$/.test(section || '') ? '#' + section : '';
     if (!manual) return hash ? `<a href="kiyovocal/KVmanual.html${hash}">去說明書找森斯</a>` : LINKS[page];
     const title = chapters.get(hash);
-    return title ? `<a href="${hash}">帶我去「${title}」</a>` : ['contact', 'kiyovocal', 'flow', 'home'].includes(page) ? LINKS[page] : '';
+    return title ? `<a href="${hash}">帶我去「${title}」</a>` : ['contact', 'kiyovocal', 'flow', 'inst', 'rules', 'home'].includes(page) ? LINKS[page] : '';
   }
   // 最近幾輪對話一起送給 GPT，才接得上話，也不會重複說過的句子。只留在這個分頁，重新整理就消失。
   const remember = (q, a) => { turns = [...turns, { q, a: a.slice(0, 300) }].slice(-4); };
@@ -124,9 +124,10 @@
       const line = sayText(out.answer, 'ou');
       // 先看問題問到誰，問題沒提到名字再看回答；一次提到太多位就只給歌手總頁。
       let who = pages || manual ? [] : singersIn(q);
-      if (making) out.page = 'making';
+      if (making && !['rules', 'inst', 'contact'].includes(out.page)) out.page = 'making';
       if (!pages && !manual && !who.length) who = singersIn(out.answer);
-      if (who.length > 4) who = [];
+      // 一次提到太多位，或在談規範時，不附個人頁。
+      if (who.length > 4 || ['rules', 'inst'].includes(out.page)) who = [];
       const links = who.map(([name, file]) => `<a href="${file}.html">認識${name}</a>`);
       for (const page of pages || [out.page]) { const link = pageLink(page || 'none', out.section); if (link && !(who.length && page === 'singers')) links.push(link); }
       for (const link of links) line.firstChild.append(' ', make('span', '', link));

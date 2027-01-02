@@ -40,7 +40,7 @@
 .ou-line p { margin: 0; padding: 10px 14px; border-radius: 18px 18px 18px 6px; font-size: 14.5px; line-height: 1.65; background: #fff; box-shadow: 0 2px 8px rgba(60, 80, 110, .12); }
 .ou-from-me p { border-radius: 18px 18px 6px 18px; background: var(--suner-blue); }
 .ou-line span { display: inline-block; white-space: nowrap; }
-.ou-line .ou-text { display: inline; white-space: normal; }
+.ou-line .ou-text { display: inline; white-space: pre-line; } /* 條列重點一行一點 */
 .ou-line a { color: #1d5fd0; font-weight: 700; text-underline-offset: 3px; }
 
 /* 訊息動畫：從說話的那一角彈出來，像果凍一樣晃一下再停。 */

@@ -1,4 +1,6 @@
 SUNER_LANG.en = { pattern: [], text: {
+  "看完整使用規範": "Read the full guidelines",
+  "去伴奏專區": "Go to the backing tracks",
   "打開工程轉換器": "Open the Project Converter",
   "去首頁找小歐": "Ask Xiao Ou on the home page",
   "選擇安裝檔": "Choose installer",
