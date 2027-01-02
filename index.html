@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=06a01d7f">
   <link rel="stylesheet" href="css/xiaoou.css?v=97efc2cb">
-  <script src="js/lang.js?v=cf5404b0"></script>
+  <script src="js/lang.js?v=425f888d"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
 
   <style>
@@ -402,6 +402,10 @@
       animation: float-mascot 3s ease-in-out infinite;
     }
 
+    /* 對話框和小歐用同一個飄動，慢一點點跟上；手指移上去時的位移用 translate，不互相影響。 */
+    .mascot-container .ou-bubble { animation: float-mascot 3s ease-in-out -2.85s infinite; }
+    @media (prefers-reduced-motion: reduce) { .mascot-container .ou-bubble { animation: none; } }
+
     @keyframes float-mascot {
       0% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
@@ -556,7 +560,7 @@
       <div id="x-timeline" hidden aria-hidden="true"></div>
       <noscript><p>請啟用 JavaScript，或前往<a href="news.html">情報與消息</a>查看最新公告。</p></noscript>
     </section>
-    <script src="js/news.js?v=28657f1f" defer></script>
+    <script src="js/news.js?v=6bab76b0" defer></script>
 
     <!-- 三大主選單 (入口卡片) -->
     <div class="portal-grid">
@@ -696,6 +700,6 @@
   <script src="js/foot.js?v=dbadee3c"></script>
   <script src="js/kiyovocal-link.js?v=4302eaf7"></script>
   <script src="js/stars.js?v=4c815db8"></script>
-  <script src="js/xiaoou.js?v=615bbf49"></script>
+  <script src="js/xiaoou.js?v=9e8a82cf"></script>
 </body>
 </html>

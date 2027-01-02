@@ -19,6 +19,8 @@
     singers: '<a href="vsinger.html">看看所有歌手</a>', news: '<a href="news.html">看最新公告</a>',
     contact: '<a href="mailto:sunerofficial.222@gmail.com">寄信給森爾</a>',
     kiyovocal: '<a href="kiyovocal/suner-kiyovocal.html">看 KiyoVocal 介紹</a>', manual: '<a href="kiyovocal/KVmanual.html">看使用說明書</a>',
+    flow: '<a href="flow.html">打開工程轉換器</a>', inst: '<a href="inst.html">去伴奏專區</a>', stories: '<a href="original.html">看故事記載</a>',
+    home: '<a href="index.html">去首頁找小歐</a>',
     making: '<a href="https://youtu.be/_RaKnxQegEY" target="_blank" rel="noopener">看歌手製作影片</a>'
   };
   // 問到虛擬歌手怎麼製作時附上影片；KiyoVocal 的用法、歌曲和製作人不算。
@@ -38,6 +40,7 @@
     ['怎麼匯出歌曲？', '選「檔案 → 匯出音訊…」，可以匯出整個工程或只有人聲，格式有 WAV 和 MP3。', '#io'],
     ['在 DAW 裡怎麼用？', '在 DAW 的樂器軌載入 MINI KiyoVocal。播放位置和速度會跟著 DAW 走；找不到時，請先重新掃描 VST3 外掛。', '#mini']
   ];
+  // 以下是 GPT 沒有回答時才用的備用回答。
   const MANUAL_OTHER = '逼逼！森斯只負責 KiyoVocal 的使用問題。森爾和歌手的事，請到<a href="index.html">首頁</a>問小歐！';
   const REPLIES = manual ? {
     private: '逼逼！先停一下。為了保護你，請不要把電話、Email 這類個人資料告訴森斯。',
@@ -78,7 +81,7 @@
   const make = (tag, cls, content) => { const e = document.createElement(tag); if (cls) e.className = cls; if (content != null) e.innerHTML = content; if (root) for (const a of e.querySelectorAll('a[href]')) if (!/^(\w+:|#)/.test(a.getAttribute('href'))) a.setAttribute('href', root + a.getAttribute('href')); return e; };
   const button = (cls, content, act) => { const b = make('button', cls, content); b.type = 'button'; b.addEventListener('click', act); return b; };
 
-  let panel, log, chips, form, asked = [], busy = false;
+  let panel, log, chips, form, turns = [], invited = false, busy = false;
 
   // 捲到最新訊息；訊息比視窗高時，停在它的開頭。
   function scroll(line = log.lastElementChild) { log.scrollTo({ top: Math.min(log.scrollHeight, line.offsetTop - log.offsetTop - 12), behavior: calm.matches ? 'auto' : 'smooth' }); }
@@ -98,8 +101,10 @@
     const hash = page[0] === '#' ? page : page === 'manual' && /^(?!none$)[a-z]+$/.test(section || '') ? '#' + section : '';
     if (!manual) return hash ? `<a href="kiyovocal/KVmanual.html${hash}">去說明書找森斯</a>` : LINKS[page];
     const title = chapters.get(hash);
-    return title ? `<a href="${hash}">帶我去「${title}」</a>` : page === 'contact' || page === 'kiyovocal' ? LINKS[page] : '';
+    return title ? `<a href="${hash}">帶我去「${title}」</a>` : ['contact', 'kiyovocal', 'flow', 'home'].includes(page) ? LINKS[page] : '';
   }
+  // 最近幾輪對話一起送給 GPT，才接得上話，也不會重複說過的句子。只留在這個分頁，重新整理就消失。
+  const remember = (q, a) => { turns = [...turns, { q, a: a.slice(0, 300) }].slice(-4); };
   // backup：按鈕事先寫好的回答，GPT 沒有回答時使用。pages：按鈕固定附上的連結。
   async function ask(q, backup, pages) {
     if (busy) return;
@@ -110,12 +115,12 @@
     let out = { code: 'error' };
     try {
       // 用純文字送出，Apps Script 才不會被瀏覽器的預檢擋下。
-      const res = await fetch(AI_URL, { method: 'POST', body: JSON.stringify({ q, before: backup ? [] : asked, id: visitor(), lang: document.documentElement.lang.slice(0, 2), mode: manual ? 'manual' : 'home' }), signal: stop.signal });
+      const res = await fetch(AI_URL, { method: 'POST', body: JSON.stringify({ q, before: turns.slice(-2).map(t => t.q), turns, id: visitor(), lang: document.documentElement.lang.slice(0, 2), mode: manual ? 'manual' : 'home' }), signal: stop.signal });
       out = await res.json();
     } catch { /* 改用寫好的回答，或顯示連不上線 */ }
     clearTimeout(timer); wait.remove(); busy = false; panel.classList.remove('ou-busy');
     if (out.code === 'ok' && out.answer) {
-      asked = [...asked, q].slice(-2);
+      remember(q, out.answer);
       const line = sayText(out.answer, 'ou');
       // 先看問題問到誰，問題沒提到名字再看回答；一次提到太多位就只給歌手總頁。
       let who = pages || manual ? [] : singersIn(q);
@@ -125,11 +130,17 @@
       const links = who.map(([name, file]) => `<a href="${file}.html">認識${name}</a>`);
       for (const page of pages || [out.page]) { const link = pageLink(page || 'none', out.section); if (link && !(who.length && page === 'singers')) links.push(link); }
       for (const link of links) line.firstChild.append(' ', make('span', '', link));
-      if (who.length) say(`要不要也去看看其他歌手？大家都在等你喔 <span>(・∀・)</span> ${LINKS.singers}`);
+      if (who.length && !invited) { invited = true; say(`要不要也去看看其他歌手？大家都在等你喔 <span>(・∀・)</span> ${LINKS.singers}`); }
       scroll(line);
     } else if (backup) { const line = say(manual ? `<span class="ou-text">${backup}</span>` : backup); if (manual) line.firstChild.append(' ', make('span', '', pageLink(pages[0]))); scroll(line); }
     else if (making && !/^(private|unsafe|care)$/.test(out.code)) say(REPLIES.making);
-    else { say(manual && /^(other|unsafe)$/.test(out.code) ? MANUAL_OTHER : out.code === 'other' ? nextOther() : REPLIES[out.code] || REPLIES.error); if (out.code === 'error' || out.code === 'busy') form.q.value ||= q; }
+    else if (out.code === 'other' && out.answer) {
+      // 範圍外的問題也由 GPT 用自己的話婉拒。
+      remember(q, out.answer);
+      const line = sayText(out.answer, 'ou'), link = pageLink(out.page || 'none');
+      if (link) line.firstChild.append(' ', make('span', '', link));
+      scroll(line);
+    } else { say(manual && /^(other|unsafe)$/.test(out.code) ? MANUAL_OTHER : out.code === 'other' ? nextOther() : REPLIES[out.code] || REPLIES.error); if (out.code === 'error' || out.code === 'busy') form.q.value ||= q; }
   }
 
   function build() {

@@ -6,6 +6,13 @@ SUNER_LANG.en = { pattern: [
   [/^(\d+)歲$/, "$1 years old"],
   [/^(A|B|O|AB)型$/, "$1"]
 ], text: {
+  "星希羽《十歲夏末》": "HoshiKiha: 十歲夏末",
+  "將於2027年4月9日發佈。": "Out on April 9, 2027.",
+  "星希羽故事": "HoshiKiha’s story",
+  "星希羽十歲故事將於2027年3月13日公開。": "The story of HoshiKiha at age ten will be published on March 13, 2027.",
+  "打開工程轉換器": "Open the Project Converter",
+  "去伴奏專區": "Go to the backing tracks",
+  "看故事記載": "See the stories",
   "目前播放": "Now playing",
   "曲目列表": "Track list",
   "《十歲夏末》封面": "十歲夏末 album cover",

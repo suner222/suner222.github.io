@@ -1,4 +1,6 @@
 SUNER_LANG.en = { pattern: [], text: {
+  "打開工程轉換器": "Open the Project Converter",
+  "去首頁找小歐": "Ask Xiao Ou on the home page",
   "選擇安裝檔": "Choose installer",
   "macOS 安裝檔": "macOS installer",
   "Windows x64 安裝檔": "Windows x64 installer",
