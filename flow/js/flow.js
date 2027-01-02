@@ -137,11 +137,9 @@ function list(title, messages, kind) {
     return box;
 }
 function reports(place, messages, title = 'ui.lost') {
-    const isLost = (m) => m.level === 'warn' || m.code.startsWith('lost.'), lost = messages.filter(isLost), other = messages.filter(m => !isLost(m));
+    const isLost = (m) => m.level === 'warn' || m.code.startsWith('lost.'), lost = messages.filter(isLost);
     if (lost.length)
         place.append(list((0, messages_1.text)(title), lost, 'lost'));
-    if (other.length)
-        place.append(list((0, messages_1.text)('ui.notes'), other, 'other'));
 }
 function drawTracks() {
     tracks.replaceChildren(...info.tracks.map((t, i) => {
@@ -199,7 +197,7 @@ function draw() {
     save.href = outputUrl;
     save.download = output.name;
     result.append(make('h3', '', (0, messages_1.text)('ui.done')), make('p', 'checked', (0, messages_1.text)('ui.checked')));
-    if (!output.messages.some(m => m.level === 'warn') && !output.messages.some(m => m.code.startsWith('lost.')))
+    if (!output.messages.length && !notes.length)
         result.append(make('p', 'checked', (0, messages_1.text)('ui.allKept')));
     reports(result, output.messages);
     result.append(save);
@@ -246,7 +244,6 @@ exports.TEXT = {
     'ui.checked': ['已重新讀回這個檔案，音符與歌詞都和轉換內容一致。', 'The new file was read back, and its notes and lyrics match the converted content.', '作成したファイルを読み直し、音符と歌詞が変換内容と一致することを確認しました。', '만든 파일을 다시 읽어 음표와 가사가 변환 내용과 일치하는지 확인했습니다.'],
     'ui.lost': ['以下內容無法完整保留', 'Not fully kept', '完全には保持できない内容', '완전히 유지할 수 없는 내용'],
     'ui.attention': ['請留意', 'Please note', 'ご確認ください', '확인하세요'],
-    'ui.notes': ['補充說明', 'Notes', '補足', '참고'],
     'ui.allKept': ['這次轉換沒有遺失任何內容。', 'Nothing was lost in this conversion.', 'この変換で失われた内容はありません。', '이번 변환에서 손실된 내용이 없습니다.'],
     'ui.format': ['格式', 'Format', '形式', '형식'],
     'ui.tempo': ['速度', 'Tempo', 'テンポ', '템포'],
