@@ -55,10 +55,10 @@ const dv_1 = require("src/formats/dv.ts");
 const ccs_1 = require("src/formats/ccs.ts");
 const tssln_1 = require("src/formats/tssln.ts");
 const ppsf_1 = require("src/formats/ppsf.ts");
-exports.FORMATS = [kvp_1.kvp, ust_1.ust, ustx_1.ustx, vsq_1.vsq, mid_1.mid, musicxml_1.musicxml, ufdata_1.ufdata, svp_1.svp, s5p_1.s5p, vsqx_1.vsqx, vpr_1.vpr, dv_1.dv, ccs_1.ccs, tssln_1.tssln, ppsf_1.ppsf];
+const acep_1 = require("src/formats/acep.ts");
+exports.FORMATS = [kvp_1.kvp, ust_1.ust, ustx_1.ustx, vsq_1.vsq, mid_1.mid, musicxml_1.musicxml, ufdata_1.ufdata, svp_1.svp, s5p_1.s5p, vsqx_1.vsqx, vpr_1.vpr, dv_1.dv, ccs_1.ccs, tssln_1.tssln, ppsf_1.ppsf, acep_1.acep];
 const ZIPPED = ['musicxml', 'vpr', 'ppsf'];
 exports.PLANNED = [
-    { name: 'ACEP', test: (_, h, e) => e === 'acep' || /^ACEP[23]/.test(h) || (/^\s*\{/.test(h) && h.includes('"compressMethod"')) },
     { name: 'YMP', test: (_, _h, e) => e === 'ymp' },
 ];
 const extension = (name) => /\.([^.]+)$/.exec(name)?.[1].toLowerCase() ?? '';
@@ -5566,6 +5566,766 @@ for (const [k, v] of Object.entries({
     table.set(k, v);
 const kanaPhonemes = (lyric) => table.get(lyric.normalize('NFKC').replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)));
 exports.kanaPhonemes = kanaPhonemes;
+},
+"src/formats/acep.ts"(exports, require) {
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.acep = void 0;
+const types_1 = require("src/core/types.ts");
+const report_1 = require("src/core/report.ts");
+const limits_1 = require("src/core/limits.ts");
+const json_1 = require("src/core/json.ts");
+const text_1 = require("src/core/text.ts");
+const cbor_1 = require("src/core/cbor.ts");
+const zstd_1 = require("src/core/zstd.ts");
+const pitch_1 = require("src/core/pitch.ts");
+const timing_1 = require("src/core/timing.ts");
+const BAD = 'acep.broken', { some, maybe, inner } = (0, json_1.reader)(BAD);
+const PLAIN = 1000;
+const PAN = 10;
+const LANGUAGES = [['zh-Hant', 'CHN'], ['zh-Hans', 'CHN'], ['ja', 'JPN'], ['en', 'ENG'], ['ko', 'KOR']];
+const language = (v) => LANGUAGES.find(l => l[1] === v)?.[0];
+const text = (v) => typeof v === 'string' ? v : '';
+const LONGEST = 4_000_000;
+const OTHER = { pos: 0, from: 0, to: 0, enabled: true, notes: [], pitch: [], adjusted: false };
+const isPack = (b, version) => b[0] === 0x41 && b[1] === 0x43 && b[2] === 0x45 && b[3] === 0x50 && b[4] === 0x30 + version;
+const u32 = (b, at) => { if (at + 4 > b.length)
+    throw new report_1.FlowError(BAD); return new DataView(b.buffer, b.byteOffset).getUint32(at, true); };
+const slice = (b, from, size) => { if (from < 0 || size < 0 || !(from + size <= b.length))
+    throw new report_1.FlowError(BAD); return b.subarray(from, from + size); };
+const DRAWN = ['energy', 'tension', 'breathiness', 'falsetto', 'gender'];
+const adjusted = (p) => DRAWN.some(k => { const v = p[k]; return (Array.isArray(v) || v instanceof Float64Array) && v.length > 0; });
+function older(value) {
+    const root = (0, json_1.object)(value, BAD);
+    return {
+        version: String(some(root.version, 0)), tempos: maybe(root.tempos).map(x => (0, json_1.object)(x, BAD)), meters: maybe(root.timeSignatures).map(x => (0, json_1.object)(x, BAD)),
+        tracks: (0, json_1.list)(root.tracks, BAD).map(x => (0, json_1.object)(x, BAD)).map(t => ({
+            type: text(t.type) || 'sing', base: t, language: t.language, singer: text(inner(inner(maybe(t.singers)[0]).singer ?? maybe(t.singers)[0] ?? t.singer).name) || text(inner(t.soundSourceMetadata).name),
+            clips: maybe(t.patterns).map(x => (0, json_1.object)(x, BAD)).map(p => {
+                const q = inner(p.parameters), from = some(p.clipPos, 0);
+                return { pos: some(p.pos, 0), from, to: from + some(p.clipDur, some(p.dur, 0)), enabled: p.enabled !== false, notes: maybe(p.notes).map(n => (0, json_1.object)(n, BAD)), pitch: maybe(q.pitchDelta), adjusted: adjusted(q) };
+            }),
+        })),
+    };
+}
+function newest(b, version) {
+    const plain = u32(b, 8), locked = u32(b, 12), index = u32(b, 16), at = 20 + plain + locked, sections = new Map();
+    let room = limits_1.LIMITS.unzippedBytes;
+    for (const e of (0, json_1.list)((0, cbor_1.readCbor)(slice(b, at, index), BAD), BAD).map(x => (0, json_1.object)(x, BAD))) {
+        const name = text(e.name);
+        if (name !== 'project' && !/^track\/\d+$/.test(name))
+            continue;
+        const part = slice(b, at + index + (0, json_1.int)(e.offset, BAD), (0, json_1.int)(e.storedSize, BAD)), data = e.compression === 'zstd' ? (0, zstd_1.unzstd)(part, room) : part;
+        room -= data.length;
+        sections.set(name, (0, cbor_1.readCbor)(data, BAD));
+    }
+    const root = (0, json_1.object)(sections.get('project'), BAD), tracks = [...sections].filter(([name]) => name !== 'project').sort((x, y) => Number(x[0].slice(6)) - Number(y[0].slice(6))).map(([, v]) => (0, json_1.object)(v, BAD));
+    return {
+        version, tempos: maybe(root.tempos).map(x => (0, json_1.object)(x, BAD)), meters: maybe(root.timeSignatures).map(x => (0, json_1.object)(x, BAD)),
+        tracks: tracks.map(t => ({
+            type: text(t.type), base: inner(t.base), language: t.language, singer: text(inner(inner(maybe(t.singers)[0]).singer).name),
+            clips: text(t.type) !== 'sing' ? maybe(t.clips).map(() => OTHER) : maybe(t.clips).map(x => (0, json_1.object)(x, BAD)).map(c => {
+                const own = inner(c.base), ticks = inner(own.ticks), from = some(ticks.clipPos, 0), q = inner(c.parameters);
+                return { pos: some(ticks.pos, 0), from, to: from + some(ticks.clipDur, some(ticks.dur, 0)), enabled: own.enabled !== false, notes: maybe(c.notes).map(n => (0, json_1.object)(n, BAD)), pitch: maybe(q.pitch), adjusted: adjusted(q) };
+            }),
+        })),
+    };
+}
+function base64(s) {
+    let raw = '';
+    try {
+        raw = atob(s);
+    }
+    catch {
+        throw new report_1.FlowError(BAD);
+    }
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++)
+        out[i] = raw.charCodeAt(i);
+    return out;
+}
+function load(b) {
+    if (isPack(b, 3))
+        return newest(b, 'ACEP3');
+    if (isPack(b, 2)) {
+        const view = new DataView(b.buffer, b.byteOffset, b.byteLength);
+        if (b.length < 32)
+            throw new report_1.FlowError(BAD);
+        const from = Number(view.getBigUint64(8, true)), size = Number(view.getBigUint64(16, true));
+        for (let i = 32; i + 20 < Math.min(from, 4096); i++)
+            if (isPack(b.subarray(i, i + 5), 3))
+                return newest(b.subarray(i), 'ACEP3');
+        return older((0, cbor_1.readCbor)((0, zstd_1.unzstd)(slice(b, from, size), limits_1.LIMITS.unzippedBytes), BAD));
+    }
+    const root = (0, json_1.object)((0, json_1.parseJson)(b), BAD);
+    if (!(some(root.version, 0) >= PLAIN))
+        throw new report_1.FlowError('acep.locked');
+    if (root.compressMethod !== 'zstd' || typeof root.content !== 'string')
+        throw new report_1.FlowError(BAD);
+    return older((0, json_1.parseJson)((0, zstd_1.unzstd)(base64(root.content), limits_1.LIMITS.unzippedBytes)));
+}
+function steps(points) {
+    const tempos = [];
+    let ramps = 0;
+    points.forEach((p, i) => {
+        const q = points[i + 1], span = q ? q.tick - p.tick : 0;
+        if (!q || span <= 2 || Math.abs(q.bpm - p.bpm) < 1e-6) {
+            tempos.push(p);
+            return;
+        }
+        ramps++;
+        const n = Math.min(64, Math.ceil(Math.abs(q.bpm - p.bpm) / 0.5), Math.ceil(span / 60)), at = (k) => p.bpm + (q.bpm - p.bpm) * k / n;
+        for (let k = 0; k < n; k++)
+            tempos.push({ tick: p.tick + span * k / n, bpm: (at(k + 1) - at(k)) / Math.log(at(k + 1) / at(k)) });
+    });
+    return { tempos, ramps };
+}
+function baseline(notes, tempos, shift) {
+    const turns = notes.slice(1).map((n, i) => ({ tick: (notes[i].to + n.from) / 2 + shift, step: n.key - notes[i].key }));
+    let first = 0, sum = notes[0]?.key ?? 0, last = -Infinity;
+    const ms = (from, to) => (0, timing_1.msBetween)(tempos, Math.max(0, from), Math.max(0, to));
+    return tick => {
+        const at = tick + shift;
+        if (at < last) {
+            first = 0;
+            sum = notes[0].key;
+        }
+        last = at;
+        while (first < turns.length && at > turns[first].tick && ms(turns[first].tick, at) >= 60)
+            sum += turns[first++].step;
+        let v = sum;
+        for (let i = first; i < turns.length; i++) {
+            const x = at >= turns[i].tick ? ms(turns[i].tick, at) / 60 : -ms(at, turns[i].tick) / 60;
+            if (x <= -1)
+                break;
+            v += turns[i].step * (1 + Math.sin(Math.PI * x / 2)) / 2;
+        }
+        return v;
+    };
+}
+function anchors(points, end, put) {
+    const n = points.length, h = points.slice(1).map((p, i) => p[0] - points[i][0]), m = points.slice(1).map((p, i) => (p[1] - points[i][1]) / h[i]);
+    const slope = points.map((_, i) => i && i < n - 1 && m[i - 1] * m[i] > 0 ? 2 * m[i - 1] * m[i] / (m[i - 1] + m[i]) : 0);
+    if (n > 1) {
+        const first = n > 2 ? slope[1] : 0, last = n > 2 ? slope[n - 2] : 0;
+        slope[0] = m[0] - first / 2;
+        slope[n - 1] = m[n - 2] - last / 2;
+    }
+    if (n === 1)
+        put(Math.round(points[0][0]), points[0][1]);
+    for (let i = 0; i < n - 1; i++)
+        for (let t = Math.max(0, Math.ceil(points[i][0])); t < end && t <= points[i + 1][0]; t++) {
+            const s = (t - points[i][0]) / h[i], r = 1 - s;
+            put(t, points[i][1] * (1 + 2 * s) * r * r + slope[i] * h[i] * s * r * r + points[i + 1][1] * s * s * (3 - 2 * s) + slope[i + 1] * h[i] * s * s * (s - 1));
+        }
+}
+const LOWEST = 24, STEEP = 0.5;
+function voiced(line) {
+    for (let i = 0; i < line.length; i++) {
+        if (!(line[i] < LOWEST))
+            continue;
+        let from = i, to = i;
+        while (from > 0 && line[from - 1] - line[from] > STEEP)
+            from--;
+        while (to + 1 < line.length && (line[to + 1] < LOWEST || line[to + 1] - line[to] > STEEP))
+            to++;
+        const left = from > 0 ? line[from - 1] : NaN, right = to + 1 < line.length ? line[to + 1] : NaN, a = left === left ? left : right, b = right === right ? right : left;
+        for (let k = from; k <= to; k++)
+            line[k] = a + (b - a) * (k - from + 1) / (to - from + 2);
+        i = to;
+    }
+}
+const numbers = (v) => v instanceof Float64Array ? v : maybe(v).map(x => typeof x === 'number' ? x : NaN);
+function drawn(clip, notes, tempos, budget) {
+    const end = notes.reduce((n, x) => Math.max(n, x.to), 0) + 1;
+    if (!clip.pitch.length)
+        return null;
+    if (end > LONGEST || (budget.left -= end) < 0)
+        throw new report_1.FlowError('file.tooComplex');
+    const line = new Float64Array(end).fill(NaN), put = (t, v) => { if (t >= 0 && t < end && Number.isFinite(v))
+        line[t] = v; };
+    let base = null, any = false;
+    for (const c of clip.pitch) {
+        const own = c instanceof Float64Array || Array.isArray(c) ? null : (0, json_1.object)(c, BAD);
+        if (own && own.type !== 'anchor') {
+            const values = numbers(own.values), offset = Math.round(some(own.offset, 0));
+            base ??= baseline(notes, tempos, clip.pos);
+            for (let i = Math.max(0, -offset); i < values.length && offset + i < end; i++)
+                if (Number.isFinite(values[i])) {
+                    put(offset + i, base(offset + i) + values[i]);
+                    any = true;
+                }
+            continue;
+        }
+        const flat = numbers(own ? own.points : c), points = [];
+        for (let i = 0; i + 1 < flat.length; i += 2)
+            if (Number.isFinite(flat[i]) && Number.isFinite(flat[i + 1]) && flat[i] > (points.at(-1)?.[0] ?? -Infinity) && Math.abs(flat[i]) < LONGEST)
+                points.push([flat[i], flat[i + 1]]);
+        if (points.length) {
+            anchors(points, end, put);
+            any = true;
+        }
+    }
+    if (any)
+        voiced(line);
+    return any ? line : null;
+}
+function read(bytes, report) {
+    const root = load(bytes), points = root.tempos.map(t => ({ tick: some(t.position, 0), bpm: some(t.bpm, 120) })).sort((a, b) => a.tick - b.tick);
+    if (points.length > limits_1.LIMITS.tempos || points.some(t => !(t.bpm >= 1 && t.bpm <= 10000) || t.tick < 0))
+        throw new report_1.FlowError('tempo.invalid');
+    if (!points.length)
+        points.push({ tick: 0, bpm: 120 });
+    if (points[0].tick)
+        points.unshift({ tick: 0, bpm: points[0].bpm });
+    const { tempos, ramps } = steps(points), budget = { left: LONGEST * 8 };
+    const singing = root.tracks.filter(t => t.type === 'sing'), others = root.tracks.filter(t => t.type !== 'sing' && t.type !== 'empty' && t.clips.length).length;
+    if (singing.length > limits_1.LIMITS.tracks)
+        throw new report_1.FlowError('limit.tracks', { limit: limits_1.LIMITS.tracks });
+    let total = 0, disabled = 0, vibrato = 0, params = false;
+    const tracks = singing.map((t) => {
+        const own = language(t.language), notes = [];
+        for (const clip of t.clips) {
+            if (!clip.enabled) {
+                disabled += clip.notes.length ? 1 : 0;
+                continue;
+            }
+            if ((total += clip.notes.length) > limits_1.LIMITS.notes)
+                throw new report_1.FlowError('limit.notes', { limit: limits_1.LIMITS.notesPerTrack });
+            if (clip.adjusted)
+                params = true;
+            const rows = clip.notes.map(n => ({ n, from: (0, json_1.int)(n.pos, BAD), to: (0, json_1.int)(n.pos, BAD) + (0, json_1.int)(n.dur, BAD), key: (0, json_1.int)(n.pitch, BAD) })).sort((a, b) => a.from - b.from);
+            const line = rows.length ? drawn(clip, rows, tempos, budget) : null;
+            for (const { n, from: a, to: b, key } of rows) {
+                const from = Math.max(a, clip.from), to = Math.min(b, clip.to);
+                if (to <= from)
+                    continue;
+                const raw = (0, text_1.clean)(text(n.lyric)), part = /^(.+)#(\d+)$/.exec(raw), said = language(n.language), note = { tick: clip.pos + from, duration: to - from, key, lyric: raw === '-' ? types_1.EXTEND : part ? part[2] === '1' ? part[1] : '+' : raw, language: said !== own ? said : undefined };
+                if (line) {
+                    const curve = [];
+                    let any = false;
+                    for (let tick = Math.ceil(from); tick <= to; tick++) {
+                        const v = line[tick < to ? tick : tick - 1];
+                        if (v === v)
+                            any = true;
+                        curve.push({ tick: tick - from, value: v === v ? v - key : 0, shape: 'l' });
+                    }
+                    if (any)
+                        note.pitch = (0, pitch_1.simplify)(curve);
+                }
+                const v = inner(n.vibrato), swing = some(v.amplitude, 0), hz = some(v.frequency, 0), start = (Math.max(from, a + some(v.startPos, 0)) - from) / (to - from);
+                if (swing > 0 && hz > 0 && start < 1) {
+                    const attack = some(v.attackLevel, 1), release = some(v.releaseLevel, 1);
+                    if (Math.abs(attack - 1) > 1e-6 || Math.abs(release - 1) > 1e-6)
+                        vibrato++;
+                    note.vibrato = { from: start, to: 1, periodMs: 1000 / hz, depth: swing / 2 * (attack + release) / 2, fadeIn: some(v.attackRatio, 0), fadeOut: some(v.releaseRatio, 0), phase: -some(v.phase, 0) / 2, drift: 0 };
+                }
+                notes.push(note);
+            }
+        }
+        return { name: (0, text_1.clean)(t.base.name), notes: notes.sort((a, b) => a.tick - b.tick), language: own, singer: (0, text_1.clean)(t.singer, limits_1.LIMITS.name) || undefined, mix: { volumeDb: some(t.base.gain, 0), pan: Math.max(-1, Math.min(1, some(t.base.pan, 0) / PAN)), mute: t.base.mute === true, solo: t.base.solo === true } };
+    });
+    if (!singing.length)
+        throw new report_1.FlowError('project.empty');
+    if (ramps)
+        report.info('acep.ramp', { count: ramps });
+    if (others)
+        report.info('acep.others', { count: others });
+    if (disabled)
+        report.info('acep.disabled', { count: disabled });
+    if (vibrato)
+        report.info('acep.vibrato', { count: vibrato });
+    if (params)
+        report.info('acep.unread');
+    if (!tracks.some(t => t.notes.some(n => n.pitch)))
+        report.info('techno.automatic', { name: 'ACE Studio' });
+    return { name: '', tracks, tempos, meters: root.meters.map(m => ({ bar: (0, json_1.int)(m.barPos, BAD), numerator: (0, json_1.int)(m.numerator, BAD), denominator: (0, json_1.int)(m.denominator, BAD) })) };
+}
+exports.acep = {
+    id: 'acep', extensions: ['acep'], mime: 'application/octet-stream', keeps: { tempo: true, meter: true },
+    importer: { detect: (b, head) => isPack(b, 2) || isPack(b, 3) || (/^\s*\{/.test(head) && head.includes('"compressMethod"')), read },
+};
+},
+"src/core/cbor.ts"(exports, require) {
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.readCbor = readCbor;
+const report_1 = require("src/core/report.ts");
+const limits_1 = require("src/core/limits.ts");
+const text_1 = require("src/core/text.ts");
+const FLOAT64_LE = 86;
+function readCbor(b, code) {
+    const view = new DataView(b.buffer, b.byteOffset, b.byteLength), fail = () => { throw new report_1.FlowError(code); }, names = new Map();
+    let at = 0, items = 0;
+    const take = (n) => { if (at + n > b.length)
+        fail(); at += n; return at - n; };
+    const text = (from, to) => {
+        if (to - from > 32)
+            return (0, text_1.tryDecode)(b.subarray(from, to), 'utf-8') ?? fail();
+        let key = '';
+        for (let i = from; i < to; i++)
+            key += String.fromCharCode(b[i]);
+        let known = names.get(key);
+        if (known === undefined) {
+            known = (0, text_1.tryDecode)(b.subarray(from, to), 'utf-8') ?? fail();
+            if (names.size < 65536)
+                names.set(key, known);
+        }
+        return known;
+    };
+    const read = (depth) => {
+        if (depth > limits_1.LIMITS.depth || ++items > limits_1.LIMITS.points * 16)
+            throw new report_1.FlowError('file.tooComplex');
+        const head = b[take(1)], type = head >> 5, info = head & 31, open = info === 31;
+        let n = info;
+        if (type === 7) {
+            if (info === 20 || info === 21)
+                return info === 21;
+            if (info === 22 || info === 23)
+                return null;
+            if (info === 25) {
+                const v = view.getUint16(take(2)), e = v >> 10 & 31, m = v & 1023, s = v & 0x8000 ? -1 : 1;
+                return e === 31 ? (m ? NaN : s * Infinity) : s * (e ? (1 + m / 1024) * 2 ** (e - 15) : m * 2 ** -24);
+            }
+            if (info === 26)
+                return view.getFloat32(take(4));
+            if (info === 27)
+                return view.getFloat64(take(8));
+            return fail();
+        }
+        if (info === 24)
+            n = b[take(1)];
+        else if (info === 25)
+            n = view.getUint16(take(2));
+        else if (info === 26)
+            n = view.getUint32(take(4));
+        else if (info === 27)
+            n = Number(view.getBigUint64(take(8)));
+        else if (info > 27 && !(open && type > 1 && type < 6))
+            fail();
+        const more = () => { if (at >= b.length)
+            fail(); if (b[at] === 0xff) {
+            at++;
+            return false;
+        } return true; };
+        switch (type) {
+            case 0: return n;
+            case 1: return -1 - n;
+            case 2:
+                if (open)
+                    fail();
+                {
+                    const from = take(n);
+                    return b.subarray(from, from + n);
+                }
+            case 3:
+                if (open) {
+                    let s = '';
+                    while (more()) {
+                        const part = read(depth + 1);
+                        if (typeof part !== 'string')
+                            fail();
+                        s += part;
+                    }
+                    return s;
+                }
+                {
+                    const from = take(n);
+                    return text(from, from + n);
+                }
+            case 4: {
+                const list = [];
+                if (open)
+                    while (more())
+                        list.push(read(depth + 1));
+                else
+                    for (let i = 0; i < n; i++)
+                        list.push(read(depth + 1));
+                return list;
+            }
+            case 5: {
+                const map = Object.create(null), put = () => { const k = read(depth + 1); map[String(k)] = read(depth + 1); };
+                if (open)
+                    while (more())
+                        put();
+                else
+                    for (let i = 0; i < n; i++)
+                        put();
+                return map;
+            }
+            default: {
+                const v = read(depth + 1);
+                if (n !== FLOAT64_LE)
+                    return v;
+                if (!(v instanceof Uint8Array) || v.length % 8)
+                    return fail();
+                return new Float64Array(v.slice().buffer);
+            }
+        }
+    };
+    return read(0);
+}
+},
+"src/core/zstd.ts"(exports, require) {
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.unzstd = unzstd;
+const report_1 = require("src/core/report.ts");
+const MAGIC = 0xfd2fb528, BLOCK = 131072;
+const fail = () => { throw new report_1.FlowError('zip.broken'); };
+const high = (v) => 31 - Math.clz32(v);
+function bitsAt(b, from, at, n) {
+    if (at < 0)
+        return at + n <= 0 ? 0 : bitsAt(b, from, 0, at + n) << -at;
+    const i = from + (at >> 3);
+    return ((b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24) >>> (at & 7)) & ((1 << n) - 1);
+}
+class Backward {
+    b;
+    from;
+    left;
+    constructor(b, from, to) {
+        this.b = b;
+        this.from = from;
+        if (to <= from || !b[to - 1])
+            fail();
+        this.left = (to - from - 1) * 8 + high(b[to - 1]);
+    }
+    take(n) {
+        if (n > 24) {
+            const top = this.take(n - 16);
+            return top * 65536 + this.take(16);
+        }
+        this.left -= n;
+        return n ? bitsAt(this.b, this.from, this.left, n) : 0;
+    }
+}
+function fseTable(norm, log) {
+    const size = 1 << log, symbol = new Uint8Array(size), bits = new Uint8Array(size), next = new Uint16Array(size), count = [];
+    let top = size, pos = 0;
+    norm.forEach((p, s) => { if (p < 0)
+        symbol[--top] = s; count[s] = Math.abs(p); });
+    norm.forEach((p, s) => { for (let i = 0; i < p; i++) {
+        symbol[pos] = s;
+        do
+            pos = (pos + (size >> 1) + (size >> 3) + 3) & (size - 1);
+        while (pos >= top);
+    } });
+    for (let i = 0; i < size; i++) {
+        const n = count[symbol[i]]++;
+        bits[i] = log - high(n);
+        next[i] = (n << bits[i]) - size;
+    }
+    return { log, symbol, bits, next };
+}
+function readFse(b, from, to, maxLog, maxSymbol) {
+    const log = (b[from] & 15) + 5, norm = [];
+    if (from >= to || log > maxLog)
+        fail();
+    let at = 4, left = 1 << log;
+    while (left > 0) {
+        if (norm.length > maxSymbol || from + (at >> 3) >= to)
+            fail();
+        const n = high(left + 1) + 1, low = (1 << (n - 1)) - 1, edge = (1 << n) - 1 - (left + 1);
+        let v = bitsAt(b, from, at, n);
+        at += n;
+        if ((v & low) < edge) {
+            at--;
+            v &= low;
+        }
+        else if (v > low)
+            v -= edge;
+        const p = v - 1;
+        left -= Math.abs(p);
+        norm.push(p);
+        if (!p)
+            for (let again = 3; again === 3;) {
+                again = bitsAt(b, from, at, 2);
+                at += 2;
+                for (let i = 0; i < again; i++)
+                    norm.push(0);
+                if (norm.length > maxSymbol + 1)
+                    fail();
+            }
+    }
+    const end = from + ((at + 7) >> 3);
+    if (left || end > to || norm.length > maxSymbol + 1)
+        fail();
+    return { table: fseTable(norm, log), end };
+}
+function readHuffman(b, from, to) {
+    const head = b[from], weights = [];
+    let end = from + 1;
+    if (from >= to)
+        fail();
+    if (head >= 128) {
+        const n = head - 127;
+        end += (n + 1) >> 1;
+        for (let i = 0; i < n; i++) {
+            const v = b[from + 1 + (i >> 1)];
+            weights.push(i & 1 ? v & 15 : v >> 4);
+        }
+    }
+    else {
+        end += head;
+        if (end > to)
+            fail();
+        const { table: t, end: data } = readFse(b, from + 1, end, 6, 255), r = new Backward(b, data, end);
+        const state = [r.take(t.log), r.take(t.log)];
+        for (let k = 0;; k ^= 1) {
+            weights.push(t.symbol[state[k]]);
+            if (weights.length > 254)
+                fail();
+            const n = t.bits[state[k]];
+            if (r.left < n) {
+                weights.push(t.symbol[state[k ^ 1]]);
+                break;
+            }
+            state[k] = t.next[state[k]] + r.take(n);
+        }
+    }
+    if (end > to)
+        fail();
+    const sum = weights.reduce((n, w) => n + (w ? 1 << (w - 1) : 0), 0);
+    if (!sum)
+        fail();
+    const log = high(sum) + 1, rest = (1 << log) - sum;
+    if (log > 11 || rest & (rest - 1) || weights.some(w => w > log))
+        fail();
+    weights.push(high(rest) + 1);
+    const symbol = new Uint8Array(1 << log), bits = new Uint8Array(1 << log);
+    let at = 0;
+    for (let w = 1; w <= log; w++)
+        weights.forEach((x, s) => { if (x === w) {
+            const n = 1 << (w - 1);
+            symbol.fill(s, at, at + n);
+            bits.fill(log + 1 - w, at, at + n);
+            at += n;
+        } });
+    return { table: { log, symbol, bits }, end };
+}
+function decodeHuffman(b, from, to, t, out, at, size) {
+    const r = new Backward(b, from, to);
+    let left = r.left;
+    for (const end = at + size; at < end; at++) {
+        const i = bitsAt(b, from, left - t.log, t.log);
+        left -= t.bits[i];
+        out[at] = t.symbol[i];
+    }
+    if (left)
+        fail();
+}
+const range = (from, to) => Array.from({ length: to - from }, (_, i) => from + i);
+const LL_BASE = [...range(0, 16), 16, 18, 20, 22, 24, 28, 32, 40, 48, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536];
+const LL_BITS = [...Array(16).fill(0), 1, 1, 1, 1, 2, 2, 3, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+const ML_BASE = [...range(3, 35), 35, 37, 39, 41, 43, 47, 51, 59, 67, 83, 99, 131, 259, 515, 1027, 2051, 4099, 8195, 16387, 32771, 65539];
+const ML_BITS = [...Array(32).fill(0), 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+const LL_TABLE = fseTable([4, 3, ...Array(11).fill(2), 1, 1, 1, ...Array(9).fill(2), 3, 2, 1, 1, 1, 1, 1, -1, -1, -1, -1], 6);
+const ML_TABLE = fseTable([1, 4, 3, ...Array(6).fill(2), ...Array(37).fill(1), ...Array(7).fill(-1)], 6);
+const OF_TABLE = fseTable([...Array(6).fill(1), 2, 2, 2, ...Array(15).fill(1), ...Array(5).fill(-1)], 5);
+function unzstd(b, limit) {
+    let out = new Uint8Array(0), size = 0, p = 0;
+    const room = (more) => {
+        if (size + more > limit)
+            throw new report_1.FlowError('file.tooComplex');
+        if (size + more > out.length) {
+            const next = new Uint8Array(Math.min(limit, Math.max(out.length * 2, size + more)));
+            next.set(out.subarray(0, size));
+            out = next;
+        }
+    };
+    const u32 = (at) => (b[at] | b[at + 1] << 8 | b[at + 2] << 16 | b[at + 3] << 24) >>> 0;
+    if (b.length < 6)
+        fail();
+    while (p < b.length) {
+        if (p + 6 > b.length)
+            fail();
+        const magic = u32(p);
+        if (magic >>> 4 === 0x184d2a5) {
+            p += 8 + u32(p + 4);
+            continue;
+        }
+        if (magic !== MAGIC)
+            fail();
+        const flags = b[p + 4], single = flags >> 5 & 1, dictionary = [0, 1, 2, 4][flags & 3], known = [single, 2, 4, 8][flags >> 6];
+        if (flags & 8 || dictionary)
+            fail();
+        p += single ? 5 : 6;
+        if (known) {
+            let n = 0;
+            for (let i = known - 1; i >= 0; i--)
+                n = n * 256 + b[p + i];
+            if (known === 2)
+                n += 256;
+            if (!(n <= limit))
+                throw new report_1.FlowError('file.tooComplex');
+            if (size + n > out.length) {
+                const more = n;
+                room(more);
+            }
+            p += known;
+        }
+        const start = size, repeat = [1, 4, 8];
+        let huffman = null, tables = [null, null, null], last = false;
+        while (!last) {
+            if (p + 3 > b.length)
+                fail();
+            const head = b[p] | b[p + 1] << 8 | b[p + 2] << 16, type = head >> 1 & 3, length = head >> 3;
+            last = !!(head & 1);
+            p += 3;
+            if (type === 3 || length > BLOCK || p + (type === 1 ? 1 : length) > b.length)
+                fail();
+            if (type === 0) {
+                room(length);
+                out.set(b.subarray(p, p + length), size);
+                size += length;
+                p += length;
+                continue;
+            }
+            if (type === 1) {
+                room(length);
+                out.fill(b[p], size, size + length);
+                size += length;
+                p++;
+                continue;
+            }
+            const end = p + length;
+            const h = b[p], kind = h & 3, form = h >> 2 & 3;
+            let count = 0, packed = 0, streams = 1, literals;
+            if (kind < 2) {
+                if (form === 1) {
+                    count = (h | b[p + 1] << 8) >> 4;
+                    p += 2;
+                }
+                else if (form === 3) {
+                    count = (h | b[p + 1] << 8 | b[p + 2] << 16) >> 4;
+                    p += 3;
+                }
+                else {
+                    count = h >> 3;
+                    p++;
+                }
+                if (count > BLOCK || p + (kind ? 1 : count) > end)
+                    fail();
+                literals = kind ? new Uint8Array(count).fill(b[p]) : b.subarray(p, p + count);
+                p += kind ? 1 : count;
+            }
+            else {
+                const n = [10, 10, 14, 18][form], header = [3, 3, 4, 5][form];
+                count = bitsAt(b, p, 4, n);
+                packed = bitsAt(b, p, 4 + n, n);
+                streams = form ? 4 : 1;
+                p += header;
+                const stop = p + packed;
+                if (count > BLOCK || stop > end)
+                    fail();
+                if (kind === 2) {
+                    const r = readHuffman(b, p, stop);
+                    huffman = r.table;
+                    p = r.end;
+                }
+                if (!huffman)
+                    fail();
+                literals = new Uint8Array(count);
+                if (streams === 1)
+                    decodeHuffman(b, p, stop, huffman, literals, 0, count);
+                else {
+                    const sizes = [0, 2, 4].map(i => b[p + i] | b[p + i + 1] << 8), part = (count + 3) >> 2;
+                    let from = p + 6;
+                    if (from + sizes[0] + sizes[1] + sizes[2] >= stop || part * 3 > count)
+                        fail();
+                    for (let i = 0; i < 4; i++) {
+                        const to = i < 3 ? from + sizes[i] : stop;
+                        decodeHuffman(b, from, to, huffman, literals, part * i, i < 3 ? part : count - part * 3);
+                        from = to;
+                    }
+                }
+                p = stop;
+            }
+            if (p >= end)
+                fail();
+            let n = b[p++];
+            if (n >= 128) {
+                if (n < 255)
+                    n = (n - 128 << 8) + b[p++];
+                else {
+                    n = b[p] + (b[p + 1] << 8) + 0x7f00;
+                    p += 2;
+                }
+            }
+            let used = 0;
+            if (n) {
+                const modes = b[p++];
+                if (modes & 3)
+                    fail();
+                tables = tables.map((old, i) => {
+                    const mode = modes >> (6 - i * 2) & 3, top = [35, 31, 52][i];
+                    if (mode === 0)
+                        return [LL_TABLE, OF_TABLE, ML_TABLE][i];
+                    if (mode === 1) {
+                        const s = b[p++];
+                        if (s > top)
+                            fail();
+                        return { log: 0, symbol: Uint8Array.of(s), bits: new Uint8Array(1), next: new Uint16Array(1) };
+                    }
+                    if (mode === 2) {
+                        const r = readFse(b, p, end, [9, 8, 9][i], top);
+                        p = r.end;
+                        return r.table;
+                    }
+                    return old ?? fail();
+                });
+                const [ll, of, ml] = tables, r = new Backward(b, p, end);
+                let a = r.take(ll.log), c = r.take(of.log), m = r.take(ml.log);
+                for (let i = 0; i < n; i++) {
+                    const far = of.symbol[c], lc = ll.symbol[a], mc = ml.symbol[m], value = 2 ** far + r.take(far), match = ML_BASE[mc] + r.take(ML_BITS[mc]), lit = LL_BASE[lc] + r.take(LL_BITS[lc]);
+                    let offset;
+                    if (value > 3) {
+                        offset = value - 3;
+                        repeat[2] = repeat[1];
+                        repeat[1] = repeat[0];
+                        repeat[0] = offset;
+                    }
+                    else {
+                        const k = value - (lit ? 1 : 0);
+                        offset = k < 3 ? repeat[k] : repeat[0] - 1;
+                        if (k) {
+                            if (k > 1)
+                                repeat[2] = repeat[1];
+                            repeat[1] = repeat[0];
+                            repeat[0] = offset;
+                        }
+                    }
+                    if (i + 1 < n) {
+                        a = ll.next[a] + r.take(ll.bits[a]);
+                        m = ml.next[m] + r.take(ml.bits[m]);
+                        c = of.next[c] + r.take(of.bits[c]);
+                    }
+                    if (r.left < 0 || used + lit > count)
+                        fail();
+                    room(lit + match);
+                    for (let k = 0; k < lit; k++)
+                        out[size++] = literals[used++];
+                    if (offset < 1 || offset > size - start)
+                        fail();
+                    if (offset >= match) {
+                        out.copyWithin(size, size - offset, size - offset + match);
+                        size += match;
+                    }
+                    else
+                        for (let k = 0; k < match; k++, size++)
+                            out[size] = out[size - offset];
+                }
+                if (r.left)
+                    fail();
+            }
+            room(count - used);
+            out.set(literals.subarray(used), size);
+            size += count - used;
+            p = end;
+        }
+        if (flags & 4)
+            p += 4;
+    }
+    return out.subarray(0, size);
+}
 }
 };
 const loaded = {};

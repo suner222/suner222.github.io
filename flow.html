@@ -6,17 +6,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src blob:; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>工程轉換器｜森爾 SUNER</title>
-  <meta name="description" content="免費的歌聲合成工程轉換器，支援 KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、UFDATA、MusicXML 與 MIDI，工程檔只在瀏覽器裡處理。">
+  <meta name="description" content="免費的歌聲合成工程轉換器，支援 KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、ACEP、UFDATA、MusicXML 與 MIDI，工程檔只在瀏覽器裡處理。">
 
   <link rel="icon" href="img/森爾Logo-192.png" type="image/png">
 
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=3a0d42bd">
   <link rel="stylesheet" href="flow/css/flow.css?v=f2cb4ee0">
-  <script src="js/lang.js?v=6d30a98f" data-dict="flow/js/lang/"></script>
+  <script src="js/lang.js?v=20cfaf0e" data-dict="flow/js/lang/"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
-  <script src="flow/js/flow-core.js?v=fcf10f1b" defer></script>
-  <script src="flow/js/flow.js?v=3d39637d" defer></script>
+  <script src="flow/js/flow-core.js?v=e528ad17" defer></script>
+  <script src="flow/js/flow.js?v=c224b1b8" defer></script>
 </head>
 <body>
   <!-- 背景色塊 -->
@@ -83,7 +83,7 @@
       <label class="drop jelly-inset">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 14.5v3a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg>
         <strong>把工程檔拖到這裡，或點一下選擇</strong>
-        <span class="kinds">KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、UFDATA、MusicXML、MIDI，最大 32 MB</span>
+        <span class="kinds">KVP、VSQ、VSQX、VPR、S5P、SVP、CCS、USTX、UST、DV、TSSLN、PPSF、ACEP、UFDATA、MusicXML、MIDI，最大 32 MB</span>
         <input type="file" id="flow-file">
       </label>
       <p class="status" role="status" data-own-text></p>
@@ -164,6 +164,7 @@
           <tr><th scope="row">DeepVocal</th><td>.dv</td></tr>
           <tr><th scope="row">VoiSona</th><td>.tssln</td></tr>
           <tr><th scope="row">Piapro Studio NT</th><td>.ppsf</td></tr>
+          <tr><th scope="row">ACE Studio</th><td>.acep（只能匯入）</td></tr>
           <tr><th scope="row">UtaFormatix</th><td>.ufdata</td></tr>
           <tr><th scope="row">MusicXML</th><td>.musicxml .xml</td></tr>
           <tr><th scope="row">DAW</th><td>.midi</td></tr>
@@ -189,6 +190,8 @@
         <li><a href="https://github.com/kbinani/luavsq" target="_blank" rel="noopener">luavsq</a><br>Copyright (c) 2011 kbinani, BSD 3-Clause License</li>
         <li><a href="https://resource.dreamtonics.com/scripting/" target="_blank" rel="noopener">Synthesizer V Studio Scripting Manual</a><br>Dreamtonics</li>
         <li><a href="https://cevio.jp/guide/cevio_ai/" target="_blank" rel="noopener">CeVIO AI ユーザーズガイド</a><br>CeVIO</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc8878" target="_blank" rel="noopener">RFC 8878: Zstandard Compression</a><br>IETF</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc8949" target="_blank" rel="noopener">RFC 8949: CBOR</a><br>IETF</li>
         <li><a href="https://www.w3.org/2021/06/musicxml40/" target="_blank" rel="noopener">MusicXML 4.0</a><br>Copyright © 2004-2021 the Contributors to the MusicXML Specification, W3C Music Notation Community Group</li>
         <li><a href="https://midi.org/standard-midi-files" target="_blank" rel="noopener">Standard MIDI Files 1.0</a><br>MIDI Association</li>
       </ul>
