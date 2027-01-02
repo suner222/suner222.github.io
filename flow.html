@@ -12,11 +12,11 @@
 
   <link rel="stylesheet" href="css/jelly.css?v=68347352">
   <link rel="stylesheet" href="css/lang.css?v=3a0d42bd">
-  <link rel="stylesheet" href="flow/css/flow.css?v=f2cb4ee0">
-  <script src="js/lang.js?v=85df23bd" data-dict="flow/js/lang/"></script>
+  <link rel="stylesheet" href="flow/css/flow.css?v=c01b14e0">
+  <script src="js/lang.js?v=4d2ad215" data-dict="flow/js/lang/"></script>
   <script src="js/jelly.js?v=5cd7b6fd" defer></script>
   <script src="flow/js/flow-core.js?v=e528ad17" defer></script>
-  <script src="flow/js/flow.js?v=55eba15e" defer></script>
+  <script src="flow/js/flow.js?v=d4cf7f5e" defer></script>
 </head>
 <body>
   <!-- 背景色塊 -->
@@ -92,7 +92,10 @@
       <div class="opened" hidden>
         <div class="head">
           <h2 class="project-name" tabindex="-1" data-own-text></h2>
-          <button type="button" class="info-btn-small again">換一個檔案</button>
+          <div class="head-buttons">
+            <button type="button" class="close-modal shut" aria-label="關閉">✕</button>
+            <button type="button" class="info-btn-small again">換一個檔案</button>
+          </div>
         </div>
         <dl class="facts" data-own-text></dl>
         <div class="read-notes" data-own-text></div>
@@ -119,7 +122,7 @@
             <label><input type="radio" name="target" value="vsq"><strong>VSQ</strong><span>VOCALOID2</span></label>
             <label><input type="radio" name="target" value="vsqx"><strong>VSQX</strong><span>VOCALOID4</span></label>
             <label><input type="radio" name="target" value="vpr"><strong>VPR</strong><span>VOCALOID5、VOCALOID6</span></label>
-            <label><input type="radio" name="target" value="s5p"><strong>S5P</strong><span>Synthesizer V（第一代）</span></label>
+            <label><input type="radio" name="target" value="s5p"><strong>S5P</strong><span>Synthesizer V</span></label>
             <label><input type="radio" name="target" value="svp"><strong>SVP</strong><span>Synthesizer V 2</span></label>
             <label><input type="radio" name="target" value="ccs"><strong>CCS</strong><span>CeVIO</span></label>
             <label><input type="radio" name="target" value="ustx"><strong>USTX</strong><span>OpenUtau</span></label>

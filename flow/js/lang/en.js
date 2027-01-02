@@ -38,7 +38,6 @@ SUNER_LANG.en = { pattern: [], text: {
   "讀取": "Read",
   "輸出": "Write",
   "VOCALOID5、VOCALOID6": "VOCALOID5, VOCALOID6",
-  "Synthesizer V（第一代）": "Synthesizer V (first generation)",
   "格式資料與授權": "Format references and licences",
   "關閉": "Close",
   "工程轉換器的讀取與輸出程式由森爾撰寫，沒有使用第三方程式碼。製作時參考了以下公開資料：": "SUNER wrote the code that reads and writes each format, and it contains no third-party code. These public references were consulted:",

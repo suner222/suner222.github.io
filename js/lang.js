@@ -64,8 +64,11 @@
     const s = document.createElement('script');
     s.src = base + name + '.js' + version; s.onload = done; s.onerror = fail; document.head.append(s);
   });
+  let wanted;
   async function choose(name) {
+    wanted = name;
     try { await load(name); } catch { return; }
+    if (wanted !== name) return; // 等待譯文時又選了別的語言
     lang = name;
     try { localStorage.setItem('suner-lang', name); } catch {}
     show();

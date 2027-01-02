@@ -211,6 +211,7 @@ for (const part of opened)
     part.addEventListener('change', changed);
 go.addEventListener('click', () => void convert());
 $('.again').addEventListener('click', () => input.click());
+$('.shut').addEventListener('click', () => { stop(); reset(); file = null; busy = ''; encoding.value = ''; draw(); input.focus({ preventScroll: true }); work.scrollIntoView({ block: 'nearest' }); });
 let depth = 0;
 const hasFile = (e) => !!e.dataTransfer?.types.includes('Files');
 addEventListener('dragenter', e => { if (hasFile(e)) {
